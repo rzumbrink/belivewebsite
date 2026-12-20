@@ -329,7 +329,7 @@
 
   /* ---------- Equipe ---------- */
   $('#listaEquipe').innerHTML = D.equipe.map(p => {
-    const foto = p.foto ? '<img class="av" src="img/' + esc(p.foto) + '.jpg" alt="' + esc(p.nome) + '">' : '<div class="av" aria-hidden="true">' + esc(p.nome[0]) + '</div>';
+    const foto = p.foto ? '<img class="av" src="img/' + esc(p.foto) + '.jpg" alt="' + esc(p.nome) + ' – ' + esc(p.funcao) + ' na Belivê">' : '<div class="av" aria-hidden="true">' + esc(p.nome[0]) + '</div>';
     const corpo = foto + '<b>' + esc(p.nome) + '</b><span>' + esc(p.funcao) + '</span>';
     return p.insta ? '<a class="person reveal" href="https://www.instagram.com/' + esc(p.insta) + '/" target="_blank" rel="noopener" aria-label="' + esc(p.nome) + ' no Instagram">' + corpo + '</a>' : '<div class="person reveal">' + corpo + '</div>';
   }).join('');

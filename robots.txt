@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-# Depois de colocar o site no ar, adicione:
-# Sitemap: https://SEU-DOMINIO/sitemap.xml
+
+Sitemap: https://belivewebsite.vercel.app/sitemap.xml

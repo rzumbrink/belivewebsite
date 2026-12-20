@@ -17,6 +17,8 @@ Statische site: geen build-stap, geen server nodig. Elke host voor statische sit
 
 Bijna elke wijziging (prijs, dienst, product, vacature) hoort alleen in `conteudo.js`.
 
+**Na elke wijziging in `conteudo.js`:** draai `node scripts/prerender.js`. Dat zet diensten, prijzen en veelgestelde vragen ook als gewone HTML in `index.html` (tussen de `<!--pre:…-->`-markeringen), zodat Google ze leest zonder JavaScript. Commit beide bestanden.
+
 ## Lokaal bekijken
 
 Open `index.html` in de browser, of start een kleine server in deze map:
@@ -27,6 +29,10 @@ python3 -m http.server 8000
 
 en ga naar http://localhost:8000.
 
-## Nog te doen na de koppeling met een domein
+## Bij het koppelen van een eigen domein
 
-- In `robots.txt` (en eventueel `index.html`/`llms.txt`) `SEU-DOMINIO` vervangen door het echte domein.
+Het testadres `https://belivewebsite.vercel.app` staat nu op deze plekken; vervang het door het echte domein:
+- `index.html`: canonical, `og:url`, `og:image` en `url`/`image`/`logo` in de gestructureerde gegevens
+- `sitemap.xml` en `robots.txt`
+
+Meld daarna de site aan bij Google Search Console (met de sitemap) en zet het adres in het Google Bedrijfsprofiel.
