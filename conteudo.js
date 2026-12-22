@@ -60,7 +60,7 @@ window.BELIVE = {
   },
 
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
-  servicosTexto: 'Na Belivê, salão de beleza no Padre Romualdo, em Caucaia, você encontra cabelo (corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos), manicure e pedicure, sobrancelhas e cílios, maquiagem, estética facial e depilação.',
+  servicosTexto: 'Na Belivê, salão de beleza no Padre Romualdo, em Caucaia, você encontra serviços de cabeleireiro (corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos), manicure e pedicure, sobrancelhas e cílios, maquiagem, estética facial e depilação.',
   servicos: [
     { nome: 'Cabelo', icone: 'tesoura', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
@@ -273,8 +273,8 @@ window.BELIVE = {
     { texto: 'Receptividade, educação, cordialidade, excelência e atenção.', autor: 'Maiara', fonte: 'Trinks' },
     { texto: 'O serviço oferecido é impecável, profissionais muito capacitados, uma experiência incrível!', autor: 'Monica S.', fonte: 'Google' }
   ],
-  nota: { valor: '4,6', total: 21, fonte: 'Google' },
-  nota: { valor: '4,6', total: 21, fonte: 'Google' },
+  nota: { valor: '4,6', total: 22, fonte: 'Google' },
+  nota: { valor: '4,6', total: 22, fonte: 'Google' },
 
   /* ---------- Perguntas frequentes ---------- */
   faq: [
