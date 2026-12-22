@@ -590,3 +590,12 @@ section,.grp-sec{padding:clamp(60px,7vw,88px) 0}
 
 /* Vooraf ingevulde inhoud voor zoekmachines (scripts/prerender.js); app.js vervangt die in de browser */
 .pre-cat h3{margin:1rem 0 .4rem}.pre-cat ul{margin:0 0 1rem;padding-left:1.2rem;line-height:1.7}
+
+/* ---------- toque confortável no celular (mín. 44px) ---------- */
+@media(pointer:coarse),(max-width:820px){
+  .cfoot button{min-height:44px;display:inline-flex;align-items:center}
+  .padd{min-height:44px}
+  footer div>a{display:flex;align-items:center;min-height:44px}
+  #contato .info a{display:inline-flex;align-items:center;min-height:44px}
+  #nav a{min-height:44px;display:flex;align-items:center}
+}

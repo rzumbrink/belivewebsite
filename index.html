@@ -61,6 +61,16 @@
 
 <!-- ============ AVISO ============ -->
 <div id="aviso" hidden></div>
+<script src="conteudo.js"></script>
+<script>
+/* Aviso desenhado já no primeiro carregamento: evita a página "pular" quando a faixa aparece */
+(function(){var D=window.BELIVE,a=D&&D.aviso,av=document.getElementById('aviso');if(!a||!a.texto)return;
+var d=new Date(),h=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+if(a.ate&&h>a.ate)return;try{if(sessionStorage.getItem('avisoFechado')===a.texto)return}catch(e){}
+var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+av.innerHTML=(a.link?'<a href="'+e(a.link)+'">'+e(a.texto)+'</a>':e(a.texto))+'<button aria-label="Fechar aviso">×</button>';
+av.hidden=false;av.querySelector('button').onclick=function(){av.hidden=true;try{sessionStorage.setItem('avisoFechado',a.texto)}catch(x){}};})();
+</script>
 
 <!-- ============ CABEÇALHO ============ -->
 <header id="topo">
@@ -343,7 +353,6 @@
 <div class="mbar" id="mbar" role="navigation" aria-label="Ações rápidas"><a class="mb-main" data-acao="agendar" href="https://www.trinks.com/belive"><svg class="ic"><use href="#i-calendario"/></svg><span>Agendar</span></a><a data-acao="whatsapp" href="https://wa.me/5585998184831"><svg class="ic"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a><a data-acao="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&amp;query_place_id=ChIJqff157K1wAcRhChKLC249Gg"><svg class="ic"><use href="#i-rota"/></svg><span>Como chegar</span></a></div>
 <a class="float" data-acao="whatsapp" href="https://wa.me/5585998184831" aria-label="Fale conosco pelo WhatsApp"><svg class="ic"><use href="#i-whatsapp"/></svg></a>
 
-<script src="conteudo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
