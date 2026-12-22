@@ -113,15 +113,17 @@ const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.h
 /* ---------- produtos (só com foto) ---------- */
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
-if (semFoto) warn(`${semFoto} produtos sem foto ficam escondidos (regra do site). Veja a lista em conteudo.js.`);
-const pcats = [...new Set(comFoto.map(p => p[2]))];
+if (semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
+const ordenados = [...comFoto, ...D.produtos.filter(p => !/^foto:/.test(p[4]))];
+const pcats = [...new Set(ordenados.map(p => p[2]))];
 const produtoFiltros = ['Todos', ...pcats].map((c, i) =>
   `<button type="button" data-f="${i ? esc(slug(c)) : 'todas'}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
-const produtos = comFoto.map(([nome, marca, cat, preco, foto, opcoes]) => {
+const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
+  const temFoto = /^foto:/.test(foto);
   const f = foto.replace(/^foto:/, '');
   const msg = `Olá! Quero reservar na Belivê: ${nome} (${marca}) – ${brl(preco)}. Retiro no salão.`;
-  return `<article class="prod" data-g="${esc(slug(cat))}">
-  <div class="pimg">${img(f, { alt: `${nome} – ${marca}`, sizes: '(min-width:900px) 200px, 44vw' })}</div>
+  return `<article class="prod${temFoto ? '' : ' prod-s'}" data-g="${esc(slug(cat))}">
+  ${temFoto ? `<div class="pimg">${img(f, { alt: `${nome} – ${marca}`, sizes: '(min-width:900px) 200px, 44vw' })}</div>` : ''}
   <p class="pm">${esc(marca)}</p>
   <h3>${esc(nome)}</h3>
   ${opcoes ? `<p class="po">Opções: ${esc(opcoes.join(', '))}</p>` : ''}
@@ -312,5 +314,5 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 /* ---------- resumo ---------- */
 const kb = f => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(1) + ' KB';
 console.log(`✔ dist/ gerado: index.html ${kb('index.html')}, belive.css ${kb('belive.css')}, app.js ${kb('app.js')}`);
-console.log(`  ${cats.length} categorias de preço, ${comFoto.length} produtos com foto, ${D.galeria.length} fotos, ${D.equipe.length} pessoas, vagas ${vagasAtivo ? 'ativas' : 'desligadas'}`);
+console.log(`  ${cats.length} categorias de preço, ${comFoto.length} produtos com foto + ${semFoto} sem foto, ${D.galeria.length} fotos, ${D.equipe.length} pessoas, vagas ${vagasAtivo ? 'ativas' : 'desligadas'}`);
 if (warnings.length) { console.log('\nATENÇÃO – por preencher / a verificar:'); warnings.forEach(w => console.log('  • ' + w)); }

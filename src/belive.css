@@ -166,6 +166,7 @@ dialog#lb[open]{display:grid;place-items:center}
 .aviso .ic{color:var(--ink-2)}
 .prods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .prod{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 14px}
+.prod-s{background:var(--sand);border-style:dashed;align-self:start}
 .pimg{aspect-ratio:1;display:grid;place-items:center;margin-bottom:10px}
 .pimg img{max-height:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
 .pm{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
