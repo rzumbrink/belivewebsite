@@ -1,60 +1,87 @@
 /* =====================================================================
    CONTEÚDO DO SITE BELIVÊ
-   Edite este arquivo para mudar textos, preços, equipe, fotos, pacotes,
-   promoções e depoimentos. Não é preciso mexer no index.html nem no app.js.
+   Tudo o que aparece no site vem deste arquivo: textos, serviços, preços,
+   produtos, equipe, fotos, avaliações e vagas. O layout (index.html, belive.css)
+   e a lógica (app.js) não precisam ser editados para mudar o conteúdo.
+
+   Depois de editar, rode:  node scripts/build.js   (o Vercel faz isso sozinho no deploy)
+   O build avisa no terminal sobre qualquer item ainda por preencher (PREENCHER).
    ===================================================================== */
 
 window.BELIVE = {
 
-  /* ---------- Configurações gerais ---------- */
+  /* ---------- Dados gerais ---------- */
   config: {
+    site: 'https://belivewebsite.vercel.app',        // PREENCHER quando tiver o domínio próprio (sem barra no final)
+    nome: 'Belivê – Espaço de Beleza',
     whatsapp: '5585998184831',                       // DDI + DDD + número, só dígitos
-    trinks: 'https://www.trinks.com/belive',         // página de agendamento online
+    telefone: '(85) 99818-4831',
     instagram: 'https://www.instagram.com/eb_espacobelive/',
     instagramUser: '@eb_espacobelive',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&query_place_id=ChIJqff157K1wAcRhChKLC249Gg',
-    mapsEmbed: 'https://maps.google.com/maps?q=Espa%C3%A7o%20Beliv%C3%AA%2C%20R.%20Jo%C3%A3o%20Forte%20589%2C%20Caucaia%20-%20CE&z=16&hl=pt-BR&output=embed',
-    telefone: '(85) 99818-4831',
-    endereco: 'R. João Forte, 589 – Padre Romualdo',
-    cidade: 'Caucaia – CE, 61602-275',
-    horario: 'Segunda a sábado, das 9h às 19h',
+
+    /* Agendamento online (Trinks). PREENCHER: cole aqui o link da Belivê no Trinks.
+       Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
+    trinks: '',
+
+    endereco: 'R. João Forte, 589',
+    bairro: 'Padre Romualdo',
+    cidade: 'Caucaia',
+    uf: 'CE',
+    cep: '61602-275',
+    lat: -3.7246507,
+    lng: -38.6565448,
+    placeId: 'ChIJqff157K1wAcRhChKLC249Gg',          // Google Maps (usado nos links de mapa, rota e avaliação)
+
+    horarioTexto: 'Segunda a sábado, das 9h às 19h',
+    atendimento: 'Com hora marcada e por ordem de chegada',
+    inauguracao: 'dezembro de 2025',
     pagamento: 'PIX, cartões de crédito e débito, dinheiro e vale-presente',
 
-    /* Horário de funcionamento (0 = domingo … 6 = sábado): [abre, fecha] em horas */
+    /* Horário (0 = domingo … 6 = sábado): [abre, fecha] em horas. Dia ausente = fechado. */
     horarios: { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
-    /* Datas especiais: [abre, fecha] ou null = fechado */
-    excecoes: { '2026-12-20': [9, 16], '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null },
-
-    /* Rastreamento: preencha quando tiver os códigos. Vazio = desligado. */
-    googleAnalytics: '',   // ex.: 'G-XXXXXXXXXX'
-    metaPixel: ''          // ex.: '123456789012345'
+    /* Datas especiais (AAAA-MM-DD): [abre, fecha] ou null = fechado. */
+    excecoes: { '2026-12-20': [9, 16], '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
   },
 
-  /* ---------- Faixa de aviso no topo (some sozinha após a data final) ---------- */
-  aviso: {
-    texto: 'Belivê faz 1 ano! Venha comemorar com a gente nos dias 21 e 22 de dezembro.',
-    link: '#promocoes',
-    ate: '2026-12-22'
+  /* ---------- Textos de busca (Google) e compartilhamento ---------- */
+  seo: {
+    titulo: 'Salão de beleza em Caucaia | Belivê – Espaço de Beleza',
+    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure e pedicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
   },
 
-  /* ---------- Faixa animada abaixo do início (nomes de serviços da tabela) ---------- */
-  fita: ['Mechas softglow', 'Botox capilar', 'Esmaltação em gel', 'Brow lamination', 'Lash lifting', 'Maquiagem social', 'Nanoblading', 'Limpeza de pele', 'Spa dos pés', 'Coloração global', 'Penteado', 'Massagem relaxante'],
+  /* ---------- Início ---------- */
+  hero: {
+    titulo: 'Salão de beleza em Caucaia',
+    texto: 'Cabelo, manicure e pedicure, sobrancelhas, maquiagem e depilação no Padre Romualdo.',
+    foto: 'mechas-ondas',
+    fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
+    foto2: 'cachos-luzes',
+    foto2Alt: 'Cabelo cacheado com luzes douradas'
+  },
 
-  /* ---------- Serviços (cartões) ---------- */
+  /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
   servicos: [
-    { nome: 'Cabelo', desde: 'a partir de R$ 40', texto: 'Corte, escova, coloração, mechas, tonalização e tratamentos como botox, nutrição, reconstrução e acidificação.', tab: 'Cabelo', cursor: 'tesoura', foto: 'trab-cabelo', icone: 'tesoura' },
-    { nome: 'Manicure e pedicure', desde: 'a partir de R$ 15', texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.', tab: 'Mãos e pés', cursor: 'batom', foto: 'trab-unhas', icone: 'esmalte' },
-    { nome: 'Sobrancelhas e cílios', desde: 'a partir de R$ 15', texto: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading.', tab: 'Sobrancelha & cílios', foto: 'trab-sobrancelha', icone: 'olho' },
-    { nome: 'Maquiagem', desde: 'a partir de R$ 150', texto: 'Maquiagem social, artística e de noiva, com ou sem cílios. Também atendemos a domicílio.', tab: 'Maquiagem', cursor: 'pincel', foto: 'trab-make', icone: 'pincel' },
-    { nome: 'Estética facial', desde: 'a partir de R$ 70', texto: 'Limpeza de pele, limpeza profunda, hidragloss e spa facial.', tab: 'Estética facial', foto: 'salao', icone: 'brilho' },
-    { nome: 'Depilação e massagem', desde: 'a partir de R$ 20', texto: 'Depilação de rosto e corpo e massagem relaxante de 50 minutos.', tab: 'Depilação', foto: 'lavatorios', icone: 'folha' }
+    { nome: 'Cabelo', icone: 'tesoura', desde: 'a partir de R$ 40', tab: 'Cabelo',
+      texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
+    { nome: 'Manicure e pedicure', icone: 'esmalte', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
+      texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.' },
+    { nome: 'Sobrancelhas e cílios', icone: 'olho', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
+      texto: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading.' },
+    { nome: 'Maquiagem', icone: 'pincel', desde: 'a partir de R$ 150', tab: 'Maquiagem',
+      texto: 'Maquiagem social, artística e de noiva, com ou sem cílios. Também atendemos a domicílio.' },
+    { nome: 'Estética facial', icone: 'brilho', desde: 'a partir de R$ 70', tab: 'Estética facial',
+      texto: 'Limpeza de pele, limpeza profunda, hidragloss e spa facial.' },
+    { nome: 'Depilação e massagem', icone: 'folha', desde: 'a partir de R$ 20', tab: 'Depilação',
+      texto: 'Depilação de rosto e corpo e massagem relaxante de 50 minutos.' }
   ],
+  precosNota: 'Os valores “a partir de” dependem do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Avaliamos antes de começar e informamos o valor antes do serviço.',
 
-  /* ---------- Tabela de preços (A = "a partir de") ---------- */
-  /* Formato: ['Serviço', 'Preço', 'Duração (opcional)'] – 'A R$' = a partir de */
+  /* ---------- Tabela de preços ----------
+     Formato: ['Serviço', 'Preço', 'Duração (opcional)'] – 'A R$' = "a partir de". */
   precos: {
     'Cabelo': [
       ['Corte + lavagem','R$ 80'],['Corte + finalização','R$ 150'],['Escova','A R$ 50'],['Escova orgânica','A R$ 250','3h'],['Chapinha / waves','A R$ 50','1h'],
+      ['Progressiva','Sob consulta'], /* PREENCHER: preço da progressiva (não estava na tabela anterior) */
       ['Lavagem especial','R$ 40'],['Lavagem terapêutica','R$ 60'],['Hidratação','A R$ 80'],['Nutrição','A R$ 70'],['Nutri infusion extreme / intense','R$ 150'],
       ['Reconstrução','A R$ 150'],['Botox capilar','A R$ 150','3h'],['Terapia com algas','A R$ 160'],['Acidificação','A R$ 100'],['Dark oil Sebastian','A R$ 120'],
       ['Coloração base','R$ 60','2h'],['Coloração raiz','R$ 160'],['Retoque de raiz','A R$ 120'],['Coloração global','A R$ 320','3h'],['Cobertura de base','A R$ 200','2h'],
@@ -85,35 +112,42 @@ window.BELIVE = {
     'Massagem': [['Massagem relaxante','R$ 180','50 min']]
   },
 
-  /* ---------- Promoções (com data final opcional: some sozinha depois) ----------
-     de = data de início (opcional): até lá o site mostra "Começa em"; depois, "Termina em" (só nos últimos 7 dias) */
-  promocoes: [
-    { titulo: 'Aniversário de 1 ano', quando: '21 e 22 de dezembro', texto: 'Dois dias de comemoração com muita alegria. Aproveite para ficar linda para as festas: cabelo, mechas, escova, unhas, sobrancelhas e maquiagem.', de: '2026-12-21', ate: '2026-12-22', destaque: true },
-    { titulo: 'Horário especial de fim de ano', quando: 'Dezembro', texto: 'Segunda a sábado das 9h às 19h e domingos das 9h às 16h. Fechado nos dias 25/12 e 01/01.', ate: '2027-01-01' }
+  /* ---------- Fotos (só fotos suas, em img/) ----------
+     foto = nome-base do arquivo (gerado por scripts/fotos.py), grupo = filtro abaixo.
+     A primeira foto de cada grupo aparece primeiro na galeria. */
+  galeriaFiltros: [
+    { id: 'todas', nome: 'Todas' },
+    { id: 'cabelo', nome: 'Cabelo' },
+    { id: 'maquiagem', nome: 'Maquiagem e penteado' },
+    { id: 'unhas', nome: 'Unhas' },
+    { id: 'sobrancelhas', nome: 'Sobrancelhas' },
+    { id: 'espaco', nome: 'O salão' }
+  ],
+  galeria: [
+    { foto: 'mechas-ondas', grupo: 'cabelo', legenda: 'Mechas e ondas', alt: 'Cabelo loiro iluminado e ondulado' },
+    { foto: 'cachos-luzes', grupo: 'cabelo', legenda: 'Cachos com luzes', alt: 'Cabelo cacheado com luzes douradas' },
+    { foto: 'liso-longo', grupo: 'cabelo', legenda: 'Liso longo', alt: 'Cabelo preto, liso e longo, com franja lateral' },
+    { foto: 'castanho-luzes', grupo: 'cabelo', legenda: 'Castanho com luzes', alt: 'Cabelo castanho longo com luzes caramelo e ondas' },
+    { foto: 'camadas-luzes', grupo: 'cabelo', legenda: 'Camadas e luzes', alt: 'Cabelo médio em camadas com luzes claras' },
+    { foto: 'trab-cabelo', grupo: 'cabelo', legenda: 'Mechas', alt: 'Cabelo loiro iluminado com ondas' },
+    { foto: 'trab-make', grupo: 'maquiagem', legenda: 'Maquiagem social', alt: 'Maquiagem com olho esfumado' },
+    { foto: 'trab-penteado', grupo: 'maquiagem', legenda: 'Penteado', alt: 'Penteado preso com mechas soltas' },
+    { foto: 'trab-unhas', grupo: 'unhas', legenda: 'Unhas – antes e depois', alt: 'Unhas antes e depois da esmaltação' },
+    { foto: 'trab-sobrancelha', grupo: 'sobrancelhas', legenda: 'Brow e lash lifting', alt: 'Sobrancelhas e cílios após brow e lash lifting' },
+    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Parede com o logo Belivê iluminado' },
+    { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeiras de corte' },
+    { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Lavatórios e produtos profissionais' },
+    { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
+    { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos' },
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas às clientes' }
   ],
 
-  /* ---------- Pacotes ---------- */
-  /* Coloque aqui só pacotes oficiais. Lista vazia = a parte de pacotes não aparece no site.
-     Exemplo: { nome: 'Mãos e pés', itens: ['Mão', 'Pé'], preco: 'R$ 60', nota: 'Manicure e pedicure no mesmo horário.' } */
-  pacotes: [],
-
-  /* ---------- Antes e depois (fotos em img/) ---------- */
-  antesDepois: { antes: 'unhas-antes', depois: 'unhas-depois', legenda: 'Esmaltação – antes e depois' },
-
-  /* ---------- Vídeo da vaga (pasta video/) ---------- */
-  videoVaga: { video: 'video/vaga-manicure.mp4', capa: 'video/vaga-manicure.jpg' },
-
-
-  /* ---------- LOJA (produtos para revenda, preços do Trinks) ----------
-     Formato: [nome, marca, categoria, preço, tipo, opções]
-     tipo = desenho do produto: 'frasco', 'pote', 'oleo', 'tubo', 'spray', 'kit'
-     opções = lista de variações (aroma/linha) – opcional
-     Para usar foto real: troque o tipo por 'foto:nome-do-arquivo' (em img/) */
+  /* ---------- Produtos (loja de retirada) ----------
+     Formato: [nome, marca, categoria, preço, 'foto:arquivo', [variações opcionais]]
+     Só aparecem produtos com 'foto:...' (regra do site). Os sem foto ficam aqui, prontos para quando houver foto. */
   lojaConfig: {
-    soComFoto: true,   // true = mostra só produtos com foto; false = mostra todos
-    entrega: '',   // ainda não fazemos entregas: só retirada no salão
-    retirada: 'Retirada grátis no salão',
-    pagamento: ['PIX', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro']
+    aviso: 'Retirada no salão, de segunda a sábado, das 9h às 19h. Não fazemos entrega.',
+    mensagem: 'Reserve pelo WhatsApp e retire quando quiser.'
   },
   produtos: [
     ['Shampoo Oil Reflections 250 ml', 'Wella', 'Shampoo', 102.99, 'foto:prod-0'],
@@ -204,7 +238,7 @@ window.BELIVE = {
     ['Banho de Lua', 'WU', 'Corpo e outros', 55, 'pote']
   ],
 
-  /* ---------- Equipe (foto: nome do arquivo em img/, ou vazio) ---------- */
+  /* ---------- Equipe (foto: nome-base em img/, ou vazio) ---------- */
   equipe: [
     { nome: 'Regi', funcao: 'Cabelo', foto: '' },
     { nome: 'Naty', funcao: 'Hair colorist', foto: 'naty', insta: 'naty_brota' },
@@ -219,22 +253,18 @@ window.BELIVE = {
     { nome: 'Mariana', funcao: 'Recepção', foto: '' }
   ],
 
-  /* ---------- Galeria (grupo: 'trabalhos' ou 'espaco') ---------- */
-  galeria: [
-    { foto: 'trab-cabelo', legenda: 'Mechas', grupo: 'trabalhos', alt: 'Cabelo loiro iluminado com ondas' },
-    { foto: 'trab-make', legenda: 'Maquiagem social', grupo: 'trabalhos', alt: 'Maquiagem com olho esfumado' },
-    { foto: 'trab-penteado', legenda: 'Penteado', grupo: 'trabalhos', alt: 'Penteado preso com mechas soltas' },
-    { foto: 'trab-unhas', legenda: 'Unhas – antes e depois', grupo: 'trabalhos', alt: 'Unhas antes e depois da esmaltação' },
-    { foto: 'trab-sobrancelha', legenda: 'Brow & lash lift', grupo: 'trabalhos', alt: 'Sobrancelhas e cílios após brow e lash lift' },
-    { foto: 'salao-logo', legenda: 'Nosso salão', grupo: 'espaco', alt: 'Parede com o logo Belivê iluminado' },
-    { foto: 'cadeiras', legenda: 'Área de cabelo', grupo: 'espaco', alt: 'Cadeiras de corte' },
-    { foto: 'lavatorios', legenda: 'Lavatórios', grupo: 'espaco', alt: 'Lavatórios e produtos profissionais' },
-    { foto: 'unhas', legenda: 'Espaço de unhas', grupo: 'espaco', alt: 'Mesa de manicure com esmaltes' },
-    { foto: 'salao', legenda: 'Ambiente', grupo: 'espaco', alt: 'Vista do salão com espelhos' },
-    { foto: 'cafe', legenda: 'Um mimo para você', grupo: 'espaco', alt: 'Bebidas servidas às clientes' }
-  ],
+  /* ---------- Vagas (ativo: false esconde a seção e o link do menu) ---------- */
+  vagas: {
+    ativo: true,
+    titulo: 'Estamos contratando',
+    texto: 'Procuramos manicure e cabeleireiro(a) especialista em mechas. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
+    botao: 'Quero me candidatar',
+    mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
+    imagem: 'vaga-manicure',
+    imagemAlt: 'Cartaz da vaga para manicure na Belivê'
+  },
 
-  /* ---------- Depoimentos (avaliações reais do Google e do Trinks) ---------- */
+  /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */
   depoimentos: [
     { texto: 'Salão lindo, profissionais incríveis, super acolhedor e serviço de excelência!', autor: 'Cliente', fonte: 'Google' },
     { texto: 'O melhor ambiente da cidade, atenção do começo ao fim. Recomendo de olhos fechados.', autor: 'Carlos W.', fonte: 'Google' },
@@ -243,8 +273,9 @@ window.BELIVE = {
     { texto: 'O serviço oferecido é impecável, profissionais muito capacitados, uma experiência incrível!', autor: 'Monica S.', fonte: 'Google' }
   ],
   nota: { valor: '4,6', total: 21, fonte: 'Google' },
+  nota: { valor: '4,6', total: 21, fonte: 'Google' },
 
-  /* ---------- Perguntas frequentes: edite, acrescente ou apague à vontade ---------- */
+  /* ---------- Perguntas frequentes ---------- */
   faq: [
     { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
     { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
@@ -261,7 +292,7 @@ window.BELIVE = {
     { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
     { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
     { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Monte sua sacola no site, finalize pelo WhatsApp e retire quando quiser." },
+    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
     { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
   ]
 };

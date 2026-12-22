@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://belivewebsite.vercel.app/sitemap.xml
