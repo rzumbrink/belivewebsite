@@ -328,5 +328,71 @@
    520,
    400
   ]
+ ],
+ "axila-antes-depois-2": [
+  [
+   480,
+   477
+  ]
+ ],
+ "brow-antes-depois": [
+  [
+   480,
+   854
+  ],
+  [
+   800,
+   1423
+  ]
+ ],
+ "henna-sobrancelha": [
+  [
+   480,
+   505
+  ]
+ ],
+ "hidragloss-rosa": [
+  [
+   480,
+   480
+  ],
+  [
+   800,
+   801
+  ]
+ ],
+ "lash-lifting-antes-depois": [
+  [
+   480,
+   854
+  ],
+  [
+   800,
+   1423
+  ]
+ ],
+ "limpeza-mascara": [
+  [
+   480,
+   720
+  ]
+ ],
+ "linha-sobrancelha": [
+  [
+   480,
+   853
+  ]
+ ],
+ "massagem-vela": [
+  [
+   480,
+   720
+  ]
+ ],
+ "spa-vapor": [
+  [
+   480,
+   853
+  ]
  ]
 }
