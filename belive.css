@@ -599,3 +599,10 @@ section,.grp-sec{padding:clamp(60px,7vw,88px) 0}
   #contato .info a{display:inline-flex;align-items:center;min-height:44px}
   #nav a{min-height:44px;display:flex;align-items:center}
 }
+
+/* botão de agendar direto em cada serviço */
+.cagendar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--brand);color:#fff;font:400 13.5px 'Montserrat',sans-serif;text-decoration:none}
+.cagendar .ic{width:16px;height:16px}
+.cagendar:hover{opacity:.9}
+.cfoot{flex-wrap:wrap;gap:8px 16px}
+@media(max-width:480px){.cfoot{flex-direction:row;align-items:center}}

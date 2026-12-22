@@ -108,7 +108,7 @@
   /* ---------- Serviços ---------- */
   $('#listaServicos').innerHTML = D.servicos.map((s, i) =>
     '<article class="card reveal"' + (s.cursor ? ' data-cursor="' + esc(s.cursor) + '"' : '') + '><span class="num">' + String(i + 1).padStart(2, '0') + '</span><div class="ctext"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.texto) +
-    '</p><div class="cfoot"><span class="from">' + esc(s.desde) + '</span><button type="button" data-tab="' + esc(s.tab) + '">Ver preços →</button></div></div>' + (s.foto ? '<img class="cimg" src="img/' + esc(s.foto) + '.jpg" alt="' + esc(s.nome) + ' na Belivê, salão de beleza em Caucaia" loading="lazy" decoding="async">' : '') + '</article>').join('');
+    '</p><div class="cfoot"><span class="from">' + esc(s.desde) + '</span><button type="button" data-tab="' + esc(s.tab) + '">Ver preços →</button><a class="cagendar" data-acao="whatsapp" data-item="' + esc(s.nome) + '" href="' + wa('Olá! Vim pelo site e quero agendar: ' + s.nome + '. Quais horários vocês têm?') + '" target="_blank" rel="noopener">' + ic('whatsapp') + ' Agendar</a></div></div>' + (s.foto ? '<img class="cimg" src="img/' + esc(s.foto) + '.jpg" alt="' + esc(s.nome) + ' na Belivê, salão de beleza em Caucaia" loading="lazy" decoding="async">' : '') + '</article>').join('');
 
   /* ---------- Tabela de preços (busca + categoria) ---------- */
   const cats = Object.keys(D.precos), catSel = $('#categoria'), lista = $('#lista'), busca = $('#busca'), contagem = $('#contagem');
