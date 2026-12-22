@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/hero-ambiente.jpg" fetchpriority="high">
 <link rel="stylesheet" href="belive.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"Belivê – Espaço de Beleza","alternateName":"Espaço Belivê","url":"https://belivewebsite.vercel.app/","image":"https://belivewebsite.vercel.app/img/salao-logo.jpg","logo":"https://belivewebsite.vercel.app/logo.png","telephone":"+55 85 99818-4831","priceRange":"R$ 15 – R$ 700","currenciesAccepted":"BRL","paymentAccepted":"PIX, Cartão de crédito, Cartão de débito, Dinheiro","address":{"@type":"PostalAddress","streetAddress":"R. João Forte, 589 - Padre Romualdo","postalCode":"61602-275","addressLocality":"Caucaia","addressRegion":"CE","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-3.7246507,"longitude":-38.6565448},"hasMap":"https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&query_place_id=ChIJqff157K1wAcRhChKLC249Gg","description":"Salão de beleza no Padre Romualdo, em Caucaia (CE): cabelo, mechas, coloração, manicure e pedicure, sobrancelhas, cílios, estética facial, depilação, massagem e maquiagem. Atendimento com hora marcada e por ordem de chegada.","foundingDate":"2025-12","areaServed":["Caucaia","Fortaleza"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Estacionamento grátis","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true}],"knowsAbout":["Mechas","Coloração","Botox capilar","Manicure e pedicure","Esmaltação em gel","Alongamento de unhas","Design de sobrancelhas","Brow lamination","Lash lifting","Nanoblading","Limpeza de pele","Maquiagem social e de noiva","Depilação","Massagem relaxante"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"21"},"sameAs":["https://www.instagram.com/eb_espacobelive/","https://www.trinks.com/belive"],"potentialAction":{"@type":"ReserveAction","target":"https://www.trinks.com/belive"}}
@@ -60,13 +61,23 @@
 </svg>
 
 <!-- ============ AVISO ============ -->
-<div id="aviso" hidden></div>
+<!--pre:aviso-->
+<div id="aviso" data-ate="2026-12-22" data-texto="Belivê faz 1 ano! Venha comemorar com a gente nos dias 21 e 22 de dezembro."><a href="#promocoes">Belivê faz 1 ano! Venha comemorar com a gente nos dias 21 e 22 de dezembro.</a><button aria-label="Fechar aviso">×</button></div>
+<!--/pre:aviso-->
+<script>(function () {
+  var a = document.getElementById('aviso');
+  if (!a || a.hidden) return;
+  var ate = a.getAttribute('data-ate'), t = a.getAttribute('data-texto'), fechado = false;
+  try { fechado = sessionStorage.getItem('avisoFechado') === t; } catch (e) {}
+  var d = new Date(), hoje = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  if (fechado || (ate && hoje > ate)) a.hidden = true;
+})();</script>
 
 <!-- ============ CABEÇALHO ============ -->
 <header id="topo">
 <div id="progresso" aria-hidden="true"></div>
 <div class="wrap bar">
-<a href="#inicio" aria-label="Belivê – início"><img src="logo.png" alt="Belivê Espaço de Beleza" width="66" height="58"></a>
+<a href="#inicio" aria-label="Belivê – início"><img src="logo-280.webp" alt="Belivê Espaço de Beleza" width="66" height="58"></a>
 <div class="hright"><button id="cartBtn" class="cartbtn" aria-label="Abrir sacola de compras"><svg class="ic"><use href="#i-sacola"/></svg><span id="cartQtd" hidden>0</span></button>
 <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
 <nav id="nav" aria-label="Menu principal">
@@ -314,7 +325,7 @@
 <footer>
 <div class="wrap">
 <div class="fgrid">
-<div><img class="flogo" src="logo.png" alt="Logo Belivê Espaço de Beleza"><div class="fsub">Espaço de beleza em Caucaia</div><div class="soc"><a data-acao="instagram" href="https://www.instagram.com/eb_espacobelive/" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a><a data-acao="whatsapp" href="https://wa.me/5585998184831" aria-label="WhatsApp"><svg class="ic"><use href="#i-whatsapp"/></svg></a><a data-acao="mapa" href="#contato" aria-label="Localização"><svg class="ic"><use href="#i-pin"/></svg></a></div></div>
+<div><img class="flogo" src="logo-280.webp" alt="Logo Belivê Espaço de Beleza" width="107" height="84" loading="lazy"><div class="fsub">Espaço de beleza em Caucaia</div><div class="soc"><a data-acao="instagram" href="https://www.instagram.com/eb_espacobelive/" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a><a data-acao="whatsapp" href="https://wa.me/5585998184831" aria-label="WhatsApp"><svg class="ic"><use href="#i-whatsapp"/></svg></a><a data-acao="mapa" href="#contato" aria-label="Localização"><svg class="ic"><use href="#i-pin"/></svg></a></div></div>
 <div><b>Navegação</b><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#precos">Preços</a><a href="#promocoes">Pacotes e promoções</a><a href="#galeria">Galeria</a><a href="#equipe">Equipe</a><a href="#depoimentos">Avaliações</a><a href="#duvidas">Dúvidas</a></div>
 <div><b>Atendimento</b><span>Seg a sáb · 9h às 19h</span><br><span>R. João Forte, 589 – Padre Romualdo, Caucaia – CE</span></div>
 <div><b>Contato</b><a data-acao="whatsapp" href="https://wa.me/5585998184831">WhatsApp (85) 99818-4831</a><a data-acao="instagram" href="https://www.instagram.com/eb_espacobelive/">Instagram @eb_espacobelive</a><a data-acao="agendar" href="https://www.trinks.com/belive">Agendar pelo Trinks</a></div>

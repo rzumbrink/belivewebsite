@@ -14,3 +14,20 @@ test('axe: geen WCAG 2.x AA-schendingen (automatisch)', async ({ page }) => {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(r.violations.map(v => v.id)).toEqual([]);
 });
+
+test('CLS no carregamento fica abaixo de 0,1', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; }))
+      .observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/');
+  await page.waitForTimeout(2500);
+  expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+});
+
+test('aviso expirado ou fechado fica oculto antes da primeira pintura', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('avisoFechado', 'Belivê faz 1 ano! Venha comemorar com a gente nos dias 21 e 22 de dezembro.'));
+  await page.goto('/');
+  await expect(page.locator('#aviso')).toBeHidden();
+});

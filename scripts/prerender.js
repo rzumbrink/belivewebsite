@@ -19,7 +19,16 @@ const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const preco = p => String(p).replace(/^A R\$/, 'a partir de R$');
 
+const av = D.aviso || {};
+const avisoHtml = av.texto
+  ? '<div id="aviso" data-ate="' + esc(av.ate || '') + '" data-texto="' + esc(av.texto) + '">' +
+    (av.link ? '<a href="' + esc(av.link) + '">' + esc(av.texto) + '</a>' : esc(av.texto)) +
+    '<button aria-label="Fechar aviso">×</button></div>'
+  : '<div id="aviso" hidden></div>';
+
 const blocos = {
+  aviso: avisoHtml,
+
   servicos: D.servicos.map(s =>
     '<div class="card"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.texto) + '</p><p class="from">' + esc(s.desde) + '</p></div>'
   ).join('\n'),

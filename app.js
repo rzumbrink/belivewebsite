@@ -106,11 +106,12 @@
   /* ---------- Aviso no topo ---------- */
   const av = $('#aviso');
   let fechado = false; try { fechado = sessionStorage.getItem('avisoFechado') === D.aviso.texto; } catch (e) {}
+  /* O aviso já vem pronto no HTML (scripts/prerender.js) para não empurrar a página; o script em linha logo após o aviso (index.html) o esconde antes da primeira pintura se expirou ou foi fechado. */
   if (D.aviso && D.aviso.texto && valido(D.aviso) && !fechado) {
     av.innerHTML = (D.aviso.link ? '<a href="' + esc(D.aviso.link) + '">' + esc(D.aviso.texto) + '</a>' : esc(D.aviso.texto)) + '<button aria-label="Fechar aviso">×</button>';
     av.hidden = false;
     av.querySelector('button').onclick = () => { av.hidden = true; try { sessionStorage.setItem('avisoFechado', D.aviso.texto); } catch (e) {} };
-  }
+  } else { av.hidden = true; }
 
   /* ---------- Serviços ---------- */
   $('#listaServicos').innerHTML = D.servicos.map((s, i) =>
