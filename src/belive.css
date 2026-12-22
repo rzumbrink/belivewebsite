@@ -71,6 +71,11 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px
 /* ---------- barra de contato fixa (celular) ---------- */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,249,246,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .mbar .btn{padding:0 12px}
+.mbar{transition:transform .25s}.hero-cta .mbar{transform:translateY(100%)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot-b a{min-height:44px}
+.chips{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+@media(min-width:900px){.chips{-webkit-mask-image:none;mask-image:none}}
 .doc-page .mbar{display:none}.doc-page{padding-bottom:0}
 
 /* ---------- seções ---------- */
@@ -99,7 +104,7 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px
 .arch img{width:100%;height:100%;object-fit:cover}
 .arch-a{aspect-ratio:3/4;border-radius:999px 999px 22px 22px}
 .arch-b{display:none}
-.stamp{position:absolute;right:-8px;bottom:22px;width:128px;height:128px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-content:center;text-align:center;font-size:10px;line-height:1.35;color:var(--ink-2);box-shadow:var(--shadow);text-transform:uppercase;letter-spacing:.06em;padding:12px}
+.stamp{position:absolute;right:-8px;bottom:22px;width:128px;height:128px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.35;color:var(--ink);box-shadow:var(--shadow);text-transform:uppercase;letter-spacing:.06em;padding:12px}
 .stamp b{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin-top:2px}
 
 /* ---------- serviços ---------- */
@@ -129,7 +134,7 @@ html:not(.js) .panel{margin-bottom:14px}
 .plist li:last-child{border-bottom:0}
 .pn em{font-style:normal;font-size:12.5px;color:var(--ink-2);margin-left:6px;white-space:nowrap}
 .pv{font-weight:500;text-align:right;white-space:nowrap}
-.pv small{font-weight:400;font-size:12px;color:var(--ink-2);margin-right:2px}
+.pv small{font-weight:400;font-size:12px;color:var(--ink);margin-right:2px}
 .precos .note{max-width:640px;margin:20px auto;text-align:center}
 
 /* ---------- fotos ---------- */
@@ -174,7 +179,7 @@ dialog#lb[open]{display:grid;place-items:center}
 .mono{font-family:var(--serif);font-size:40px;color:var(--ink-2)}
 .team b{font-weight:500}
 .team span{font-size:13.5px;color:var(--ink-2);line-height:1.4}
-.team a{font-size:12.5px;color:var(--ink-2);min-height:28px;display:inline-flex;align-items:center}
+.team a{font-size:12.5px;color:var(--ink-2);min-height:44px;display:inline-flex;align-items:center}
 
 /* ---------- avaliações ---------- */
 .rate{margin-top:14px;color:var(--ink-2)}
@@ -231,7 +236,7 @@ html:not(.js) .map-btn{display:none}
 .foot a{color:#fff}
 .foot-g{display:grid;gap:30px}
 .foot-l img{width:170px;filter:brightness(0) invert(1);opacity:.92}
-.foot-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#C9BFB5;margin-bottom:10px}
+.foot-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E2D9CF;margin-bottom:10px}
 .foot p+p{margin-top:10px}
 .foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#C9BFB5}
 .foot-b a{color:#C9BFB5}

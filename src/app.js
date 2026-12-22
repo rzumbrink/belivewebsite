@@ -166,3 +166,12 @@
     });
   }
 })();
+
+/* Esconde a barra fixa do celular enquanto o botão principal do topo está visível. */
+(function () {
+  var b = document.querySelector('.hero .btn-solid');
+  if (!b || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    document.body.classList.toggle('hero-cta', e[0].isIntersecting);
+  }).observe(b);
+})();
