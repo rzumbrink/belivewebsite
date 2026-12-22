@@ -46,7 +46,7 @@ window.BELIVE = {
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
     titulo: 'Salão de beleza em Caucaia | Belivê – Espaço de Beleza',
-    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure e pedicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
+    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
   },
 
   /* ---------- Início ---------- */
@@ -60,6 +60,7 @@ window.BELIVE = {
   },
 
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
+  servicosTexto: 'Na Belivê, salão de beleza no Padre Romualdo, em Caucaia, você encontra cabelo (corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos), manicure e pedicure, sobrancelhas e cílios, maquiagem, estética facial e depilação.',
   servicos: [
     { nome: 'Cabelo', icone: 'tesoura', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
@@ -283,6 +284,10 @@ window.BELIVE = {
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
     { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
+    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
+    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
+    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
+    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
     { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
     { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
     { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },

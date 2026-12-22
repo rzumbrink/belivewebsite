@@ -253,7 +253,7 @@ const ctx = {
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
   heroImg: img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
   heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
-  servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
+  servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos,
   equipe, nota, depoimentos, vagas, horarios, faq,
