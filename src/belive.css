@@ -298,6 +298,30 @@ html:not(.js) .map-btn{display:none}
 }
 @media (min-width:1100px){.team{grid-template-columns:repeat(6,1fr)}}
 
+/* ---------- profundidade (3D leve) nos preços e cartões ---------- */
+.cards{perspective:1100px}
+.card{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(74,66,61,.05),0 14px 30px -18px rgba(74,66,61,.30)}
+.ico{background:linear-gradient(160deg,#F6EEE5,#E6D8C9);box-shadow:0 8px 16px -8px rgba(74,66,61,.45),0 1px 0 #fff inset;transform:translateZ(26px)}
+.panel{position:relative;isolation:isolate;box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(74,66,61,.05),0 24px 44px -22px rgba(74,66,61,.35)}
+.panel::before{content:'';position:absolute;inset:12px -8px -12px 8px;background:var(--blush);border:1px solid var(--line);border-radius:var(--r);z-index:-1}
+.panel::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 40%);pointer-events:none;z-index:-1}
+.plist li{position:relative;transition:transform .2s,background .2s;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
+.pv{flex:none;padding:5px 13px;border-radius:999px;background:linear-gradient(180deg,#F8F2EA,#EBDFD2);box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(74,66,61,.10) inset,0 4px 8px -4px rgba(74,66,61,.35);font-size:14.5px}
+.pv small{font-size:11px;text-transform:none}
+.chips button[aria-selected=true]{box-shadow:0 8px 16px -8px rgba(74,66,61,.7),0 1px 0 rgba(255,255,255,.2) inset}
+.chips button{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+@media (hover:hover){
+  .card:hover{transform:rotateX(3deg) rotateY(-4deg) translateY(-7px);box-shadow:0 1px 0 #fff inset,0 30px 50px -24px rgba(74,66,61,.45)}
+  .plist li:hover{transform:translateY(-2px);background:rgba(239,229,218,.45)}
+  .chips button:hover{transform:translateY(-2px)}
+}
+.card:active{transform:scale(.985)}
+@media (max-width:899px){.panel::before{inset:10px -4px -10px 4px}}
+@media (prefers-reduced-motion:reduce){
+  .card,.card:hover,.plist li:hover,.chips button:hover{transform:none}
+  .ico{transform:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
