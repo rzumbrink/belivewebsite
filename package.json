@@ -1,0 +1,15 @@
+{
+  "name": "belive-website",
+  "private": true,
+  "description": "Belivê – Espaço de Beleza. Statische site; deze package.json bevat alleen ontwikkel- en testtools (geen runtime-afhankelijkheden).",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "prerender": "node scripts/prerender.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "lighthouse": "13.9.1",
+    "sharp": "0.35.6"
+  }
+}
