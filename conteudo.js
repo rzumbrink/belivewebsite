@@ -21,7 +21,7 @@ window.BELIVE = {
 
     /* Agendamento online (Trinks). PREENCHER: cole aqui o link da Belivê no Trinks.
        Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
-    trinks: '',
+    trinks: 'https://www.trinks.com/belive',
 
     endereco: 'R. João Forte, 589',
     bairro: 'Padre Romualdo',
