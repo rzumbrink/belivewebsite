@@ -22,9 +22,8 @@
 <meta name="theme-color" content="#F8F7F5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-var.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gilda-display-latin-400.woff2" crossorigin>
 <link rel="preload" as="image" href="video/hero-ambiente.jpg" fetchpriority="high">
 <link rel="stylesheet" href="belive.css">
 <script type="application/ld+json">
@@ -87,7 +86,7 @@
 <a href="#g-contato">Contato</a>
 <a href="#duvidas">Dúvidas</a>
 <a href="#loja">Loja</a>
-<a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive">Agendar</a>
+<a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar</a>
 </nav>
 </div>
 </header>
@@ -100,7 +99,7 @@
 <div class="wrap hero-text">
 <h1><span class="kicker h1k">Salão de beleza em Caucaia</span><span class="h1t">Beleza com<br>cuidado.</span></h1>
 <p>Cabelo e mechas, unhas, sobrancelhas, estética facial e maquiagem em um só lugar, no Padre Romualdo, em Caucaia.</p>
-<div class="cta"><a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive">Agendar online</a><a class="btn ghost" data-acao="whatsapp" href="https://wa.me/5585998184831">Falar no WhatsApp</a></div>
+<div class="cta"><a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar online</a><a class="btn ghost" data-acao="whatsapp" href="https://wa.me/5585998184831"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar no WhatsApp</a></div>
 <div class="facts"><span id="status" class="status"><i></i><span>Seg a sáb · 9h às 19h</span></span><span><svg class="ic"><use href="#i-pin"/></svg> R. João Forte, 589</span><span>★ 4,6 no Google</span></div>
 </div>
 <button id="heroPausa" class="hpause" type="button" aria-label="Pausar vídeo" aria-pressed="false" hidden><svg class="ic"><use href="#i-pausa"/></svg></button>
@@ -153,7 +152,7 @@
 <div class="pre-cat"><h3>Massagem</h3><ul><li>Massagem relaxante – R$ 180 (50 min)</li></ul></div>
 <!--/pre:precos--></div>
 <p class="note">Toque em <b>+</b> para montar seu orçamento e enviar pelo WhatsApp.<br>“a partir de” = valor inicial; o preço final depende do comprimento e volume do cabelo ou da técnica. Valores sujeitos a alteração.</p>
-<div class="cta center"><a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive">Agendar pelo Trinks</a><a class="btn" data-acao="whatsapp" href="https://wa.me/5585998184831">Tirar dúvidas no WhatsApp</a></div>
+<div class="cta center"><a class="btn main" data-acao="agendar" href="https://www.trinks.com/belive"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar pelo Trinks</a><a class="btn" data-acao="whatsapp" href="https://wa.me/5585998184831"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tirar dúvidas no WhatsApp</a></div>
 </div>
 </section>
 
@@ -182,7 +181,7 @@
 <div class="fld"><label for="fPeriodo">Período (opcional)</label><select id="fPeriodo" name="periodo"><option value="">Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Fim de tarde</option></select></div>
 <p id="fAviso" role="status"></p>
 <button class="btn main bfull" type="submit">Consultar pelo WhatsApp</button>
-<a class="btn bfull" data-acao="agendar" href="https://www.trinks.com/belive">Agendar diretamente no Trinks</a>
+<a class="btn bfull" data-acao="agendar" href="https://www.trinks.com/belive"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar diretamente no Trinks</a>
 <p class="fnote">O WhatsApp abrirá com sua solicitação. O horário não é confirmado automaticamente.</p>
 </form>
 </div>
@@ -202,7 +201,7 @@
 <div class="wrap">
 <div class="head reveal"><div class="kicker">Depoimentos</div><h2>O que dizem nossas clientes</h2><p id="notaGoogle"></p></div>
 <div class="quotes" id="listaDepoimentos" aria-label="Depoimentos de clientes"></div>
-<div class="qnav"><button type="button" class="qpausa" id="qPausa" aria-pressed="false"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar</span></button><a class="btn" data-acao="avaliacoes" href="https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&query_place_id=ChIJqff157K1wAcRhChKLC249Gg">Ver avaliações no Google</a></div>
+<div class="qnav"><button type="button" class="qpausa" id="qPausa" aria-pressed="false"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar</span></button><a class="btn" data-acao="avaliacoes" href="https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&query_place_id=ChIJqff157K1wAcRhChKLC249Gg"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg>Ver avaliações no Google</a></div>
 </div>
 </section>
 
@@ -220,7 +219,7 @@
 <button class="chip" aria-pressed="false" data-f="espaco">Nosso espaço</button>
 </div>
 <div class="gal" id="listaGaleria"></div>
-<div class="ig reveal"><div><b>Siga no Instagram</b><div class="sub">Novos trabalhos toda semana em <span class="js-iguser">@eb_espacobelive</span></div></div><a class="btn" data-acao="instagram" href="https://www.instagram.com/eb_espacobelive/">Ver Instagram</a></div>
+<div class="ig reveal"><div><b>Siga no Instagram</b><div class="sub">Novos trabalhos toda semana em <span class="js-iguser">@eb_espacobelive</span></div></div><a class="btn" data-acao="instagram" href="https://www.instagram.com/eb_espacobelive/"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Ver Instagram</a></div>
 </div>
 <dialog id="lightbox" aria-label="Foto ampliada"><img id="lbImg" alt=""><p id="lbCap"></p>
 <button class="lbnav" id="lbPrev" aria-label="Foto anterior">‹</button><button class="lbnav" id="lbNext" aria-label="Próxima foto">›</button><button class="lbnav" id="lbClose" aria-label="Fechar">×</button></dialog>
@@ -229,7 +228,7 @@
 <!-- ============ SOBRE NÓS ============ -->
 <section id="sobre" class="band">
 <div class="wrap about">
-<img class="reveal" src="img/salao.jpg" width="529" height="555" decoding="async" alt="Salão Belivê com cadeiras, espelhos e área de lavatórios" loading="lazy">
+<img class="reveal" src="img/salao.webp" width="529" height="555" decoding="async" alt="Salão Belivê com cadeiras, espelhos e área de lavatórios" loading="lazy">
 <div class="reveal">
 <div class="kicker">Sobre nós</div>
 <h2>Um salão no Padre Romualdo feito para você se sentir bem</h2>
@@ -254,7 +253,7 @@
 <div class="wrap jobs reveal">
 <div class="txt"><h2>Estamos contratando</h2>
 <p>Procuramos <strong>manicure</strong> e <strong>cabeleireiro(a) especialista em mechas</strong>. Trabalho por comissão, em um salão novo e acolhedor. Envie seu portfólio pelo WhatsApp.</p>
-<a class="btn" data-acao="vaga" href="https://wa.me/5585998184831">Quero me candidatar</a></div>
+<a class="btn" data-acao="vaga" href="https://wa.me/5585998184831"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero me candidatar</a></div>
 <div class="phone"><video id="vVaga" muted loop playsinline preload="metadata" aria-label="Vídeo: vaga para manicure na Belivê"></video><button id="vPlay" aria-label="Reproduzir vídeo" hidden><svg class="ic"><use href="#i-play"/></svg></button></div>
 </div>
 </section>
@@ -272,7 +271,7 @@
 </div>
 </div>
 <div class="map reveal" id="mapa">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&amp;query_place_id=ChIJqff157K1wAcRhChKLC249Gg" class="mapimg" data-acao="mapa" aria-label="Abrir a localização da Belivê no Google Maps"><img src="img/mapa.jpg" alt="Mapa com a localização da Belivê na R. João Forte, em Caucaia" loading="lazy"><span class="btn main"><svg class="ic" aria-hidden="true"><use href="#i-rota"/></svg>Abrir no Google Maps</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&amp;query_place_id=ChIJqff157K1wAcRhChKLC249Gg" class="mapimg" data-acao="mapa" aria-label="Abrir a localização da Belivê no Google Maps"><img src="img/mapa.webp" alt="Mapa com a localização da Belivê na R. João Forte, em Caucaia" loading="lazy"><span class="btn main"><svg class="ic" aria-hidden="true"><use href="#i-rota"/></svg>Abrir no Google Maps</span></a>
 </div>
 </div>
 </section>

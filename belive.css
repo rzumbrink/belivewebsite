@@ -1,3 +1,7 @@
+/* Fontes hospedadas no próprio site (licença OFL, ver fonts/OFL-*.txt): sem pedido ao Google, mais rápido e melhor para a LGPD */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/montserrat-latin-var.woff2) format('woff2')}
+@font-face{font-family:'Gilda Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gilda-display-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:112%;ascent-override:85%;descent-override:22%;line-gap-override:0%}
 /* ==========================================================
    BELIVÊ – folha de estilo única
    Cores do logo (taupe #4A423D sobre cinza claro) · fonte Montserrat
@@ -12,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:128px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 'Montserrat',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 'Montserrat','Montserrat Fallback',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:300;margin:0;line-height:1.2;letter-spacing:-.01em}
 b,strong{font-weight:500}
 a{color:inherit}
@@ -590,3 +594,6 @@ section,.grp-sec{padding:clamp(60px,7vw,88px) 0}
 
 /* Vooraf ingevulde inhoud voor zoekmachines (scripts/prerender.js); app.js vervangt die in de browser */
 .pre-cat h3{margin:1rem 0 .4rem}.pre-cat ul{margin:0 0 1rem;padding-left:1.2rem;line-height:1.7}
+
+/* CLS: palavras animadas não alteram a altura do título */
+.hero h1 .w{margin-bottom:-.14em}

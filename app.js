@@ -116,7 +116,7 @@
   /* ---------- Serviços ---------- */
   $('#listaServicos').innerHTML = D.servicos.map((s, i) =>
     '<article class="card reveal"' + (s.cursor ? ' data-cursor="' + esc(s.cursor) + '"' : '') + '><span class="num">' + String(i + 1).padStart(2, '0') + '</span><div class="ctext"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.texto) +
-    '</p><div class="cfoot"><span class="from">' + esc(s.desde) + '</span><button type="button" data-tab="' + esc(s.tab) + '">Ver preços →</button></div></div>' + (s.foto ? '<img class="cimg" src="img/' + esc(s.foto) + '.jpg" alt="' + esc(s.nome) + ' na Belivê, salão de beleza em Caucaia" loading="lazy" decoding="async">' : '') + '</article>').join('');
+    '</p><div class="cfoot"><span class="from">' + esc(s.desde) + '</span><button type="button" data-tab="' + esc(s.tab) + '">Ver preços →</button></div></div>' + (s.foto ? '<img class="cimg" src="img/' + esc(s.foto) + '.webp" alt="' + esc(s.nome) + ' na Belivê, salão de beleza em Caucaia" loading="lazy" decoding="async">' : '') + '</article>').join('');
 
   /* ---------- Tabela de preços (busca + categoria) ---------- */
   const cats = Object.keys(D.precos), catSel = $('#categoria'), lista = $('#lista'), busca = $('#busca'), contagem = $('#contagem');
@@ -225,7 +225,7 @@
   const real = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const cores = { Wella: ['#E7D9CB', '#B08D6E', '#4A423D'], Sebastian: ['#2F2A27', '#1E1A18', '#D8B77C'], London: ['#DCC9C1', '#7D5E55', '#4A423D'], 'M Karrari': ['#C9D4C0', '#5D6E55', '#3E4A38'], WU: ['#EFD9CD', '#A8746A', '#4A423D'], Truss: ['#2B2B2B', '#141414', '#D4AF7A'] };
   function desenho(tipo, marca) {
-    if (tipo && tipo.startsWith('foto:')) return '<img src="img/' + esc(tipo.slice(5)) + '.jpg" alt="" loading="lazy">';
+    if (tipo && tipo.startsWith('foto:')) return '<img src="img/' + esc(tipo.slice(5)) + '.webp" alt="" loading="lazy">';
     const [c, t, tx] = cores[marca] || ['#E4DED7', '#8C7258', '#4A423D'], lab = marca === 'Sebastian' || marca === 'Truss' ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.82)';
     const nome = '<text x="50" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="' + Math.min(11, 62 / marca.length).toFixed(1) + '" fill="' + tx + '">' + esc(marca.toUpperCase()) + '</text>';
     const L = (y, h) => '<rect x="30" y="' + y + '" width="40" height="' + h + '" rx="3" fill="' + lab + '"/>';
@@ -315,12 +315,12 @@
   const gal = $('#listaGaleria'); let filtro = 'todos', vis = [];
   function galeria() {
     vis = D.galeria.filter(g => filtro === 'todos' || g.grupo === filtro);
-    gal.innerHTML = vis.map((g, i) => '<button type="button" data-i="' + i + '" aria-label="Ampliar: ' + esc(g.legenda) + '"><img src="img/' + esc(g.foto) + '.jpg" alt="' + esc(g.alt) + '" loading="lazy"><span>' + esc(g.legenda) + '</span></button>').join('');
+    gal.innerHTML = vis.map((g, i) => '<button type="button" data-i="' + i + '" aria-label="Ampliar: ' + esc(g.legenda) + '"><img src="img/' + esc(g.foto) + '.webp" alt="' + esc(g.alt) + '" loading="lazy"><span>' + esc(g.legenda) + '</span></button>').join('');
   }
   $('#filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filtro = b.dataset.f; $$('#filtros .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); galeria(); });
   galeria();
   const lb = $('#lightbox'); let li = 0, lbl = [];
-  const lbShow = i => { li = (i + lbl.length) % lbl.length; const g = lbl[li]; $('#lbImg').src = 'img/' + g.foto + '.jpg'; $('#lbImg').alt = g.alt; $('#lbCap').textContent = g.legenda; };
+  const lbShow = i => { li = (i + lbl.length) % lbl.length; const g = lbl[li]; $('#lbImg').src = 'img/' + g.foto + '.webp'; $('#lbImg').alt = g.alt; $('#lbCap').textContent = g.legenda; };
   function abrirLb(l, i) { lbl = l; lbShow(i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); track('galeria', { foto: lbl[li].foto }); }
   gal.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) abrirLb(vis, +b.dataset.i); });
   $('#lbPrev').onclick = () => lbShow(li - 1); $('#lbNext').onclick = () => lbShow(li + 1); $('#lbClose').onclick = () => lb.close();
@@ -330,7 +330,7 @@
 
   /* ---------- Equipe ---------- */
   $('#listaEquipe').innerHTML = D.equipe.map(p => {
-    const foto = p.foto ? '<img class="av" src="img/' + esc(p.foto) + '.jpg" alt="' + esc(p.nome) + ' – ' + esc(p.funcao) + ' na Belivê">' : '<div class="av" aria-hidden="true">' + esc(p.nome[0]) + '</div>';
+    const foto = p.foto ? '<img class="av" src="img/' + esc(p.foto) + '.webp" alt="' + esc(p.nome) + ' – ' + esc(p.funcao) + ' na Belivê">' : '<div class="av" aria-hidden="true">' + esc(p.nome[0]) + '</div>';
     const corpo = foto + '<b>' + esc(p.nome) + '</b><span>' + esc(p.funcao) + '</span>';
     return p.insta ? '<a class="person reveal" href="https://www.instagram.com/' + esc(p.insta) + '/" target="_blank" rel="noopener" aria-label="' + esc(p.nome) + ' no Instagram">' + corpo + '</a>' : '<div class="person reveal">' + corpo + '</div>';
   }).join('');
@@ -405,7 +405,7 @@
   $$('[data-count]').forEach(el => cobs.observe(el));
 
   /* ---------- Antes e depois ---------- */
-  if (D.antesDepois) { $('#baAntes').src = 'img/' + D.antesDepois.antes + '.jpg'; $('#baDepois').src = 'img/' + D.antesDepois.depois + '.jpg'; $('#baTit').textContent = D.antesDepois.legenda; }
+  if (D.antesDepois) { $('#baAntes').src = 'img/' + D.antesDepois.antes + '.webp'; $('#baDepois').src = 'img/' + D.antesDepois.depois + '.webp'; $('#baTit').textContent = D.antesDepois.legenda; }
   $('#baRange').addEventListener('input', e => $('#ba').style.setProperty('--p', e.target.value + '%'));
 
   /* ---------- Vídeo da vaga ---------- */
