@@ -14,6 +14,8 @@ window.BELIVE = {
   config: {
     site: 'https://belivewebsite.vercel.app',        // PREENCHER quando tiver o domínio próprio (sem barra no final)
     nome: 'Belivê – Espaço de Beleza',
+    razaoSocial: 'Espaço Belivê',
+    cnpj: '53.852.169/0001-36',
     whatsapp: '5585998184831',                       // DDI + DDD + número, só dígitos
     telefone: '(85) 99818-4831',
     instagram: 'https://www.instagram.com/eb_espacobelive/',

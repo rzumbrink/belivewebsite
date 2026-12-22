@@ -212,7 +212,7 @@ const offerOf = ([nome, valor]) => {
 };
 const salao = {
   '@context': 'https://schema.org', '@type': 'BeautySalon', '@id': site + '/#salao',
-  name: C.nome, alternateName: 'Belivê', url: site + '/',
+  name: C.nome, legalName: C.razaoSocial, taxID: C.cnpj, alternateName: 'Belivê', url: site + '/',
   image: [`${site}/img/og.jpg`, site + biggest(D.hero.foto)], logo: site + '/logo.png',
   description: D.seo.descricao,
   telephone: '+' + C.whatsapp.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, '$1 $2 $3-$4'),
@@ -240,7 +240,7 @@ const jsRaw = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
 const hero = D.hero;
 const heroV = manifest[hero.foto];
 const ctx = {
-  seoTitulo: esc(D.seo.titulo), seoDescricao: esc(D.seo.descricao), site, nome: esc(C.nome),
+  seoTitulo: esc(D.seo.titulo), seoDescricao: esc(D.seo.descricao), site, nome: esc(C.nome), razaoSocial: esc(C.razaoSocial), cnpj: esc(C.cnpj),
   bairro: esc(C.bairro), cidade: esc(C.cidade), uf: esc(C.uf), cep: esc(C.cep), endereco: esc(C.endereco),
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
@@ -279,7 +279,7 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
 fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
-  .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|instagramUser)\}\}/g, (m, k) => ctx[k]));
+  .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
