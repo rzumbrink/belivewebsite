@@ -80,7 +80,7 @@ cats.forEach(c => D.precos[c].forEach(([nome, valor]) => {
 const servicos = D.servicos.map(s => {
   const id = 'p-' + slug(s.tab);
   return `<article class="card">
-  <span class="ico">${icon(s.icone)}</span>
+  ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
   <h3>${esc(s.nome)}</h3>
   <p>${esc(s.texto)}</p>
   <p class="from">${esc(s.desde)}</p>

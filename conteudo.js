@@ -64,13 +64,13 @@ window.BELIVE = {
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
   servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Padre Romualdo, em Caucaia. Veja os valores abaixo e agende online.',
   servicos: [
-    { nome: 'Cabelo', icone: 'tesoura', desde: 'a partir de R$ 40', tab: 'Cabelo',
+    { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
-    { nome: 'Manicure e pedicure', icone: 'esmalte', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
+    { nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
       texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.' },
-    { nome: 'Sobrancelhas e cílios', icone: 'olho', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
+    { nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
       texto: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading.' },
-    { nome: 'Maquiagem', icone: 'pincel', desde: 'a partir de R$ 150', tab: 'Maquiagem',
+    { nome: 'Maquiagem', icone: 'pincel', foto: 'trab-make', pos: '50% 30%', desde: 'a partir de R$ 150', tab: 'Maquiagem',
       texto: 'Maquiagem social, artística e de noiva, com ou sem cílios. Também atendemos a domicílio.' },
     { nome: 'Estética facial', icone: 'brilho', desde: 'a partir de R$ 70', tab: 'Estética facial',
       texto: 'Limpeza de pele, limpeza profunda, hidragloss e spa facial.' },

@@ -112,6 +112,9 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px
 .card{display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .ico{grid-row:1 / span 4;width:56px;height:64px;display:grid;place-items:center;background:var(--blush);border-radius:999px 999px 14px 14px;color:var(--ink)}
 .ico .ic{width:24px;height:24px}
+.ico-foto{width:88px;height:112px;overflow:hidden;background:var(--blush)}
+.ico-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.card:has(.ico-foto){grid-template-columns:88px 1fr}
 .card h3{font-size:25px;line-height:1.15}
 .card p{font-size:15px;color:var(--ink-2)}
 .card .from{font-weight:500;color:var(--ink);font-size:14px;margin-top:2px}
@@ -283,7 +286,7 @@ html:not(.js) .map-btn{display:none}
   .arch-b{display:block;position:absolute;left:-44px;bottom:0;width:176px;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;border:6px solid var(--bg);box-shadow:var(--shadow)}
   .stamp{right:-18px;top:36px;bottom:auto}
   .cards{grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{grid-template-columns:1fr;padding:28px 26px}
+  .card,.card:has(.ico-foto){grid-template-columns:1fr;padding:28px 26px}
   .ico{grid-row:auto;margin-bottom:14px}
   .chips{justify-content:center;flex-wrap:wrap;overflow:visible;margin:0 0 24px;padding:0}
   #fotos .chips{justify-content:center}
