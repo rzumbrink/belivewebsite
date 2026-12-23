@@ -12,7 +12,7 @@ window.BELIVE = {
 
   /* ---------- Dados gerais ---------- */
   config: {
-    site: 'https://belivewebsite.vercel.app',        // PREENCHER quando tiver o domínio próprio (sem barra no final)
+    site: 'https://espacobelive.com.br',               // domínio próprio (sem barra no final)
     nome: 'Belivê – Espaço de Beleza',
     razaoSocial: 'Espaço Belivê',
     cnpj: '53.852.169/0001-36',
