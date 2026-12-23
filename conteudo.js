@@ -140,6 +140,7 @@ window.BELIVE = {
     { foto: 'make-olho-marrom', grupo: 'maquiagem', legenda: 'Maquiagem em tons terrosos', alt: 'Maquiagem com sombra marrom, delineado e gloss nos lábios' },
     { foto: 'make-penteado-preso', grupo: 'maquiagem', legenda: 'Maquiagem e penteado', alt: 'Penteado preso com mechas onduladas e maquiagem em tons neutros' },
     { foto: 'make-detalhe', grupo: 'maquiagem', legenda: 'Detalhe do olhar', alt: 'Close de maquiagem com delineado, cílios e gloss' },
+    { foto: 'make-vestido-vermelho', grupo: 'maquiagem', legenda: 'Produção para festa', alt: 'Maquiagem e penteado semipreso com cachos, vestido vermelho' },
     { foto: 'trab-unhas', destaque: true, grupo: 'unhas', legenda: 'Unhas – antes e depois', alt: 'Unhas antes e depois da esmaltação' },
     { foto: 'trab-sobrancelha', grupo: 'sobrancelhas', legenda: 'Brow e lash lifting', alt: 'Sobrancelhas e cílios após brow e lash lifting' },
     { foto: 'brow-antes-depois', grupo: 'sobrancelhas', legenda: 'Design de sobrancelhas – antes e depois', alt: 'Sobrancelhas antes e depois do design' },
