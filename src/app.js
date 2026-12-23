@@ -56,13 +56,19 @@
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
+    var ehFotos = grupo.getAttribute('data-filtro') === 'fotos', MAX_TODAS = 4;
+    function aplicar(f) {
+      itens.forEach(function (el, i) {
+        el.hidden = f === 'todas' ? (ehFotos && i >= MAX_TODAS) : el.getAttribute('data-g') !== f;
+      });
+    }
     grupo.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-f]');
       if (!b) return;
-      var f = b.getAttribute('data-f');
       $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      itens.forEach(function (el) { el.hidden = !(f === 'todas' || el.getAttribute('data-g') === f); });
+      aplicar(b.getAttribute('data-f'));
     });
+    aplicar('todas');
   });
 
   /* ---------- produtos: filtro por categoria + busca + 'ver mais' (lista curta no início) ---------- */
