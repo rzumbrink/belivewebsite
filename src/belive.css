@@ -336,3 +336,12 @@ html:not(.js) .map-btn{display:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 @media print{.top,.mbar,#lb{display:none}}
+
+/* ---------- agendar pelo WhatsApp na tabela de preços ---------- */
+.wa-row{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -6px -8px 0;border-radius:50%;color:var(--ink)}
+.wa-row .ic{width:20px;height:20px;padding:7px;box-sizing:content-box;border-radius:50%;border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s}
+.wa-row:hover .ic,.wa-row:focus-visible .ic{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist li{align-items:center}
+.panel-wa{text-align:center;margin:10px 0 14px}
+@media(min-width:900px){.plist li{break-inside:avoid}}
+.plist .pn{flex:1;min-width:0}

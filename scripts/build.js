@@ -96,8 +96,12 @@ const precoPaineis = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<div class="panel" role="tabpanel" id="${id}" aria-labelledby="t-${id}"${i ? ' hidden' : ''}>
   <h4 class="sr">${esc(c)}</h4>
-  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) =>
-    `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span></li>`).join('')}</ul>
+  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) => {
+    const p = precoParse(valor);
+    const msg = `Olá! Quero agendar na Belivê: ${nome}${p.num != null ? ` (${p.de ? 'a partir de ' : ''}${p.texto})` : ''}. Quais horários vocês têm disponíveis?`;
+    return `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+  }).join('')}</ul>
+  <p class="panel-wa"><a class="btn btn-line btn-sm" href="${wa(`Olá! Quero agendar um horário na Belivê (${c}). Quais horários vocês têm disponíveis?`)}" target="_blank" rel="noopener">${icon('whatsapp')}Agendar ${esc(c.toLowerCase())} pelo WhatsApp</a></p>
 </div>`;
 }).join('\n');
 
