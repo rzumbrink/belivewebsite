@@ -254,7 +254,7 @@ window.BELIVE = {
 
   /* ---------- Equipe (foto: nome-base em img/, ou vazio) ---------- */
   equipe: [
-    { nome: 'Regi', funcao: 'Cabelo', foto: '' },
+    { nome: 'Regi', funcao: 'Cabelo', foto: 'regi' },
     { nome: 'Naty', funcao: 'Hair colorist', foto: 'naty', insta: 'naty_brota' },
     { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: 'mikael', insta: '_mikaelmedeirosbeauty' },
     { nome: 'John', funcao: 'Cabelo', foto: 'john' },
@@ -265,7 +265,7 @@ window.BELIVE = {
     { nome: 'Milena', funcao: 'Manicure', foto: 'milena' },
     { nome: 'Dora', funcao: 'Manicure', foto: 'dora' },
     { nome: 'Lidia', funcao: 'Manicure', foto: 'lidia' },
-    { nome: 'Mariana', funcao: 'Recepção', foto: '' }
+    { nome: 'Mariana', funcao: 'Recepção', foto: 'mariana' }
   ],
 
   /* ---------- Vagas (ativo: false esconde a seção e o link do menu) ---------- */
