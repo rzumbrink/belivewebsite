@@ -84,6 +84,7 @@ const PAGINAS = [
       ['Vocês fazem spa dos pés?', 'Sim. O spa dos pés custa R$ 100, e também temos plástica podal a partir de R$ 100.'],
       ['Preciso agendar?', 'Atendemos com hora marcada e por ordem de chegada. Para alongamento, recomendamos agendar.']
     ],
+    antesDepois: { titulo: 'Esmaltação: antes e depois', texto: 'Arraste a linha para comparar. Foto real de um atendimento na Belivê.', antes: 'unhas-antes', depois: 'unhas-depois', altAntes: 'Unhas antes da esmaltação', altDepois: 'Unhas depois da esmaltação na Belivê' },
     zap: 'Olá! Quero saber mais sobre manicure e pedicure na Belivê.',
     irmas: ['mechas-caucaia', 'sobrancelhas-caucaia']
   },
@@ -198,6 +199,12 @@ ${lista2}
 <ul class="lp-team">${equipe(p.equipe).map(e => '<li>' + (e.foto ? '<img src="/img/' + esc(e.foto) + '.webp" alt="' + esc(e.nome) + ' – ' + esc(e.funcao) + ' na Belivê" width="64" height="64" loading="lazy">' : '') + '<b>' + esc(e.nome) + '</b><span>' + esc(e.funcao) + '</span></li>').join('')}</ul>
 </div></section>
 
+${p.antesDepois ? `<section class="lp-sec"><div class="wrap lp-ba">
+<h2>${esc(p.antesDepois.titulo)}</h2>
+<p>${esc(p.antesDepois.texto)}</p>
+<div class="ba"><img src="/img/${esc(p.antesDepois.depois)}.webp" alt="${esc(p.antesDepois.altDepois)}" width="449" height="300" loading="lazy"><img class="top" src="/img/${esc(p.antesDepois.antes)}.webp" alt="${esc(p.antesDepois.altAntes)}" width="449" height="300" loading="lazy"><span class="lb" style="left:12px">Antes</span><span class="lb" style="right:12px">Depois</span><div class="line"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: arraste ou use as setas"></div>
+</div></section>
+` : ''}
 <section class="lp-sec tint"><div class="wrap">
 <h2>Perguntas frequentes</h2>
 ${p.faq.map(([q, a]) => '<details class="fq"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n')}
@@ -217,6 +224,7 @@ ${p.faq.map(([q, a]) => '<details class="fq"><summary>' + esc(q) + '</summary><p
 </main>
 <footer class="lp-foot"><div class="wrap">© 2026 Belivê – Espaço de Beleza · Caucaia, CE · <a href="/privacidade.html">Política de privacidade</a><span id="cookiesWrap"> · <a href="#" id="cookiesDeNovo">Preferências de cookies</a></span></div></footer>
 <script src="/rastreio.js" defer></script>
+${p.antesDepois ? '<script src="/antes-depois.js" defer></script>\n' : ''}
 </body>
 </html>
 `;

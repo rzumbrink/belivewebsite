@@ -367,7 +367,6 @@
 
   /* ---------- Antes e depois ---------- */
   if (D.antesDepois) { $('#baAntes').src = 'img/' + D.antesDepois.antes + '.webp'; $('#baDepois').src = 'img/' + D.antesDepois.depois + '.webp'; $('#baTit').textContent = D.antesDepois.legenda; }
-  $('#baRange').addEventListener('input', e => $('#ba').style.setProperty('--p', e.target.value + '%'));
 
   /* ---------- Vídeo da vaga ---------- */
   const vid = $('#vVaga'), vp = $('#vPlay');

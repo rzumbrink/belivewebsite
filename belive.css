@@ -631,3 +631,8 @@ section,.grp-sec{padding:clamp(60px,7vw,88px) 0}
 .lp-links a{color:var(--brand);text-underline-offset:4px}
 .lp-foot{padding:28px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
 @media(max-width:760px){.lp-end{grid-template-columns:1fr;gap:28px}.lp-hero{padding:32px 0 40px}.lp-sec{padding:40px 0}.lp-prices li{font-size:15px}}
+
+/* comparador antes/depois: foco visível para teclado */
+.ba:focus-within{outline:2px solid var(--brand);outline-offset:4px}
+.lp-ba{max-width:640px}
+.lp-ba .ba{margin-top:18px;border-radius:var(--r)}

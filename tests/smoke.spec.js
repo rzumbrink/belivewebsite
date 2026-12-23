@@ -101,3 +101,22 @@ test('sem códigos configurados não aparece aviso de cookies', async ({ page })
   await expect(page.locator('.cookies')).toHaveCount(0);
   await expect(page.locator('#cookiesWrap')).toBeHidden();
 });
+
+for (const [url, sel] of [['/#galeria', '#baRange'], ['/manicure-caucaia/', '.lp-ba input[type=range]']]) {
+  test('comparador antes/depois em ' + url + ': teclado altera a posição e tem foco visível', async ({ page }) => {
+    await page.goto(url);
+    const r = page.locator(sel);
+    await r.scrollIntoViewIfNeeded();
+    await r.focus();
+    const ba = page.locator(sel + ' >> xpath=..');
+    const antes = await ba.evaluate(e => getComputedStyle(e).getPropertyValue('--p').trim());
+    await r.press('ArrowRight');
+    await r.press('ArrowRight');
+    const depois = await ba.evaluate(e => getComputedStyle(e).getPropertyValue('--p').trim());
+    expect(antes).toBe('50%');
+    expect(parseFloat(depois)).toBeGreaterThan(50);
+    expect(await r.getAttribute('aria-valuetext')).toMatch(/% da foto de antes/);
+    const outline = await ba.evaluate(e => getComputedStyle(e).outlineStyle);
+    expect(outline).not.toBe('none');
+  });
+}
