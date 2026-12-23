@@ -53,7 +53,7 @@ window.BELIVE = {
 
   /* ---------- Início ---------- */
   hero: {
-    video: 'hero-video-2',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
+    video: 'hero-video-3',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
     texto: 'Cabelo, unhas, sobrancelhas, maquiagem e depilação no Padre Romualdo, em Caucaia. Escolha o serviço e o horário e agende online.',
     foto: 'mechas-ondas',
