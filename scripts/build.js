@@ -122,9 +122,10 @@ const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.h
   `<button type="button" data-f="${esc(f.id)}" aria-pressed="${i === 0}">${esc(f.nome)}</button>`).join('');
 
 /* ---------- produtos (só com foto) ---------- */
+const LOJA = D.lojaConfig.ativa !== false; /* seção Produtos ligada/desligada em conteudo.js */
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
-if (semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
+if (LOJA && semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
 const porCat = {}; comFoto.forEach(p => (porCat[p[2]] = porCat[p[2]] || []).push(p));
 const variados = []; // uma foto por categoria de cada vez: os primeiros produtos mostrados têm variedade
 for (let i = 0; variados.length < comFoto.length; i++) Object.values(porCat).forEach(l => { if (l[i]) variados.push(l[i]); });
@@ -187,10 +188,11 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faq = D.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
-const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ['produtos', 'Produtos'], ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
+const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
   .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
   .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ');
 
@@ -249,7 +251,7 @@ const salao = {
   potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } }
 };
 /* aggregateRating bewust niet in JSON-LD: Google staat zelf-gepubliceerde sterren voor een lokaal bedrijf niet toe. De score blijft zichtbaar op de pagina. */
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItens.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 /* ---------- página ---------- */
@@ -287,6 +289,7 @@ const ctx = {
 };
 // logo.webp is niet in het manifest: voeg toe als het ontbreekt
 function render(tpl) {
+  if (!LOJA) tpl = tpl.replace(/<!-- 4\. PRODUTOS -->[\s\S]*?<\/section>\s*/, '');
   const out = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in ctx)) throw new Error('Onbekende plek in template: ' + m);
     return ctx[k];
