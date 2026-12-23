@@ -187,10 +187,13 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
+/* sem loja: esconde perguntas sobre a loja e a frase que a menciona */
+const lojaAtivo = !!(D.lojaConfig && D.lojaConfig.ativo);
+D.faq = lojaAtivo ? D.faq : D.faq.filter(f => !/da loja/.test(f.p)).map(f => ({ ...f, r: f.r.replace(/\s*Muitos deles você também encontra na nossa loja\./, '') }));
 const faq = D.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
-const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ['produtos', 'Produtos'], ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
+const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(lojaAtivo ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
   .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
   .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ');
 
@@ -300,7 +303,7 @@ const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
+fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8').replace(/<!--loja-->([\s\S]*?)<!--\/loja-->\n?/, (m, x) => lojaAtivo ? x : '')));
 fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);

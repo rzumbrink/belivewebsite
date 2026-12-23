@@ -160,6 +160,7 @@ window.BELIVE = {
      Formato: [nome, marca, categoria, preço, 'foto:arquivo', [variações opcionais]]
      Só aparecem produtos com 'foto:...' (regra do site). Os sem foto ficam aqui, prontos para quando houver foto. */
   lojaConfig: {
+    ativo: false, /* false = esconde a seção Produtos e o link do menu (ligue quando tiver as fotos) */
     aviso: 'Retirada no salão, de segunda a sábado, das 9h às 19h. Não fazemos entrega.',
     mensagem: 'Reserve pelo WhatsApp e retire quando quiser.'
   },
