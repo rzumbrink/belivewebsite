@@ -360,8 +360,8 @@ html:not(.js) .map-btn{display:none}
 html.js .plist.curta:not(.aberta) li[data-extra]{display:none}
 html:not(.js) [data-mais-precos]{display:none}
 .mais-precos{display:flex;justify-content:center;margin:6px 0 10px}
-.btn-mais{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
-.btn-mais::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.btn-mais{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-mais::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .btn-mais[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
 .btn-mais:hover{background:rgba(239,229,218,.6);border-color:var(--ink)}
 .btn-mais:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
