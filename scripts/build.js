@@ -111,7 +111,7 @@ const precoPaineis = cats.map((c, i) => {
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
   const href = biggest(g.foto);
-  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`;
+  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', g.pos ? `<img style="object-position:${esc(g.pos)}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
 }).join('\n');
 const usados = new Set(D.galeria.map(g => g.grupo));
 const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.has(f.id)).map((f, i) =>
@@ -121,7 +121,10 @@ const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.h
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
 if (semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
-const ordenados = [...comFoto, ...D.produtos.filter(p => !/^foto:/.test(p[4]))];
+const porCat = {}; comFoto.forEach(p => (porCat[p[2]] = porCat[p[2]] || []).push(p));
+const variados = []; // uma foto por categoria de cada vez: os primeiros produtos mostrados têm variedade
+for (let i = 0; variados.length < comFoto.length; i++) Object.values(porCat).forEach(l => { if (l[i]) variados.push(l[i]); });
+const ordenados = [...variados, ...D.produtos.filter(p => !/^foto:/.test(p[4]))];
 const pcats = [...new Set(ordenados.map(p => p[2]))];
 const produtoFiltros = ['Todos', ...pcats].map((c, i) =>
   `<button type="button" data-f="${i ? esc(slug(c)) : 'todas'}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
@@ -129,7 +132,8 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
   const temFoto = /^foto:/.test(foto);
   const f = foto.replace(/^foto:/, '');
   const msg = `Olá! Quero reservar na Belivê: ${nome} (${marca}) – ${brl(preco)}. Retiro no salão.`;
-  return `<article class="prod${temFoto ? '' : ' prod-s'}" data-g="${esc(slug(cat))}">
+  const q = slug([nome, marca, cat, (opcoes || []).join(' ')].join(' ')).replace(/-/g, ' ');
+  return `<article class="prod${temFoto ? '' : ' prod-s'}" data-g="${esc(slug(cat))}" data-q="${esc(q)}">
   ${temFoto ? `<div class="pimg">${img(f, { alt: `${nome} – ${marca}`, sizes: '(min-width:900px) 200px, 44vw' })}</div>` : ''}
   <p class="pm">${esc(marca)}</p>
   <h3>${esc(nome)}</h3>
@@ -201,6 +205,7 @@ const icones = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   sym('relogio', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   sym('calendario', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
   sym('seta', '<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  sym('busca', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
   sym('menu', '<path d="M4 8h16M4 16h16"/>'),
   sym('x', '<path d="M6 6l12 12M18 6 6 18"/>'),
   sym('esq', '<path d="m15 5-7 7 7 7"/>'),
@@ -269,7 +274,7 @@ const ctx = {
   heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
-  lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos,
+  lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
   mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
   logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),

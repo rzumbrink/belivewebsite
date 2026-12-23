@@ -111,7 +111,15 @@
     <header class="head"><p class="kicker">Loja</p><h2 id="h-produtos">Produtos</h2><p>{{lojaMensagem}}</p></header>
     <p class="aviso"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>{{lojaAviso}}</p>
     <div class="chips" role="group" aria-label="Filtrar produtos" data-filtro="produtos">{{produtoFiltros}}</div>
-    <div class="prods" id="lista-produtos">{{produtos}}</div>
+    <form class="busca" role="search" data-busca onsubmit="return false">
+      <label class="sr" for="busca-produtos">Buscar produto ou marca</label>
+      <svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg>
+      <input type="search" id="busca-produtos" name="q" placeholder="Buscar produto ou marca" autocomplete="off" enterkeyhint="search">
+    </form>
+    <p class="busca-n" aria-live="polite" data-busca-n></p>
+    <div class="prods" id="lista-produtos" data-total="{{produtosTotal}}">{{produtos}}</div>
+    <p class="busca-vazio" data-busca-vazio hidden>Nenhum produto encontrado. <a href="{{urlWhats}}" target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>: talvez tenhamos o que você procura.</p>
+    <p class="center"><button type="button" class="btn btn-line" data-mais hidden>Ver mais produtos</button></p>
   </div>
 </section>
 
