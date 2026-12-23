@@ -188,7 +188,7 @@ const faq = D.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)
 
 /* ---------- navegação ---------- */
 const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ['produtos', 'Produtos'], ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
-  .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
+  .concat([['localizacao', 'Localização']])
   .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ');
 
 /* ---------- ícones (sprite) ---------- */
@@ -276,7 +276,7 @@ const ctx = {
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
-  equipe, nota, depoimentos, vagas, horarios, faq,
+  footVagas: vagasAtivo ? '<a href="#vagas">Trabalhe conosco</a>' : '', equipe, nota, depoimentos, vagas, horarios, faq,
   mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
   logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
