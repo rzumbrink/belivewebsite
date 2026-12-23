@@ -274,7 +274,9 @@ window.BELIVE = {
     titulo: 'Estamos contratando',
     texto: 'No momento procuramos apenas cabeleireiro(a), com experiência em mechas. A vaga de manicure já foi preenchida. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
-    mensagem: 'Olá! Tenho interesse na vaga de cabeleireiro(a) da Belivê.'
+    mensagem: 'Olá! Tenho interesse na vaga de cabeleireiro(a) da Belivê.',
+    imagem: 'vaga-cabeleireiro',
+    imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
   },
 
   /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */
