@@ -268,7 +268,7 @@ const ctx = {
   bairro: esc(C.bairro), cidade: esc(C.cidade), uf: esc(C.uf), cep: esc(C.cep), endereco: esc(C.endereco),
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
-  preloadHero: `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
+  preloadHero: hero.video ? `<link rel="preload" as="image" href="/img/${hero.video}.webp" fetchpriority="high">` : `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
   robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
@@ -278,7 +278,9 @@ const ctx = {
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
-  heroImg: img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
+  heroImg: hero.video
+    ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de uma cliente mostrando o cabelo no salão Belivê"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
+    : img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
   heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,

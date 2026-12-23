@@ -214,3 +214,15 @@
     document.body.classList.toggle('hero-cta', e[0].isIntersecting);
   }).observe(b);
 })();
+
+/* Video in de hero: pauzeknop, en niet automatisch afspelen bij "minder beweging". */
+(function () {
+  var v = document.querySelector('.hero video'), b = document.querySelector('.vbtn');
+  if (!v || !b) return;
+  function ui() { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+  v.addEventListener('play', ui);
+  v.addEventListener('pause', ui);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  ui();
+})();
