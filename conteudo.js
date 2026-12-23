@@ -262,6 +262,7 @@ window.BELIVE = {
     { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: 'deborah' },
     { nome: 'Daniele', funcao: 'Manicure', foto: 'daniele' },
     { nome: 'Thais', funcao: 'Manicure', foto: 'thais' },
+    { nome: 'Milena', funcao: 'Manicure', foto: '' },
     { nome: 'Dora', funcao: 'Manicure', foto: 'dora' },
     { nome: 'Lidia', funcao: 'Manicure', foto: 'lidia' },
     { nome: 'Mariana', funcao: 'Recepção', foto: '' }
