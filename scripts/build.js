@@ -95,6 +95,7 @@ const servicos = D.servicos.map(s => {
 </article>`;
 }).join('\n');
 
+const LIMITE_PRECOS = 10; /* serviços visíveis de início em cada categoria; o resto abre em 'Ver todos' */
 const precoTabs = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c)}</button>`;
@@ -103,11 +104,12 @@ const precoPaineis = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<div class="panel" role="tabpanel" id="${id}" aria-labelledby="t-${id}"${i ? ' hidden' : ''}>
   <h4 class="sr">${esc(c)}</h4>
-  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) => {
+  <ul class="plist${D.precos[c].length > LIMITE_PRECOS ? ' curta' : ''}">${D.precos[c].map(([nome, valor, dur], k) => {
     const p = precoParse(valor);
     const msg = `Olá! Quero agendar na Belivê: ${nome}${p.num != null ? ` (${p.de ? 'a partir de ' : ''}${p.texto})` : ''}. Quais horários vocês têm disponíveis?`;
-    return `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
-  }).join('')}</ul>
+    return `<li${k >= LIMITE_PRECOS ? ' data-extra' : ''}><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+  }).join('')}</ul>${D.precos[c].length > LIMITE_PRECOS ? `
+  <p class="center"><button type="button" class="btn btn-line btn-sm" data-mais-precos aria-expanded="false">Ver todos os serviços (${D.precos[c].length - LIMITE_PRECOS} a mais)</button></p>` : ''}
   <p class="panel-wa"><a class="btn btn-line btn-sm" href="${wa(`Olá! Quero agendar um horário na Belivê (${c}). Quais horários vocês têm disponíveis?`)}" target="_blank" rel="noopener">${icon('whatsapp')}Agendar ${esc(c.toLowerCase())} pelo WhatsApp</a></p>
 </div>`;
 }).join('\n');

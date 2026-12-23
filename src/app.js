@@ -107,6 +107,17 @@
     desenhar();
   })();
 
+  /* ---------- preços: 'ver todos os serviços' ---------- */
+  $$('[data-mais-precos]').forEach(function (b) {
+    var ul = b.closest('.panel').querySelector('.plist'), txt = b.textContent;
+    b.addEventListener('click', function () {
+      var abre = !ul.classList.contains('aberta');
+      ul.classList.toggle('aberta', abre);
+      b.setAttribute('aria-expanded', String(abre));
+      b.textContent = abre ? 'Mostrar menos' : txt;
+    });
+  });
+
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
   if (lb && typeof lb.showModal === 'function') {

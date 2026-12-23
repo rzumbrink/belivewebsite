@@ -355,3 +355,8 @@ html:not(.js) .map-btn{display:none}
 .panel-wa{text-align:center;margin:10px 0 14px}
 @media(min-width:900px){.plist li{break-inside:avoid}}
 .plist .pn{flex:1;min-width:0}
+
+/* tabela de preços: lista curta + ver todos */
+html.js .plist.curta:not(.aberta) li[data-extra]{display:none}
+html:not(.js) [data-mais-precos]{display:none}
+[data-mais-precos]{margin-top:14px}
