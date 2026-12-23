@@ -121,12 +121,12 @@ for (const [url, sel] of [['/#galeria', '#baRange'], ['/manicure-caucaia/', '.lp
   });
 }
 
-test('loja: Dream Shield e Umectante CMC mostram a foto do produto', async ({ page }) => {
+test('loja: produtos inativos não aparecem; outros produtos London continuam', async ({ page }) => {
   await page.goto('/#loja');
-  for (const nome of ['Dream Shield', 'Umectante CMC']) {
-    await page.fill('#lBusca', nome);
-    const img = page.locator('#lProdutos .prod', { hasText: nome }).first().locator('.pimg img');
-    await img.scrollIntoViewIfNeeded();
-    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
-  }
+  await page.fill('#lBusca', 'Dream Shield');
+  await expect(page.locator('#lProdutos .prod', { hasText: 'Dream Shield' })).toHaveCount(0);
+  await page.fill('#lBusca', 'Umectante');
+  await expect(page.locator('#lProdutos .prod', { hasText: 'Umectante CMC' })).toHaveCount(0);
+  await page.fill('#lBusca', 'Shampoo Linha CMC');
+  await expect(page.locator('#lProdutos .prod', { hasText: 'Shampoo Linha CMC' })).toHaveCount(1);
 });

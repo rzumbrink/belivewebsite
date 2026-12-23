@@ -115,6 +115,9 @@ window.BELIVE = {
     retirada: 'Retirada grátis no salão',
     pagamento: ['PIX', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro']
   },
+  /* Produtos temporariamente fora da loja (continuam na lista abaixo; apague o nome daqui para reativar) */
+  produtosInativos: ['Dream Shield', 'Umectante CMC'],
+
   produtos: [
     ['Shampoo Oil Reflections 250 ml', 'Wella', 'Shampoo', 102.99, 'foto:prod-0'],
     ['Shampoo Fusion Premium 250 ml', 'Wella', 'Shampoo', 102.99, 'foto:prod-1'],

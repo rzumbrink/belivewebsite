@@ -201,7 +201,9 @@
     }
     return '<svg viewBox="0 0 100 130" aria-hidden="true">' + g + '</svg>';
   }
-  const V = D.lojaConfig.soComFoto ? P.filter(p => p.tipo && p.tipo.startsWith('foto:')) : P;
+  const inativos = new Set(D.produtosInativos || []);
+  const ativos = P.filter(p => !inativos.has(p.nome));
+  const V = D.lojaConfig.soComFoto ? ativos.filter(p => p.tipo && p.tipo.startsWith('foto:')) : ativos;
   const marcas = [...new Set(V.map(p => p.marca))], categorias = [...new Set(V.map(p => p.cat))];
   let lMarca = '', lLimite = 8;
   $('#lCat').innerHTML = '<option value="">Todas as categorias</option>' + categorias.map(c => '<option>' + esc(c) + '</option>').join('');
@@ -224,7 +226,7 @@
 
   /* Sacola (guardada neste navegador) */
   let sacola = [];
-  try { sacola = JSON.parse(localStorage.getItem('belive_sacola') || '[]').filter(x => P[x.i] && P[x.i].nome === x.n); } catch (e) {}
+  try { sacola = JSON.parse(localStorage.getItem('belive_sacola') || '[]').filter(x => P[x.i] && P[x.i].nome === x.n && !inativos.has(x.n)); } catch (e) {}
   const salvar = () => { try { localStorage.setItem('belive_sacola', JSON.stringify(sacola)); } catch (e) {} };
   const sTotal = () => sacola.reduce((t, x) => t + P[x.i].preco * x.q, 0);
   function desenharSacola() {
