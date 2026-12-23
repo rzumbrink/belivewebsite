@@ -22,7 +22,7 @@ window.BELIVE = {
     instagramUser: '@eb_espacobelive',
 
     /* Agendamento online (Trinks). PREENCHER: cole aqui o link da Belivê no Trinks.
-       Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
+       Enquanto estiver vazio, o botão "Agendar horário" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
     endereco: 'R. João Forte, 589',

@@ -65,7 +65,7 @@ const urlEmbed = `https://maps.google.com/maps?q=${enc('Espaço Belivê, ' + C.e
 const urlGoogleReviews = `https://search.google.com/local/reviews?placeid=${C.placeId}`;
 const urlGoogleWrite = `https://search.google.com/local/writereview?placeid=${C.placeId}`;
 
-if (!C.trinks) warn('config.trinks está vazio: o botão "Agende online" abre o WhatsApp. Cole o link do Trinks em conteudo.js.');
+if (!C.trinks) warn('config.trinks está vazio: o botão "Agendar horário" abre o WhatsApp. Cole o link do Trinks em conteudo.js.');
 if (/vercel\.app/.test(C.site)) warn('config.site ainda é o endereço de teste (vercel.app). Troque pelo domínio próprio quando tiver (canonical, sitemap, Open Graph).');
 
 /* ---------- serviços e preços ---------- */
