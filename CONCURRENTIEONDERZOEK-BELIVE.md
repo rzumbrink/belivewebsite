@@ -1,4 +1,4 @@
-# Concurrentieonderzoek Belivê (status 22-12-2026, **onvolledig**)
+# Concurrentieonderzoek Belivê (status 23-12-2026, **onvolledig**)
 
 ## Wat dit document wel en niet is
 - **Doel was:** 15 hoogwaardige beauty-/salonsites (Brazilië + internationaal) analyseren op eerste indruk, typografie, kleur, fotografie, animatie, navigatie, prijzen, team, boeking, mobiel, conversie, SEO, originaliteit.
@@ -28,6 +28,25 @@ Bron: zoekresultaten naar [Fresha Fortaleza](https://www.fresha.com/lp/en/bt/hai
 - Espaço Analice Desing: beoordeling 5.0 genoemd.
 
 Indruk (voorzichtig): lokale concurrenten zijn zichtbaar op boekingsplatforms; Belivê's eigen site en Trinks-link zijn daar geen vervanging van. Prijsvergelijking met Belivê (softglow vanaf R$ 600, 5 u) is niet zinvol zonder te weten welke techniek en haarlengte de ander bedoelt.
+
+## Bron C: lokale concurrenten in Caucaia (gezocht via zoekopdracht, 22-12-2026)
+Gezocht naar salons in Caucaia met online aanwezigheid. **Resultaat: 2 van de 5 gevonden kandidaten konden worden gelezen**; de overige 3 stonden op hosts die de omgeving (nog) niet doorliet, ook na toestemming. Het doorlaten kan tot een uur duren; ik heb niet blijven herhalen.
+
+| Salon | Plek | Bereikt? | Wat er letterlijk op de Trinks-pagina staat |
+|---|---|---|---|
+| [Salon Vladia Britto](https://www.trinks.com/vladiabritto) | Guagiru | Ja | Geen itemlijst, prijzen, foto's of reviews in de opgehaalde tekst. Di–za 9–18 u. Tel. (85) 99218-4054. Vermeldt zelf: "especialista em beleza", cabelo, manicures, esteticista, depilação, design de sobrancelhas; wifi, gratis parkeren; annuleringsbeleid zichtbaar; Instagram salon_vladiabritto |
+| [Diamonds, Estética & Cabelo](https://www.trinks.com/centro-estetico-diamonds) | Conjunto Nova Metrópole | Ja | Beschrijvende alinea (haar, huid, unisex knippen). Di–vr 8:30–20 u, za 8:30–14 u. Tel. (85) 98972-1991. Instagram en Facebook gekoppeld; "website"-link wijst naar Instagram |
+| Taty Alves (Padre Romualdo) | Padre Romualdo | Nee | Alleen uit zoekresultaat: 4,7 (25 beoordelingen) op een directory, niet geverifieerd |
+| Bel Cabelo e Estética | Padre Romualdo | Nee | Alleen als naam in een directory |
+| Salão Sunbeauty | n.v.t. | Nee | Alleen Facebookpagina, boeken per telefoon (uit zoekresultaat) |
+
+**Belivê's eigen Trinks-pagina ter vergelijking:** 5,0 sterren uit **1** beoordeling; di–za idem structuur; betaalmethoden uitgebreider (PIX, Visa, Mastercard, Amex, Elo); wifi, gratis parkeren.
+
+### Belangrijke bevindingen hieruit
+1. **Adresinconsistentie (NAP):** de Trinks-pagina van Belivê toont de wijk **"Itambé"**, onze site en schema tonen **"Padre Romualdo"**. Google gebruikt consistente naam/adres/telefoon voor lokale ranking. **Controleer welke wijznaam klopt** (Google Bedrijfsprofiel, Trinks-profiel en site moeten gelijk zijn). Ik heb niets gewijzigd.
+2. **Reviewbeeld:** Trinks toont 1 beoordeling; de site noemt 4,6 uit 21 Google-beoordelingen. Beide kunnen kloppen (andere bron), maar vermeld op de site altijd de bron en datum.
+3. **Lokale concurrenten hebben in de gelezen bronnen geen eigen website;** ze leunen op Trinks-pagina, Instagram/Facebook en directories. Dat is een **hypothese over de zichtbare sporen**, geen bewijs dat ze er helemaal geen hebben. Een eigen site met dienstpagina's en open prijzen is dan een kans, geen achterstand.
+4. **Beperking:** de Trinks-tekst die ik kon lezen toonde bij alle drie (ook die van ons) geen prijzen of teamfoto's. Dat komt vermoedelijk doordat die onderdelen via JavaScript laden. Ik kan dus **niet** zeggen dat concurrenten geen prijzen tonen.
 
 ## Wat hieruit **voorzichtig** volgt (hypotheses, geen bewijs)
 1. **Per dienst foto + prijs + duur + wat erin zit** is een gangbaar patroon (Hairfantastic, The Collective). Onze pagina's hebben prijs en duur; **foto per dienst ontbreekt nog**.
