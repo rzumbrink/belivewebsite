@@ -120,3 +120,13 @@ for (const [url, sel] of [['/#galeria', '#baRange'], ['/manicure-caucaia/', '.lp
     expect(outline).not.toBe('none');
   });
 }
+
+test('loja: Dream Shield e Umectante CMC mostram a foto do produto', async ({ page }) => {
+  await page.goto('/#loja');
+  for (const nome of ['Dream Shield', 'Umectante CMC']) {
+    await page.fill('#lBusca', nome);
+    const img = page.locator('#lProdutos .prod', { hasText: nome }).first().locator('.pimg img');
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
+});
