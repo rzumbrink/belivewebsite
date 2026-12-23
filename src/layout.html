@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="{{themeColor}}">
+<meta name="geo.region" content="BR-CE">
+<meta name="geo.placename" content="Caucaia">
+<link rel="canonical" href="{{canonical}}">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{nome}}">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImagem}}">
+<meta property="og:image:width" content="{{ogW}}">
+<meta property="og:image:height" content="{{ogH}}">
+<meta property="og:image:alt" content="{{ogAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{preloadHero}}
+{{themeHead}}
+<link rel="stylesheet" href="/belive.css?v={{cssHash}}">
+<script>document.documentElement.classList.add('js')</script>
+{{jsonld}}
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+{{icones}}
+
+<header class="top" id="topo">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="{{nome}} – início">
+      <span class="brand-n">Belivê</span><span class="brand-s">Espaço de beleza</span>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      {{nav}}
+    </nav>
+    <a class="btn btn-solid btn-sm bar-cta" href="{{urlAgendar}}" data-agendar target="_blank" rel="noopener">Agendar</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+{{body}}
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-g">
+    <div class="foot-l">{{logoImg}}</div>
+    <div>
+      <p class="foot-h">Contato</p>
+      <p>{{endereco}} – {{bairro}}<br>{{cidade}} – {{uf}}, {{cep}}</p>
+      <p><a href="{{urlWhats}}" target="_blank" rel="noopener">WhatsApp {{telefone}}</a><br><a href="{{instagram}}" target="_blank" rel="noopener">Instagram {{instagramUser}}</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Serviços</p>
+      <p class="foot-nav">{{footNav}}</p>
+    </div>
+    <div>
+      <p class="foot-h">Horário</p>
+      <p>{{horarioTexto}}<br>{{atendimento}}</p>
+    </div>
+  </div>
+  <div class="wrap foot-b"><span>© {{ano}} {{nome}} · {{razaoSocial}} · CNPJ {{cnpj}}</span><span><a href="/sobre-e-contato#vagas">Trabalhe conosco</a> · <a href="/privacidade">Política de privacidade</a></span></div>
+</footer>
+
+<div class="mbar" aria-label="Contato rápido">
+  <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar target="_blank" rel="noopener">Agendar</a>
+  <a class="btn btn-line" href="{{urlWhatsPagina}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+</div>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <figure>
+    <img alt="" id="lb-img">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-x" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="lb-p" type="button" aria-label="Foto anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button>
+  <button class="lb-n" type="button" aria-label="Próxima foto"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button>
+  <p class="lb-c" aria-live="polite"></p>
+</dialog>
+
+<script type="application/json" id="bel-cfg">{{cfgJson}}</script>
+<script src="/app.js?v={{jsHash}}" defer></script>
+</body>
+</html>

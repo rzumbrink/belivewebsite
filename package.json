@@ -1,1 +1,1 @@
-{ "name": "belivewebsite", "private": true, "scripts": { "build": "node scripts/build.js", "preview": "node scripts/build.js && python3 -m http.server 8000 -d dist" } }
+{ "name": "belivewebsite", "private": true, "scripts": { "build": "node scripts/build.js", "preview": "node scripts/build.js && node scripts/serve.js dist 8000" } }

@@ -48,33 +48,106 @@ window.BELIVE = {
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
     titulo: 'Salão de beleza em Caucaia – Padre Romualdo | Belivê',
-    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
+    descricao: 'Cabelo, mechas, unhas, sobrancelhas, maquiagem e depilação no Padre Romualdo, em Caucaia. Segunda a sábado, 9h às 19h. Agende online ou pelo WhatsApp.'
   },
 
   /* ---------- Início ---------- */
   hero: {
-    titulo: 'Salão de beleza em Caucaia',
-    texto: 'Cabelo, unhas, sobrancelhas, maquiagem e depilação no Padre Romualdo, em Caucaia. Escolha o serviço e o horário e agende online.',
-    foto: 'mechas-ondas',
-    fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
-    foto2: 'cachos-luzes',
-    foto2Alt: 'Cabelo cacheado com luzes douradas'
+    titulo: 'Salão de beleza em Caucaia, com hora marcada e carinho de verdade',
+    texto: 'Cabelo, unhas, sobrancelhas, maquiagem e depilação em um só lugar. Escolha o serviço, veja o valor e agende em poucos toques.',
+    foto: 'salao-logo',
+    fotoAlt: 'Salão Belivê: logo em um grande círculo iluminado na parede, ao lado de duas cadeiras pretas',
+    fotoPos: '30% 45%',
+    foto2: 'mechas-ondas',
+    foto2Alt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, no salão Belivê'
   },
 
+  /* Faixa de confiança (só dados já confirmados acima) */
+  confianca: [
+    { icone: 'brilho', texto: '4,6 no Google', sub: '22 avaliações' },
+    { icone: 'calendario', texto: 'Aberto desde dezembro de 2025', sub: 'Padre Romualdo, Caucaia' },
+    { icone: 'pin', texto: 'Estacionamento grátis', sub: 'para clientes' },
+    { icone: 'relogio', texto: 'Segunda a sábado', sub: 'das 9h às 19h' }
+  ],
+
+  /* "Por que a Belivê": só afirmações verificáveis. */
+  porque: {
+    titulo: 'Por que escolher a Belivê',
+    itens: [
+      { t: 'Preço claro antes de começar', p: 'A tabela completa está aqui no site e, quando o valor depende do cabelo, avaliamos antes e informamos o preço antes do serviço.' },
+      { t: 'Uma equipe para tudo', p: 'Cabelo, unhas, sobrancelhas, maquiagem, pele e depilação sob o mesmo teto, com profissionais de cada área.' },
+      { t: 'Fácil de chegar', p: 'Estacionamento grátis para clientes, rota no Google Maps e Waze a um toque.' }
+    ]
+  },
+  destaquesTitulo: 'Trabalhos feitos aqui na Belivê',
+  /* fotos da galeria (campo "foto") mostradas na home, nesta ordem */
+  destaques: ['mechas-ondas', 'trab-penteado', 'trab-unhas', 'brow-antes-depois', 'castanho-luzes', 'trab-make', 'salao', 'cadeiras'],
+
+  /* ---------- Páginas de serviço ----------
+     tabs = categorias de `precos` mostradas na página; fotos = nomes de `galeria`; quem = nomes de `equipe`. */
+  paginas: [
+    { slug: 'cabelo', menu: 'Cabelo', cardNome: 'Cabelo e mechas',
+      title: 'Mechas e cabelo em Caucaia – corte, escova, coloração | Belivê',
+      desc: 'Mechas, coloração, corte, escova, hidratação e botox capilar em Caucaia, no Padre Romualdo. Veja os valores e agende na Belivê.',
+      h1: 'Cabelo e mechas em Caucaia',
+      intro: 'Corte, escova, coloração, mechas e luzes, progressiva e tratamentos como botox, nutrição, reconstrução e acidificação. Veja os valores e agende o seu horário.',
+      zona: 'serviço de cabelo', tabs: ['Cabelo'], foto: 'camadas-luzes',
+      fotoAlt: 'Cabelo médio em camadas com luzes claras',
+      fotos: ['mechas-ondas', 'cachos-luzes', 'castanho-luzes', 'camadas-luzes', 'liso-longo', 'trab-cabelo'],
+      quem: ['Regi', 'Naty', 'Mikael', 'John'],
+      msg: 'Olá! Vim pelo site da Belivê e quero agendar um serviço de cabelo.' },
+    { slug: 'unhas', menu: 'Unhas', cardNome: 'Manicure e pedicure',
+      title: 'Manicure e pedicure em Caucaia – gel e alongamento | Belivê',
+      desc: 'Manicure, pedicure, esmaltação em gel, alongamento de unhas e spa dos pés em Caucaia, no Padre Romualdo. Agende na Belivê.',
+      h1: 'Manicure e pedicure em Caucaia',
+      intro: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal, feitos por manicures da nossa equipe.',
+      tabs: ['Mãos e pés'], foto: 'trab-unhas', fotoAlt: 'Unhas antes e depois da esmaltação',
+      fotos: ['trab-unhas', 'unhas'],
+      quem: ['Daniele', 'Thais', 'Milena', 'Dora', 'Lidia'],
+      msg: 'Olá! Vim pelo site da Belivê e quero agendar manicure/pedicure.' },
+    { slug: 'sobrancelhas-e-cilios', menu: 'Sobrancelhas', cardNome: 'Sobrancelhas e cílios',
+      title: 'Design de sobrancelha em Caucaia – henna e lash lifting | Belivê',
+      desc: 'Design de sobrancelha, henna, brow lamination, lash lifting e nanoblading em Caucaia, no Padre Romualdo. Agende na Belivê.',
+      h1: 'Design de sobrancelha e cílios em Caucaia',
+      intro: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading para valorizar o seu olhar.',
+      tabs: ['Sobrancelha & cílios'], foto: 'trab-sobrancelha', fotoAlt: 'Sobrancelhas e cílios após brow e lash lifting',
+      fotos: ['trab-sobrancelha', 'brow-antes-depois', 'lash-lifting-antes-depois', 'henna-sobrancelha', 'linha-sobrancelha'],
+      quem: ['Deborah'],
+      msg: 'Olá! Vim pelo site da Belivê e quero agendar sobrancelha/cílios.' },
+    { slug: 'maquiagem-e-noivas', menu: 'Maquiagem', cardNome: 'Maquiagem e penteado',
+      title: 'Maquiagem e noivas em Caucaia – social e penteado | Belivê',
+      desc: 'Maquiagem social, artística e de noiva, penteados e atendimento a domicílio em Caucaia. Veja os valores e agende na Belivê.',
+      h1: 'Maquiagem e penteado em Caucaia',
+      intro: 'Maquiagem social, artística e de noiva, com ou sem cílios, e penteados. Também atendemos a domicílio.',
+      tabs: ['Maquiagem'], foto: 'trab-make', fotoAlt: 'Maquiagem com olho esfumado',
+      fotos: ['trab-make', 'trab-penteado'],
+      quem: ['Ariadina'],
+      msg: 'Olá! Vim pelo site da Belivê e quero agendar maquiagem/penteado.' },
+    { slug: 'estetica-e-depilacao', menu: 'Estética', cardNome: 'Estética, depilação e massagem',
+      title: 'Limpeza de pele e depilação em Caucaia | Belivê',
+      desc: 'Limpeza de pele, hidragloss, spa facial, depilação e massagem relaxante em Caucaia, no Padre Romualdo. Agende na Belivê.',
+      h1: 'Limpeza de pele, depilação e massagem em Caucaia',
+      intro: 'Limpeza de pele, hidragloss, spa facial, depilação de rosto e corpo e massagem relaxante de 50 minutos.',
+      tabs: ['Estética facial', 'Depilação', 'Massagem'], foto: 'spa-vapor', fotoAlt: 'Cliente deitada recebendo tratamento facial com vapor',
+      fotos: ['spa-vapor', 'limpeza-mascara', 'hidragloss-rosa', 'axila-antes-depois-2', 'massagem-vela'],
+      quem: ['Deborah'],
+      msg: 'Olá! Vim pelo site da Belivê e quero agendar estética/depilação.' }
+  ],
+
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
-  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Padre Romualdo, em Caucaia. Veja os valores abaixo e agende online.',
+  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Padre Romualdo, em Caucaia. Escolha a área e veja os valores.',
   servicos: [
-    { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
+    { pagina: 'cabelo', nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
-    { nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
+    { pagina: 'unhas', nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
       texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.' },
-    { nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
+    { pagina: 'sobrancelhas-e-cilios', nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
       texto: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading.' },
-    { nome: 'Maquiagem', icone: 'pincel', foto: 'trab-make', pos: '50% 30%', desde: 'a partir de R$ 150', tab: 'Maquiagem',
+    { pagina: 'maquiagem-e-noivas', nome: 'Maquiagem', icone: 'pincel', foto: 'trab-make', pos: '50% 30%', desde: 'a partir de R$ 150', tab: 'Maquiagem',
       texto: 'Maquiagem social, artística e de noiva, com ou sem cílios. Também atendemos a domicílio.' },
-    { nome: 'Estética facial', icone: 'brilho', foto: 'limpeza-mascara', pos: '50% 45%', desde: 'a partir de R$ 70', tab: 'Estética facial',
+    { pagina: 'estetica-e-depilacao', nome: 'Estética facial', icone: 'brilho', foto: 'limpeza-mascara', pos: '50% 45%', desde: 'a partir de R$ 70', tab: 'Estética facial',
       texto: 'Limpeza de pele, limpeza profunda, hidragloss e spa facial.' },
-    { nome: 'Depilação e massagem', icone: 'folha', foto: 'massagem-vela', pos: '50% 50%', desde: 'a partir de R$ 20', tab: 'Depilação',
+    { pagina: 'estetica-e-depilacao', nome: 'Depilação e massagem', icone: 'folha', foto: 'massagem-vela', pos: '50% 50%', desde: 'a partir de R$ 20', tab: 'Depilação',
       texto: 'Depilação de rosto e corpo e massagem relaxante de 50 minutos.' }
   ],
   precosNota: 'Os valores “a partir de” dependem do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Avaliamos antes de começar e informamos o valor antes do serviço.',
@@ -290,31 +363,46 @@ window.BELIVE = {
   nota: { valor: '4,6', total: 22, fonte: 'Google' },
 
   /* ---------- Perguntas frequentes ---------- */
-  faq: [
-    { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
-    { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
-    { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
-    { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
-    { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
-    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
-    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
-    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
-    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
-    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. Nos feriados de fim de ano: 25/12 e 01/01 fechado; 20/12 e 27/12 das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
-    { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
-    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Padre Romualdo. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
-    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Padre Romualdo. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
-    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
-    { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
-    { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
-    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Padre Romualdo, Caucaia." },
-    { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
-    { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
-    { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
-    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
-    { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
-    { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
-  ]
+  faq: {
+    geral: [
+      { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
+      { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
+      { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
+      { p: "A Belivê abre em feriados?", r: "Nos feriados de fim de ano: 25/12 e 01/01 fechado; 20/12 e 27/12 das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
+      { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
+      { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
+      { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
+      { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
+      { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
+      { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
+      { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
+      { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
+    ],
+    cabelo: [
+      { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow, softglow e blond protect, além de tonalização e tratamentos para cabelo com mechas. Os valores estão na tabela desta página." },
+      { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas mostra como o seu cabelo reage antes do procedimento completo. O valor está na tabela de preços." },
+      { p: "Quanto tempo levam as mechas e a coloração?", r: "Mechas levam cerca de 5 horas e coloração global cerca de 3 horas. Na hora de agendar, informamos o tempo previsto para o seu cabelo." },
+      { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos corte, escova, hidratação, nutrição, reconstrução e botox capilar. Veja os valores na tabela desta página." },
+      { p: "Vocês atendem crianças?", r: "Sim. Temos tratamento capilar kids." }
+    ],
+    unhas: [
+      { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal." },
+      { p: "Quanto tempo leva o alongamento de unhas?", r: "O alongamento em acrílico, gel ou polygel leva cerca de 3h15. Recomendamos agendar para garantir o horário." },
+      { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil." }
+    ],
+    'sobrancelhas-e-cilios': [
+      { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples e personalizado, henna, brow lamination, lash lifting e nanoblading." },
+      { p: "Quanto tempo leva o nanoblading?", r: "Cerca de 2 horas. Recomendamos agendar com antecedência." }
+    ],
+    'maquiagem-e-noivas': [
+      { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos maquiagem social com ou sem cílios e maquiagem artística." },
+      { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
+      { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." }
+    ],
+    'estetica-e-depilacao': [
+      { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos limpeza de pele, limpeza de pele profunda, spa facial e hidragloss." },
+      { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos depilação de rosto e corpo. Veja a lista completa na tabela desta página." },
+      { p: "Quanto tempo dura a massagem relaxante?", r: "50 minutos." }
+    ]
+  }
 };

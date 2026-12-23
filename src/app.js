@@ -210,3 +210,30 @@
     document.body.classList.toggle('hero-cta', e[0].isIntersecting);
   }).observe(b);
 })();
+
+/* ---------- medição de cliques (Vercel Web Analytics: sem cookies, sem dados pessoais) ----------
+   Só liga no site publicado (nunca em localhost nem em pré-visualização) e só conta: página e tipo de botão.
+   Os cliques aparecem como eventos 'whatsapp', 'agendar', 'rota', 'instagram', 'whatsapp_produto', 'whatsapp_vaga'. */
+(function () {
+  var h = location.hostname;
+  var publicado = h !== 'localhost' && h !== '127.0.0.1' && !/^\d+\.\d+\.\d+\.\d+$/.test(h);
+  if (!publicado) return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  var s = document.createElement('script');
+  s.defer = true; s.src = '/_vercel/insights/script.js';
+  s.onerror = function () { s.remove(); };
+  document.head.appendChild(s);
+  var tipo = function (a) {
+    var u = a.href || '';
+    if (/wa\.me|whatsapp/.test(u)) return a.closest('.prod') ? 'whatsapp_produto' : a.closest('#vagas') ? 'whatsapp_vaga' : 'whatsapp';
+    if (a.hasAttribute('data-agendar') || /trinks/.test(u)) return 'agendar';
+    if (/google\.com\/maps\/(dir|search)|waze\.com/.test(u)) return 'rota';
+    if (/instagram\.com/.test(u)) return 'instagram';
+    return null;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    var t = a && tipo(a);
+    if (t) window.va('event', { name: t, data: { pagina: location.pathname } });
+  }, true);
+})();
