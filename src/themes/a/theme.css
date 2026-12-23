@@ -1,0 +1,181 @@
+/* =====================================================================
+   TEMA A – LUXURY EDITORIAL
+   Tijdschriftlogica: ivoor papier, hairlines, vierkante hoeken, grote Gilda-koppen,
+   Cormorant-cursief voor accenten, genummerde secties, prijslijst als gezet menu.
+   Geen gradients, geen schaduwen, geen kaarten. Alles laadt boven op belive.css.
+   ===================================================================== */
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#F6F1E9; --paper:#FBF8F3; --sand:#EDE5D9; --line:#D9CEBF;
+  --ink:#2B2522; --ink-2:#5E534B; --taupe:#775737; --blush:#E9DFD1;
+  --ital:'Cormorant','Gilda Display',Georgia,serif;
+  --r:0px; --shadow:none;
+  --hdr:68px;
+}
+body{background:var(--bg)}
+
+/* ---------- ritme & typografie ---------- */
+.kicker{font:italic 400 19px/1.2 var(--ital);letter-spacing:.01em;text-transform:none;color:var(--taupe)}
+.head{text-align:left;margin-bottom:40px;padding-top:26px;border-top:1px solid var(--ink);position:relative}
+.head h2{font-size:clamp(40px,9vw,68px);line-height:.98;letter-spacing:-.02em;margin-top:8px}
+.head p:not(.kicker):not(.rate){margin:18px 0 0;max-width:46ch;font-size:16px}
+main{counter-reset:sec}
+.sec{counter-increment:sec}
+.sec .head::before{content:counter(sec,decimal-leading-zero);position:absolute;right:0;top:20px;font:italic 400 22px/1 var(--ital);color:var(--ink-2)}
+.sec{padding:72px 0}
+.sand{background:var(--sand)}
+.head .rate{margin-top:16px}
+
+/* ---------- botões: rechthoekig, kleine kapitalen ---------- */
+.btn{border-radius:0;min-height:52px;padding:0 24px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:normal;text-align:center;line-height:1.3}
+.btn-solid{background:var(--ink)}
+.btn-solid:hover{background:var(--taupe);border-color:var(--taupe)}
+.btn-sm{min-height:44px;padding:0 20px;font-size:11px}
+.more{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px;min-height:44px;align-items:center}
+
+/* ---------- koptekst ---------- */
+.top{background:rgba(246,241,233,.95);border-bottom:1px solid var(--ink)}
+.brand-n{font-size:26px;letter-spacing:.14em}
+.brand-s{font-size:8px;letter-spacing:.42em}
+.burger{border-radius:0;border-color:var(--ink);background:transparent}
+nav#menu{box-shadow:none;border-bottom:1px solid var(--ink)}
+nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{padding:36px 0 64px}
+.hero h1{font-size:clamp(52px,14vw,112px);line-height:.94;letter-spacing:-.03em;margin-top:6px}
+.hero .kicker{margin-bottom:6px}
+.lead{font-family:var(--ital);font-style:italic;font-size:23px;line-height:1.35;color:var(--ink);max-width:30ch;margin-top:22px}
+.facts{border-top:1px solid var(--ink);margin-top:34px}
+.facts .ic{color:var(--taupe)}
+.arch{border-radius:0;background:var(--blush)}
+.arch-a{aspect-ratio:4/5;border-radius:0}
+.hero-v{width:100%;max-width:520px;justify-self:stretch}
+.hero-v::before{content:'';position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--ink);z-index:-1}
+.hero-v{isolation:isolate}
+.stamp{position:static;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;display:block;text-align:left;margin-top:30px;padding:0;
+  font:italic 400 18px/1.3 var(--ital);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.stamp b{display:inline;font-family:var(--ital);font-size:18px;font-style:italic;color:var(--ink)}
+.stamp br{display:none}
+.stamp b{margin-left:.3em}
+.stamp::before{content:'— ';color:var(--taupe)}
+
+/* ---------- diensten: genummerde rijen i.p.v. kaarten ---------- */
+.cards{perspective:none;counter-reset:srv;gap:0;border-bottom:1px solid var(--line)}
+.card,.card:has(.ico-foto){counter-increment:srv;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:28px 0;
+  grid-template-columns:104px 1fr;column-gap:20px;transform:none;transform-style:flat}
+.card h3{font-size:clamp(28px,7vw,40px);line-height:1.05}
+.card h3::before{content:counter(srv,decimal-leading-zero);display:block;font:italic 400 17px/1 var(--ital);color:var(--taupe);margin-bottom:8px}
+.card p{font-size:15px}
+.card .from{font:italic 400 19px/1.2 var(--ital);color:var(--ink);margin-top:6px}
+.ico,.ico-foto{border-radius:0;background:var(--blush);box-shadow:none;transform:none}
+.ico{width:104px;height:136px;border:1px solid var(--line);background:none}
+.ico-foto{width:104px;height:136px;border:0}
+.card:has(.ico-foto){grid-template-columns:104px 1fr}
+.ico .ic{width:28px;height:28px;stroke-width:1.2}
+
+/* ---------- prijslijst als gezet menu ---------- */
+.precos{margin-top:72px}
+.precos .h3{text-align:left;font-size:clamp(34px,8vw,60px);line-height:1;border-top:1px solid var(--ink);padding-top:22px}
+.chips button{border-radius:0;border:0;border-bottom:1px solid transparent;background:none;padding:0 4px;min-height:44px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:none}
+.chips button:hover{border-color:var(--ink);transform:none}
+.chips button[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--ink);box-shadow:none;font-weight:600}
+.chips{gap:18px}
+.panel{background:none;border:0;border-radius:0;box-shadow:none;padding:4px 0}
+.panel::before,.panel::after{display:none}
+.plist li{margin:0;padding:15px 0;border-bottom:0;border-radius:0;font-size:16px;align-items:baseline;gap:0}
+.plist li:hover{transform:none;background:none}
+.pn{display:flex;align-items:baseline;flex:1;min-width:0}
+.pn::after{content:'';flex:1;min-width:24px;margin:0 10px;border-bottom:1px dotted var(--ink-2);transform:translateY(-4px)}
+.pn em{order:2;margin:0 14px 0 0;font:italic 400 17px var(--ital);color:var(--ink-2)}
+.pv{padding:0;border-radius:0;background:none;box-shadow:none;font-size:16px;font-weight:500}
+.precos .note{text-align:left;margin-left:0}
+.precos .center{text-align:left}
+
+/* ---------- galerij ---------- */
+.gal{gap:14px;align-items:start}
+.ph{border-radius:0;aspect-ratio:4/5}
+.ph:nth-child(3n+2){aspect-ratio:3/4}
+.ph:nth-child(3n){aspect-ratio:1/1}
+.ph .cap{background:rgba(246,241,233,.94);color:var(--ink);padding:8px 12px;font:italic 400 15px/1.25 var(--ital)}
+#fotos .chips{justify-content:flex-start}
+
+/* ---------- producten ---------- */
+.aviso{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;justify-content:flex-start;text-align:left;padding:14px 0;font:italic 400 18px/1.35 var(--ital)}
+.prods{gap:0 18px}
+.prod{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 20px}
+.prod-s{background:none;border:0;border-top:1px solid var(--line)}
+.pimg img{mix-blend-mode:multiply}
+.pm{font:italic 400 15px var(--ital);letter-spacing:0;text-transform:none;color:var(--taupe)}
+.prod h3{font-size:14.5px}
+.prod .btn{min-height:44px;font-size:11px;letter-spacing:.12em}
+
+/* ---------- equipe: vierkante portretten ---------- */
+.team{gap:30px 16px}
+.av{border-radius:0;width:100%;height:auto;aspect-ratio:4/5;border:0;box-shadow:none;background:var(--blush)}
+.team li{align-items:flex-start;text-align:left}
+.team b{font-family:var(--serif);font-size:20px;font-weight:400}
+.team span{font:italic 400 17px/1.25 var(--ital)}
+.mono{font-size:56px}
+
+/* ---------- beoordelingen: groot citaat ---------- */
+.q{background:none;border:0;border-left:1px solid var(--ink);border-radius:0;padding:4px 0 4px 22px}
+.q blockquote p{font-family:var(--ital);font-style:italic;font-size:26px;line-height:1.3}
+.stars{color:var(--taupe)}
+
+/* ---------- vacatures, locatie, FAQ ---------- */
+.vagas{background:none;border:1px solid var(--ink);border-radius:0}
+.vagas-i img{border-radius:0}
+.special{border-radius:0;background:var(--blush)}
+.map{border-radius:0}
+.faq .h3{text-align:left;border-top:1px solid var(--ink);padding-top:22px;font-size:clamp(34px,8vw,60px)}
+.faq details{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{font-size:17px;padding:14px 0}
+.faq details p{padding:0 0 18px}
+.foot{background:var(--ink)}
+.mbar{background:rgba(246,241,233,.97);border-top:1px solid var(--ink)}
+
+/* ---------- grotere schermen ---------- */
+@media (min-width:900px){
+  :root{--hdr:84px}
+  .sec{padding:128px 0}
+  .head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:56px;align-items:end;padding-top:30px}
+  .head .kicker{grid-column:1/-1}
+  .head h2{grid-column:1}
+  .head p:not(.kicker){grid-column:2;margin:0;padding-bottom:10px}
+  .hero{padding:72px 0 112px}
+  .hero-g{grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
+  .hero-t{padding-top:24px}
+  .hero-v{padding-bottom:0}
+  .arch-b{border-radius:0;border:8px solid var(--bg);box-shadow:none;left:-64px;bottom:60px;width:170px}
+  .stamp{margin-top:26px}
+  nav#menu{gap:30px;border-bottom:0}
+  nav#menu a:hover{text-decoration:none;border-bottom:1px solid var(--ink)}
+  .card,.card:has(.ico-foto){grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;padding:36px 0;align-items:start}
+  .ico,.ico-foto{grid-row:1 / span 3;width:150px;height:196px}
+  .card h3{grid-column:2;grid-row:1 / span 3;font-size:clamp(34px,3.6vw,52px)}
+  .card>p:not(.from){grid-column:3;grid-row:1;font-size:16px}
+  .card .from{grid-column:3;grid-row:2}
+  .card .more{grid-column:3;grid-row:3}
+  .cards{grid-template-columns:1fr}
+  .plist{columns:2;column-gap:72px}
+  .gal{grid-template-columns:repeat(4,1fr);gap:20px}
+  .prods{grid-template-columns:repeat(4,1fr);gap:0 24px}
+  .team{grid-template-columns:repeat(6,1fr);gap:40px 20px}
+  .quotes{gap:44px}
+  .q blockquote p{font-size:28px}
+  .vagas{padding:64px}
+}
+
+/* ---------- subtiele onthulling bij scrollen (alleen waar ondersteund) ---------- */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .head,.card,.ph,.prod,.team li,.q,.faq details{animation:belA .9s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    @keyframes belA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    .arch-a img{animation:belB linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+    @keyframes belB{from{transform:scale(1)}to{transform:scale(1.07)}}
+  }
+}

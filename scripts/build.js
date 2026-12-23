@@ -13,7 +13,12 @@ const vm = require('vm');
 const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
-const dist = path.join(root, 'dist');
+/* THEME=a|b → desenho alternativo (src/themes/<id>/theme.css [+ theme.js]); vazio = site atual. OUT = pasta de saída. */
+const THEME = (process.env.THEME || '').trim();
+const themeDir = THEME ? path.join(__dirname, '..', 'src', 'themes', THEME) : null;
+if (THEME && !fs.existsSync(themeDir)) throw new Error('Tema desconhecido: ' + THEME);
+const dist = path.join(root, process.env.OUT || 'dist');
+const themeMeta = themeDir && fs.existsSync(path.join(themeDir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(themeDir, 'meta.json'), 'utf8')) : {};
 const src = path.join(root, 'src');
 const warnings = [];
 const warn = m => warnings.push(m);
@@ -80,7 +85,7 @@ cats.forEach(c => D.precos[c].forEach(([nome, valor]) => {
 const servicos = D.servicos.map(s => {
   const id = 'p-' + slug(s.tab);
   return `<article class="card">
-  ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
+  ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: themeMeta.servicoSizes || '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
   <h3>${esc(s.nome)}</h3>
   <p>${esc(s.texto)}</p>
   <p class="from">${esc(s.desde)}</p>
@@ -136,7 +141,7 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
 const equipe = D.equipe.map(m => {
   const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '112px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
   return `<li><div class="av">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
-    (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
+    (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="@${esc(m.insta)} – Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
 }).join('\n');
 
 /* ---------- avaliações ---------- */
@@ -237,8 +242,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 /* ---------- página ---------- */
-const cssRaw = fs.readFileSync(path.join(src, 'belive.css'), 'utf8');
-const jsRaw = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
+const rd = f => fs.readFileSync(f, 'utf8');
+const themeFile = f => (themeDir && fs.existsSync(path.join(themeDir, f))) ? '\n' + rd(path.join(themeDir, f)) : '';
+const cssRaw = rd(path.join(src, 'belive.css')) + themeFile('theme.css');
+const jsRaw = rd(path.join(src, 'app.js')) + themeFile('theme.js');
 const hero = D.hero;
 const heroV = manifest[hero.foto];
 const ctx = {
@@ -247,6 +254,9 @@ const ctx = {
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
   preloadHero: `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
+  robots: THEME ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
+  themeColor: themeMeta.themeColor || '#FBF9F6',
+  themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
   jsonld: ld(salao) + '\n' + ld(faqLd),
   icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
@@ -280,7 +290,7 @@ const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, THEME ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);

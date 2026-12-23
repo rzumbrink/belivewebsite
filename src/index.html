@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{seoTitulo}}</title>
 <meta name="description" content="{{seoDescricao}}">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#FBF9F6">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="{{themeColor}}">
 <meta name="geo.region" content="BR-CE">
 <meta name="geo.placename" content="Caucaia">
 <link rel="canonical" href="{{site}}/">
@@ -28,6 +28,7 @@
 <link rel="preload" href="/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{preloadHero}}
+{{themeHead}}
 <link rel="stylesheet" href="/belive.css?v={{cssHash}}">
 <script>document.documentElement.classList.add('js')</script>
 {{jsonld}}
