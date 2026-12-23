@@ -273,11 +273,11 @@ window.BELIVE = {
   vagas: {
     ativo: true,
     titulo: 'Estamos contratando',
-    texto: 'Procuramos manicure e cabeleireiro(a) especialista em mechas. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
+    texto: 'Estamos procurando cabeleireiro(a). Clientela consolidada, divulgação do seu trabalho nas nossas redes sociais e possibilidade de crescimento profissional. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
-    mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-manicure',
-    imagemAlt: 'Cartaz da vaga para manicure na Belivê'
+    mensagem: 'Olá! Tenho interesse na vaga de cabeleireiro(a) da Belivê.',
+    imagem: 'vaga-cabeleireiro',
+    imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê: cabeleireira finalizando o cabelo de uma cliente no salão'
   },
 
   /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */
