@@ -1,0 +1,11 @@
+{
+  "task_id": "EXAMPLE-NOT-APPROVED",
+  "action": "local-design-review",
+  "estimated_max_additional_brl_cents": 0,
+  "mode": "included-subscription-local",
+  "evidence_ref": "",
+  "quota_verified": false,
+  "extra_billing_disabled": false,
+  "external_action": false,
+  "owner_scope_approved": false
+}
