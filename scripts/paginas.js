@@ -164,11 +164,11 @@ function pagina(p) {
 ${JSON.stringify(ld)}
 </script>
 </head>
-<body class="lp">
+<body class="lp" data-ga="${esc(C.googleAnalytics)}" data-pixel="${esc(C.metaPixel)}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="lp-top"><div class="wrap">
 <a class="lp-logo" href="/"><img src="/logo-280.webp" alt="Belivê Espaço de Beleza" width="66" height="52"></a>
-<a class="btn main" href="${esc(C.trinks)}">Agendar</a>
+<a class="btn main" data-acao="agendar" href="${esc(C.trinks)}">Agendar</a>
 </div></header>
 <main id="conteudo">
 <section class="lp-hero"><div class="wrap">
@@ -176,7 +176,7 @@ ${JSON.stringify(ld)}
 <div class="kicker">${esc(p.kicker)}</div>
 <h1>${esc(p.h1)}</h1>
 <p class="lp-intro">${esc(p.intro)}</p>
-<div class="cta"><a class="btn main" href="${esc(C.trinks)}">Agendar online</a><a class="btn" href="${esc(wa(p.zap))}">Falar no WhatsApp</a></div>
+<div class="cta"><a class="btn main" data-acao="agendar" href="${esc(C.trinks)}">Agendar online</a><a class="btn" data-acao="whatsapp" href="${esc(wa(p.zap))}">Falar no WhatsApp</a></div>
 <p class="lp-meta">${esc(C.horario)} · ${esc(C.endereco)}, Caucaia</p>
 </div></section>
 
@@ -207,7 +207,7 @@ ${p.faq.map(([q, a]) => '<details class="fq"><summary>' + esc(q) + '</summary><p
 <div>
 <h2>Onde fica a Belivê</h2>
 <p>${esc(C.endereco)}, ${esc(C.cidade)}.<br>${esc(C.horario)}.<br>Estacionamento grátis e Wi-Fi.</p>
-<div class="cta"><a class="btn main" href="${esc(C.trinks)}">Agendar pelo Trinks</a><a class="btn" href="${esc(C.maps)}">Como chegar</a></div>
+<div class="cta"><a class="btn main" data-acao="agendar" href="${esc(C.trinks)}">Agendar pelo Trinks</a><a class="btn" data-acao="mapa" href="${esc(C.maps)}">Como chegar</a></div>
 </div>
 <div>
 <h3>Outros serviços</h3>
@@ -215,7 +215,8 @@ ${p.faq.map(([q, a]) => '<details class="fq"><summary>' + esc(q) + '</summary><p
 </div>
 </div></section>
 </main>
-<footer class="lp-foot"><div class="wrap">© 2026 Belivê – Espaço de Beleza · Caucaia, CE · <a href="/privacidade.html">Política de privacidade</a></div></footer>
+<footer class="lp-foot"><div class="wrap">© 2026 Belivê – Espaço de Beleza · Caucaia, CE · <a href="/privacidade.html">Política de privacidade</a><span id="cookiesWrap"> · <a href="#" id="cookiesDeNovo">Preferências de cookies</a></span></div></footer>
+<script src="/rastreio.js" defer></script>
 </body>
 </html>
 `;

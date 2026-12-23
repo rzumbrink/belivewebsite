@@ -53,3 +53,51 @@ test('preços das páginas locais batem com conteudo.js', async ({ page }) => {
   expect(txt).toContain('a partir de R$ 600');   // Mechas softglow
   expect(txt).toContain('R$ 20');                // Teste de mechas
 });
+
+/* ---------- rastreamento só com consentimento (LGPD) ---------- */
+async function comGA(page) {
+  const pedidos = [];
+  await page.route('**/*', route => {
+    const u = route.request().url();
+    if (u.includes('googletagmanager.com')) { pedidos.push(u); return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }
+    if (/maps\.google|trinks\.com/.test(u)) return route.abort();
+    return route.continue();
+  });
+  await page.route(/\/(conteudo\.js|mechas-caucaia\/)$/, async route => {
+    const r = await route.fetch(); let b = await r.text();
+    b = b.replace("googleAnalytics: ''", "googleAnalytics: 'G-TESTE12345'").replace('data-ga=""', 'data-ga="G-TESTE12345"');
+    route.fulfill({ response: r, body: b });
+  });
+  return pedidos;
+}
+
+for (const url of ['/', '/mechas-caucaia/']) {
+  test('rastreamento em ' + url + ': nada carrega antes do consentimento; "Recusar" mantém desligado', async ({ page }) => {
+    const pedidos = await comGA(page);
+    await page.goto(url);
+    await expect(page.locator('.cookies')).toBeVisible();
+    expect(pedidos).toEqual([]);
+    await page.locator('.cookies [data-c="nao"]').click();
+    await page.reload();
+    await expect(page.locator('.cookies')).toHaveCount(0);
+    expect(pedidos).toEqual([]);
+    expect(await page.evaluate(() => !!window.gtag)).toBe(false);
+  });
+
+  test('rastreamento em ' + url + ': "Aceitar" liga o GA4 e envia eventos de clique', async ({ page }) => {
+    const pedidos = await comGA(page);
+    await page.goto(url);
+    await page.locator('.cookies [data-c="sim"]').click();
+    await expect.poll(() => pedidos.length).toBeGreaterThan(0);
+    expect(pedidos[0]).toContain('G-TESTE12345');
+    const evs = await page.evaluate(() => { window.__ev = []; const g = window.gtag; window.gtag = function () { window.__ev.push([].slice.call(arguments)); return g.apply(this, arguments); }; return 1; });
+    await page.locator('a[data-acao="whatsapp"]:visible').first().evaluate(a => { a.addEventListener('click', e => e.preventDefault(), true); a.click(); });
+    expect(await page.evaluate(() => window.__ev.map(x => x[1]))).toContain('clique_whatsapp');
+  });
+}
+
+test('sem códigos configurados não aparece aviso de cookies', async ({ page }) => {
+  await page.goto('/mechas-caucaia/');
+  await expect(page.locator('.cookies')).toHaveCount(0);
+  await expect(page.locator('#cookiesWrap')).toBeHidden();
+});

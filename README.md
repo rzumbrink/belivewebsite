@@ -10,6 +10,8 @@ Statische site: geen build-stap, geen server nodig. Elke host voor statische sit
 | `index.html` | structuur van de pagina en SEO-gegevens |
 | `conteudo.js` | **alle inhoud**: diensten en prijzen, pakketten, promoties, producten, team, reviews, vacatures, contact |
 | `app.js` | logica (tabs, zoeken, galerij, kaart) |
+| `rastreio.js` | GA4/Meta Pixel + cookiebanner (alleen met toestemming en ingevulde codes in `conteudo.js`); ook gebruikt door de lokale pagina's |
+| `scripts/paginas.js` | genereert `/mechas-caucaia/`, `/manicure-caucaia/`, `/sobrancelhas-caucaia/` en `sitemap.xml` uit `conteudo.js` |
 | `belive.css` | stijl |
 | `privacidade.html` | privacybeleid |
 | `img/`, `video/`, `logo.png` | foto's en video's |
@@ -17,7 +19,9 @@ Statische site: geen build-stap, geen server nodig. Elke host voor statische sit
 
 Bijna elke wijziging (prijs, dienst, product, vacature) hoort alleen in `conteudo.js`.
 
-**Na elke wijziging in `conteudo.js`:** draai `node scripts/prerender.js`. Dat zet diensten, prijzen en veelgestelde vragen ook als gewone HTML in `index.html` (tussen de `<!--pre:…-->`-markeringen), zodat Google ze leest zonder JavaScript. Commit beide bestanden.
+**Na elke wijziging in `conteudo.js`:** draai `node scripts/prerender.js`. Dat zet diensten, prijzen en veelgestelde vragen ook als gewone HTML in `index.html` (tussen de `<!--pre:…-->`-markeringen), zodat Google ze leest zonder JavaScript. Draai daarna ook `node scripts/paginas.js` (lokale pagina's + sitemap). Commit de gewijzigde bestanden.
+
+Tests: `npm test` is niet ingesteld; gebruik `npx playwright test --trace off`.
 
 ## Lokaal bekijken
 
