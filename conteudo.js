@@ -157,7 +157,7 @@ window.BELIVE = {
     { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Dois lavatórios com cadeiras pretas e estante de madeira com produtos profissionais' },
     { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
     { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos grandes, cadeiras e luz de LED no teto' },
-    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê', ar: '1' }
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê' }
   ],
 
   /* ---------- Produtos (loja de retirada) ----------

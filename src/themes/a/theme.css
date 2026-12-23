@@ -214,10 +214,6 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 /* diensten, team, galerij, kaart, vacature: bogen en cirkels in ritme */
 .ico,.ico-foto{border-radius:999px 999px 0 0}
 .av{border-radius:999px 999px 0 0}
-.ph:nth-child(3n+2){border-radius:999px 999px 0 0}
-.ph:nth-child(3n){border-radius:50%}
-.ph:nth-child(3n) .cap{display:none}
-.ph:nth-child(3n) img{object-position:50% 30%}
 .map{border-radius:0}
 .vagas-i img{border-radius:999px 999px 0 0}
 .q{border-left-color:var(--copper)}
@@ -239,13 +235,9 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 
 /* galerij: bijschrift onder de foto (nooit over het onderwerp), vorm op de foto zelf */
 .ph,.ph:nth-child(3n+2),.ph:nth-child(3n){aspect-ratio:auto;background:none;overflow:visible;border-radius:0}
-.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--blush)}
-.ph:nth-child(3n+2) img{aspect-ratio:3/4;border-radius:999px 999px 0 0}
-.ph:nth-child(3n) img{aspect-ratio:1;border-radius:50%}
+.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--blush);border-radius:999px 999px 0 0}
 .ph:hover img{transform:none}
-.ph .cap,.ph:nth-child(3n) .cap{position:static;display:block;background:none;padding:10px 2px 0;color:var(--ink);font:italic 400 17px/1.25 var(--ital)}
-.ph:nth-child(3n) .cap{text-align:center}
-.ph:nth-child(3n+2) .cap{text-align:center}
+.ph .cap{text-align:center;position:static;display:block;background:none;padding:10px 2px 0;color:var(--ink);font:italic 400 17px/1.25 var(--ital)}
 
 .ph{text-decoration:none}
 .busca input{font-size:16px;letter-spacing:.01em;background:transparent}
