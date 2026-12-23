@@ -15,7 +15,7 @@ window.BELIVE = {
     maps: 'https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beliv%C3%AA+Caucaia&query_place_id=ChIJqff157K1wAcRhChKLC249Gg',
     mapsEmbed: 'https://maps.google.com/maps?q=Espa%C3%A7o%20Beliv%C3%AA%2C%20R.%20Jo%C3%A3o%20Forte%20589%2C%20Caucaia%20-%20CE&z=16&hl=pt-BR&output=embed',
     telefone: '(85) 99818-4831',
-    endereco: 'R. João Forte, 589 – Padre Romualdo',
+    endereco: 'R. João Forte, 589 – Padre Romualdo (Itambé)',
     cidade: 'Caucaia – CE, 61602-275',
     horario: 'Segunda a sábado, das 9h às 19h',
     pagamento: 'PIX, cartões de crédito e débito, dinheiro e vale-presente',
@@ -249,7 +249,7 @@ window.BELIVE = {
     { texto: 'Receptividade, educação, cordialidade, excelência e atenção.', autor: 'Maiara', fonte: 'Trinks' },
     { texto: 'O serviço oferecido é impecável, profissionais muito capacitados, uma experiência incrível!', autor: 'Monica S.', fonte: 'Google' }
   ],
-  nota: { valor: '4,6', total: 21, fonte: 'Google' },
+  nota: { valor: '4,6', total: 22, fonte: 'Google' },
 
   /* ---------- Perguntas frequentes: edite, acrescente ou apague à vontade ---------- */
   faq: [
@@ -259,7 +259,7 @@ window.BELIVE = {
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
     { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
-    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
+    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo (Itambé), em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
     { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
     { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
     { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Padre Romualdo, Caucaia." },
