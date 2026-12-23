@@ -145,3 +145,50 @@ test('loja ligada (lojaAtiva: true): produtos aparecem, exceto os inativos', asy
   await page.fill('#lBusca', 'Shampoo Linha CMC');
   await expect(page.locator('#lProdutos .prod', { hasText: 'Shampoo Linha CMC' })).toHaveCount(1);
 });
+
+test('WCAG 2.2: botão de pausa do vídeo não é coberto pelo WhatsApp flutuante (mobile)', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só mobile');
+  await page.goto('/');
+  await page.waitForTimeout(800);
+  const a = await page.locator('#heroPausa').boundingBox();
+  const b = await page.locator('a.float').boundingBox();
+  const overlap = !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
+  expect(overlap).toBe(false);
+});
+
+test('WCAG 2.2: item focado por Tab não fica totalmente coberto por barras fixas', async ({ page }) => {
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  await page.waitForTimeout(1200);
+  const cobertos = [];
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(40);
+    const r = await page.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.tagName === 'IFRAME' || e.classList.contains('skip')) return null;
+      const rc = e.getBoundingClientRect(); if (!rc.width) return null;
+      let obs = 0;
+      for (let a = 1; a <= 3; a++) for (let b = 1; b <= 3; b++) {
+        const x = rc.left + rc.width * a / 4, y = rc.top + rc.height * b / 4;
+        const t = (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) ? null : document.elementFromPoint(x, y);
+        if (!t || !(e === t || e.contains(t) || t.contains(e))) obs++;
+      }
+      return obs === 9 ? (e.id || e.textContent.trim().slice(0, 25)) : null;
+    });
+    if (r) cobertos.push(r);
+  }
+  expect(cobertos).toEqual([]);
+});
+
+test('WCAG 1.4.10: sem rolagem horizontal em 320 px', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 700 } });
+  const page = await ctx.newPage();
+  for (const u of ['/', '/mechas-caucaia/', '/manicure-caucaia/', '/sobrancelhas-caucaia/', '/privacidade.html']) {
+    await page.goto(u);
+    await page.waitForTimeout(500);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(w[0], u).toBeLessThanOrEqual(w[1] + 1);
+  }
+  await ctx.close();
+});

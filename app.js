@@ -340,6 +340,7 @@
     const f = document.createElement('iframe');
     f.src = C.mapsEmbed; f.title = 'Mapa: Belivê – ' + C.endereco; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     $('#mapa').appendChild(f);
+    const fb = $('#mapa .mapimg'); if (fb) fb.inert = true; // a iframe cobre o link de reserva: tira o link do foco (WCAG 2.4.11)
   }
 
 
