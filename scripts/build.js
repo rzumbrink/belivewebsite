@@ -111,7 +111,7 @@ const precoPaineis = cats.map((c, i) => {
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
   const href = biggest(g.foto);
-  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', g.pos ? `<img style="object-position:${esc(g.pos)}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
+  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', (g.pos || g.ar) ? `<img style="${g.pos ? `object-position:${esc(g.pos)};` : ''}${g.ar ? `aspect-ratio:${esc(g.ar)};` : ''}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
 }).join('\n');
 const usados = new Set(D.galeria.map(g => g.grupo));
 const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.has(f.id)).map((f, i) =>
