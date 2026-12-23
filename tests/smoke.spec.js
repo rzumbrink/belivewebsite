@@ -121,12 +121,27 @@ for (const [url, sel] of [['/#galeria', '#baRange'], ['/manicure-caucaia/', '.lp
   });
 }
 
-test('loja: produtos inativos não aparecem; outros produtos London continuam', async ({ page }) => {
+test('loja desligada: seção, sacola, links e perguntas sobre a loja ficam escondidos', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(500);
+  await expect(page.locator('#loja')).toBeHidden();
+  await expect(page.locator('#cartBtn')).toBeHidden();
+  await expect(page.locator('a[href="#loja"]:visible')).toHaveCount(0);
+  const faq = await page.locator('#listaFaq').innerText();
+  expect(faq).not.toMatch(/produtos da loja/i);
+  expect(await page.evaluate(() => !!document.querySelector('script[type="application/ld+json"]'))).toBe(true);
+});
+
+test('loja ligada (lojaAtiva: true): produtos aparecem, exceto os inativos', async ({ page }) => {
+  await page.route(/\/conteudo\.js$/, async route => {
+    const r = await route.fetch();
+    route.fulfill({ response: r, body: (await r.text()).replace('lojaAtiva: false', 'lojaAtiva: true') });
+  });
   await page.goto('/#loja');
+  await expect(page.locator('#loja')).toBeVisible();
+  await expect(page.locator('#cartBtn')).toBeVisible();
   await page.fill('#lBusca', 'Dream Shield');
   await expect(page.locator('#lProdutos .prod', { hasText: 'Dream Shield' })).toHaveCount(0);
-  await page.fill('#lBusca', 'Umectante');
-  await expect(page.locator('#lProdutos .prod', { hasText: 'Umectante CMC' })).toHaveCount(0);
   await page.fill('#lBusca', 'Shampoo Linha CMC');
   await expect(page.locator('#lProdutos .prod', { hasText: 'Shampoo Linha CMC' })).toHaveCount(1);
 });

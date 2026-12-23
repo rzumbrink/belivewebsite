@@ -40,7 +40,7 @@ const blocos = {
     ).join('') + '</ul></div>'
   ).join('\n'),
 
-  faq: (D.faq || []).map(f =>
+  faq: (D.faq || []).filter(f => !f.loja || D.lojaAtiva).map(f =>
     '<details class="fq"><summary>' + esc(f.p) + '</summary><p>' + esc(f.r) + '</p></details>'
   ).join('\n')
 };
@@ -52,5 +52,8 @@ for (const [nome, inhoud] of Object.entries(blocos)) {
   if (!re.test(html)) { console.error('Marker ontbreekt in index.html: pre:' + nome); process.exit(1); }
   html = html.replace(re, (_, a, b) => a + '\n' + inhoud + '\n' + b);
 }
+/* Loja desligada (lojaAtiva: false): esconde seção, sacola e links "Loja" também sem JavaScript */
+html = html.replace(/<(section id="loja"|button id="cartBtn"|a href="#loja")([^>]*?)( hidden)?>/g,
+  (m, tag, resto) => '<' + tag + resto + (D.lojaAtiva ? '' : ' hidden') + '>');
 fs.writeFileSync(file, html);
 console.log('index.html bijgewerkt: ' + Object.keys(blocos).join(', '));

@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   const D = window.BELIVE, C = D.config;
+  const LOJA = D.lojaAtiva === true;
+  D.faq = (D.faq || []).filter(f => !f.loja || LOJA);
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hoje = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
@@ -182,6 +184,7 @@
 
 
   /* ---------- LOJA ---------- */
+  ['#loja', '#cartBtn', '#sacola', 'a[href="#loja"]'].forEach(s => $$(s).forEach(el => { el.hidden = !LOJA; }));
   const P = D.produtos.map((r, i) => ({ i, nome: r[0], marca: r[1], cat: r[2], preco: r[3], tipo: r[4], ops: r[5] || null }));
   const real = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const cores = { Wella: ['#E7D9CB', '#B08D6E', '#4A423D'], Sebastian: ['#2F2A27', '#1E1A18', '#D8B77C'], London: ['#DCC9C1', '#7D5E55', '#4A423D'], 'M Karrari': ['#C9D4C0', '#5D6E55', '#3E4A38'], WU: ['#EFD9CD', '#A8746A', '#4A423D'], Truss: ['#2B2B2B', '#141414', '#D4AF7A'] };

@@ -115,6 +115,10 @@ window.BELIVE = {
     retirada: 'Retirada grátis no salão',
     pagamento: ['PIX', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro']
   },
+  /* Loja ligada/desligada. false = esconde a loja, a sacola, os links "Loja" e as perguntas sobre a loja.
+     Depois de mudar, rode: node scripts/prerender.js */
+  lojaAtiva: false,
+
   /* Produtos temporariamente fora da loja (continuam na lista abaixo; apague o nome daqui para reativar) */
   produtosInativos: ['Dream Shield', 'Umectante CMC'],
 
@@ -262,9 +266,9 @@ window.BELIVE = {
     { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
     { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
     { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
-    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
+    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU." },
     { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Monte sua sacola no site, finalize pelo WhatsApp e retire quando quiser." },
+    { loja: true, p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Monte sua sacola no site, finalize pelo WhatsApp e retire quando quiser." },
     { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
   ]
 };
