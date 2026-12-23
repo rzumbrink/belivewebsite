@@ -1,0 +1,164 @@
+/* =====================================================================
+   TEMA B – MODERN BEAUTY EXPERIENCE
+   Warm huidtinten, zachte ronde vormen, foto-eerst. Rails op mobiel (korter scrollen),
+   drijvende boekknop, duidelijke CTA's. Fraunces voor koppen, Montserrat voor interface.
+   Vlakke kleuren (geen gradients), zachte schaduwen alleen waar het diepte geeft.
+   ===================================================================== */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin-wght-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#FDF6F0; --paper:#FFFFFF; --sand:#F7E9DD; --line:#EBD9CB;
+  --ink:#3A2E2A; --ink-2:#6A574E; --taupe:#A64B32; --blush:#F3DFD0;
+  --accent:#A64B32; --accent-d:#85361F;
+  --serif:'Fraunces','Gilda Display',Georgia,serif;
+  --r:24px; --shadow:0 18px 40px -20px rgba(90,52,36,.35);
+  --hdr:68px;
+}
+body{background:var(--bg)}
+h1,h2,h3,.brand-n{font-weight:380;letter-spacing:-.01em}
+.brand-n{font-family:'Gilda Display',Georgia,serif;font-weight:400;letter-spacing:.05em}
+
+/* ---------- koppen & labels ---------- */
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--accent)}
+.kicker::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:1px}
+.head{margin-bottom:32px}
+.head h2{font-size:clamp(34px,8.5vw,58px);line-height:1.05}
+.sec{padding:56px 0}
+.sand{background:var(--sand)}
+
+/* ---------- knoppen ---------- */
+.btn{min-height:52px;font-weight:600;font-size:14.5px;border-color:var(--ink);white-space:normal;text-align:center;line-height:1.3}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn-line{border-color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink)}
+.btn-sm{min-height:44px;font-size:13.5px}
+.more{color:var(--accent);font-weight:600}
+
+/* ---------- kop ---------- */
+.top{background:rgba(253,246,240,.9);border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.burger{border-color:var(--line);background:var(--paper)}
+nav#menu{border-bottom:0;border-radius:0 0 24px 24px}
+nav#menu a{font-size:16px;font-weight:500}
+
+/* ---------- hero ---------- */
+.hero{padding:20px 0 40px}
+.hero h1{font-size:clamp(42px,12vw,80px);line-height:1;font-weight:350}
+.lead{font-size:17px;color:var(--ink-2);max-width:36ch}
+.cta .btn{flex:1 1 100%}
+.facts{border:0;margin-top:22px;padding-top:0;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 16px;flex:1 1 240px;align-items:center}
+.facts .ic{margin-top:0;color:var(--accent)}
+.facts b{font-weight:600;font-size:14.5px}
+.arch,.arch-a{border-radius:32px;background:var(--blush)}
+.arch-a{aspect-ratio:4/5}
+.hero-v{width:100%;max-width:520px}
+.stamp{right:14px;bottom:14px;left:auto;width:auto;height:auto;border-radius:999px;border:0;background:var(--paper);box-shadow:var(--shadow);
+  display:flex;gap:6px;align-items:center;padding:10px 18px;font-size:12px;letter-spacing:.04em;text-transform:none;font-weight:500;color:var(--ink-2)}
+.stamp br{display:none}
+.stamp b{display:inline;margin:0;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink)}
+
+/* ---------- diensten: foto-tegels, rail op mobiel ---------- */
+.cards{perspective:none;scroll-padding-left:20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cards::-webkit-scrollbar{display:none}
+.card,.card:has(.ico-foto){flex:0 0 74%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:0 0 22px;border:0;border-radius:var(--r);background:var(--paper);overflow:hidden;
+  box-shadow:0 12px 30px -18px rgba(90,52,36,.35);transform:none;transform-style:flat}
+.card>*:not(.ico){margin-left:20px;margin-right:20px}
+.card .ico{margin:0 0 12px;width:100%;height:auto;aspect-ratio:5/6;border-radius:0;background:var(--blush);box-shadow:none;transform:none;grid-row:auto}
+.ico-foto{width:100%;height:auto;aspect-ratio:5/6}
+.ico .ic{width:34px;height:34px;color:var(--accent)}
+.card h3{font-size:27px;line-height:1.1}
+.card .from{font-weight:600;color:var(--accent)}
+.card .more{margin-top:4px}
+
+/* ---------- prijzen ---------- */
+.precos{margin-top:40px}
+.precos .h3{font-size:clamp(28px,6.5vw,40px)}
+.chips button{min-height:46px;padding:0 20px;font-weight:500;border-color:var(--line);box-shadow:none}
+.chips button:hover{border-color:var(--accent);transform:none}
+.chips button[aria-selected=true],.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none}
+.panel{border-radius:var(--r);border-color:var(--line);box-shadow:var(--shadow);padding:8px 22px}
+.panel::before,.panel::after{display:none}
+.plist li{margin:0;padding:14px 0;border-radius:0}
+.plist li:hover{transform:none;background:none}
+.pv{padding:0;background:none;box-shadow:none;border-radius:0;color:var(--accent);font-weight:700;font-size:16px}
+.pv small{color:var(--ink-2)}
+
+/* ---------- galerij ---------- */
+.gal{gap:10px}
+.ph{border-radius:22px}
+.ph .cap{background:linear-gradient(transparent,rgba(58,46,42,.72));font-weight:500}
+
+/* ---------- producten ---------- */
+.aviso{background:var(--paper);border:1px solid var(--line);border-radius:18px;text-align:left;justify-content:flex-start}
+.prod{border-radius:22px;border-color:var(--line);padding:10px 10px 14px}
+.prod-s{background:var(--paper);border:1px solid var(--line)}
+.pimg{background:var(--sand);border-radius:16px;padding:10px}
+.pm{color:var(--accent);font-weight:600}
+.pp{color:var(--ink);font-size:17px}
+
+/* ---------- team: ronde rail op mobiel ---------- */
+.team{scroll-padding-left:20px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+.team::-webkit-scrollbar{display:none}
+.team li{flex:0 0 132px;scroll-snap-align:start}
+.av{width:116px;height:116px;border-color:var(--paper);box-shadow:0 0 0 2px var(--accent)}
+
+/* ---------- beoordelingen ---------- */
+.q{background:var(--paper);border-color:var(--line);border-radius:var(--r)}
+.q blockquote p{font-size:19px}
+.stars{color:#D18B2C}
+
+/* ---------- vacatures, kaart, FAQ ---------- */
+.vagas{border-radius:32px;background:var(--accent);border:0;color:#fff}
+.vagas .kicker,.vagas p:not(.kicker){color:#fff}
+.vagas .kicker::before{background:#fff}
+.vagas .btn-solid{background:#fff;color:var(--accent-d);border-color:#fff}
+.vagas .btn-solid:hover{background:var(--sand)}
+.vagas-i img{border-radius:24px;border-color:rgba(255,255,255,.5)}
+.map{border-radius:var(--r)}
+.status.open{color:#1F6B3D}
+.faq details{border-radius:18px;border-color:var(--line)}
+.faq summary::after{color:var(--accent);font-weight:600}
+.foot{background:#2E2420}
+.special{border-radius:14px}
+
+/* ---------- zwevende boekbalk (mobiel) ---------- */
+.mbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px;border:0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 14px 36px -10px rgba(58,46,42,.45)}
+.mbar .btn{min-height:48px}
+
+/* ---------- groter scherm ---------- */
+@media (min-width:640px){
+  .card,.card:has(.ico-foto){flex-basis:46%}
+  .cta .btn{flex:0 0 auto}
+}
+@media (min-width:900px){
+  .sec{padding:104px 0}
+  .head{margin-bottom:56px}
+  .hero{padding:56px 0 96px}
+  .hero-g{grid-template-columns:1fr 1fr;gap:64px}
+  .hero-v{max-width:560px}
+  .arch-b{border-radius:50%;width:170px;aspect-ratio:1;left:-52px;bottom:30px;border:8px solid var(--bg);box-shadow:var(--shadow)}
+  .stamp{right:20px;bottom:20px;top:auto}
+  .facts li{flex:0 1 auto}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;overflow:visible;margin:0;padding:0}
+  .card,.card:has(.ico-foto){padding:0 0 26px;flex:none}
+  .ico{margin:0 0 14px}
+  .card .ico,.ico-foto{aspect-ratio:4/5}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -22px rgba(90,52,36,.45)}
+  .panel{padding:16px 44px}
+  .team{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;margin:0;padding:0;gap:34px 18px}
+  .team li{flex:none}
+  .av{width:112px;height:112px}
+  .vagas{padding:56px 64px}
+  nav#menu a{font-size:14px;font-weight:500}
+  nav#menu a:hover{color:var(--accent);text-decoration:none}
+}
+
+/* ---------- subtiele beweging (alleen waar ondersteund, nooit bij verminderde beweging) ---------- */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .head,.ph,.prod,.q,.faq details,.facts li{animation:belR .7s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes belR{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}

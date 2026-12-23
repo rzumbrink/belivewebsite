@@ -148,12 +148,12 @@ window.BELIVE = {
     { foto: 'hidragloss-rosa', grupo: 'estetica', legenda: 'Hidragloss (lábios)', alt: 'Lábios hidratados durante o hidragloss' },
     { foto: 'axila-antes-depois-2', grupo: 'depilacao', legenda: 'Depilação de axilas', alt: 'Axila antes e depois da depilação com cera' },
     { foto: 'massagem-vela', grupo: 'depilacao', legenda: 'Massagem relaxante', alt: 'Massagem na perna com óleo de uma vela de massagem' },
-    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Parede com o logo Belivê iluminado' },
-    { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeiras de corte' },
-    { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Lavatórios e produtos profissionais' },
+    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Logo Belivê em um grande círculo iluminado na parede, ao lado de duas cadeiras' },
+    { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeira de corte preta com detalhe em madeira, em frente ao espelho do salão' },
+    { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Dois lavatórios com cadeiras pretas e estante de madeira com produtos profissionais' },
     { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
-    { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos' },
-    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas às clientes' }
+    { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos grandes, cadeiras e luz de LED no teto' },
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê', ar: '1' }
   ],
 
   /* ---------- Produtos (loja de retirada) ----------
@@ -254,7 +254,7 @@ window.BELIVE = {
 
   /* ---------- Equipe (foto: nome-base em img/, ou vazio) ---------- */
   equipe: [
-    { nome: 'Regi', funcao: 'Cabelo', foto: '' },
+    { nome: 'Regi', funcao: 'Cabelo', foto: 'regi' },
     { nome: 'Naty', funcao: 'Hair colorist', foto: 'naty', insta: 'naty_brota' },
     { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: 'mikael', insta: '_mikaelmedeirosbeauty' },
     { nome: 'John', funcao: 'Cabelo', foto: 'john' },
@@ -262,9 +262,10 @@ window.BELIVE = {
     { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: 'deborah' },
     { nome: 'Daniele', funcao: 'Manicure', foto: 'daniele' },
     { nome: 'Thais', funcao: 'Manicure', foto: 'thais' },
+    { nome: 'Milena', funcao: 'Manicure', foto: 'milena' },
     { nome: 'Dora', funcao: 'Manicure', foto: 'dora' },
     { nome: 'Lidia', funcao: 'Manicure', foto: 'lidia' },
-    { nome: 'Mariana', funcao: 'Recepção', foto: '' }
+    { nome: 'Mariana', funcao: 'Recepção', foto: 'mariana' }
   ],
 
   /* ---------- Vagas (ativo: false esconde a seção e o link do menu) ---------- */

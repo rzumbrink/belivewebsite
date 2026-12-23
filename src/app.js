@@ -53,6 +53,7 @@
 
   /* ---------- filtros (fotos e produtos) ---------- */
   $$('[data-filtro]').forEach(function (grupo) {
+    if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
     grupo.addEventListener('click', function (e) {
@@ -63,6 +64,40 @@
       itens.forEach(function (el) { el.hidden = !(f === 'todas' || el.getAttribute('data-g') === f); });
     });
   });
+
+  /* ---------- produtos: filtro por categoria + busca + 'ver mais' (lista curta no início) ---------- */
+  (function () {
+    var lista = $('#lista-produtos'), grupo = $('[data-filtro=produtos]'), caixa = $('#busca-produtos');
+    if (!lista || !grupo || !caixa) return;
+    var itens = $$('.prod', lista), n = $('[data-busca-n]'), vazio = $('[data-busca-vazio]'), mais = $('[data-mais]');
+    var LIMITE = 8, f = 'todas', q = '', aberto = false;
+    var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    function desenhar() {
+      var termos = norm(q).split(' ').filter(Boolean), achados = 0, mostrados = 0, curto = !aberto && !termos.length;
+      itens.forEach(function (el) {
+        var ok = (f === 'todas' || el.getAttribute('data-g') === f) && termos.every(function (t) { return (el.getAttribute('data-q') || '').indexOf(t) > -1; });
+        if (ok) achados++;
+        var ver = ok && (!curto || mostrados < LIMITE);
+        if (ver) mostrados++;
+        el.hidden = !ver;
+      });
+      vazio.hidden = achados > 0;
+      mais.hidden = mostrados >= achados;
+      mais.textContent = 'Ver mais produtos (' + (achados - mostrados) + ')';
+      n.textContent = !achados ? '' : (termos.length || f !== 'todas')
+        ? achados + (achados === 1 ? ' produto encontrado' : ' produtos encontrados')
+        : 'Mostrando ' + mostrados + ' de ' + achados + ' produtos';
+    }
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-f]'); if (!b) return;
+      f = b.getAttribute('data-f'); aberto = false;
+      $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      desenhar();
+    });
+    caixa.addEventListener('input', function () { q = caixa.value; desenhar(); });
+    mais.addEventListener('click', function () { aberto = true; desenhar(); });
+    desenhar();
+  })();
 
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
