@@ -15,5 +15,5 @@ Hergebruikt, niet gedupliceerd: `belive-brand-kit`, `belive-sofia-marketing`, `b
 
 ## Spelregels
 - Thema's: `src/themes/<id>/{theme.css,theme.js?,meta.json}`; ze leggen zich boven op het basisontwerp. Thema-builds zijn altijd `noindex`.
-- Standaardbuild (`node scripts/build.js`) blijft gelijk aan productie tot de eigenaar een concept kiest.
+- Standaardbuild (`node scripts/build.js`) = gekozen concept A (op de branch); productie verandert pas na merge en deploy met toestemming van de eigenaar.
 - Geen betaalde API's/plugins, geen merge naar `main`, geen publicatie zonder toestemming.

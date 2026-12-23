@@ -29,4 +29,4 @@ O build avisa no terminal sobre tudo que ainda está por preencher.
 
 ## Ontwerpconcepten (AI Web Design Studio)
 
-`THEME=a|b node scripts/build.js` bouwt een alternatief ontwerp uit `src/themes/<id>/` (altijd `noindex`); `OUT=dist-a` kiest de uitvoermap. Zonder `THEME` blijft de site zoals hij is. Rapport, screenshots en werkwijze: `docs/studio/` en `.claude/STUDIO.md`. QA-scripts: `scripts/qa/`.
+`node scripts/build.js` bouwt standaard concept A (Luxury Editorial, gekozen). `THEME=base` bouwt de vorige site, `THEME=b` concept B (beide `noindex`); `OUT=dist-x` kiest de uitvoermap. Rapport, screenshots en werkwijze: `docs/studio/` en `.claude/STUDIO.md`. QA-scripts: `scripts/qa/`.

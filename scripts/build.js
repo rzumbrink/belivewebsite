@@ -14,9 +14,11 @@ const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
 /* THEME=a|b → desenho alternativo (src/themes/<id>/theme.css [+ theme.js]); vazio = site atual. OUT = pasta de saída. */
-const THEME = (process.env.THEME || '').trim();
-const themeDir = THEME ? path.join(__dirname, '..', 'src', 'themes', THEME) : null;
-if (THEME && !fs.existsSync(themeDir)) throw new Error('Tema desconhecido: ' + THEME);
+const DEFAULT_THEME = 'a';   // desenho escolhido (Luxury Editorial). THEME=base = site anterior; THEME=b = alternativa. Só o padrão é indexável.
+const THEME = process.env.THEME !== undefined ? process.env.THEME.trim() : DEFAULT_THEME;
+const themeDir = THEME && THEME !== 'base' ? path.join(__dirname, '..', 'src', 'themes', THEME) : null;
+if (themeDir && !fs.existsSync(themeDir)) throw new Error('Tema desconhecido: ' + THEME);
+const PREVIEW = THEME !== DEFAULT_THEME;
 const dist = path.join(root, process.env.OUT || 'dist');
 const themeMeta = themeDir && fs.existsSync(path.join(themeDir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(themeDir, 'meta.json'), 'utf8')) : {};
 const src = path.join(root, 'src');
@@ -254,7 +256,7 @@ const ctx = {
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
   preloadHero: `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
-  robots: THEME ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
+  robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
@@ -290,7 +292,7 @@ const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, THEME ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);

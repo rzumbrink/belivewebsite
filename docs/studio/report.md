@@ -33,3 +33,17 @@ Niet gebouwd (advies: eerst A of B kiezen). Zou GSAP/ScrollTrigger plus lui gela
 - Awwwards/Godly/Land-book/Mobbin en concurrentieonderzoek: hosts niet bereikbaar vanuit deze omgeving (netwerk-allowlist). Zie `research.md`.
 - Chrome DevTools MCP en Context7: niet geïnstalleerd (geen toestemming gevraagd/gekregen); Playwright en Lighthouse dekten de behoefte.
 - Tablet is als screenshot gemaakt (820 px) maar niet handmatig beoordeeld per sectie.
+
+---
+# Ronde 2 – concept A gekozen (2026-12-23)
+
+**Keuze eigenaar:** concept A (Luxury Editorial), met de wens voor een nog hoogwaardiger "padrão alto"-uitstraling en de ronde vormen van het salon terug op de site.
+
+**Wat is gedaan**
+- A is nu het **standaardontwerp** van de build (`DEFAULT_THEME = 'a'` in `scripts/build.js`). `THEME=base` bouwt de vorige site, `THEME=b` concept B; alleen A is indexeerbaar, de rest is `noindex`. Dit geldt alleen op de branch: productie verandert pas na een merge en deploy, en daarvoor is toestemming nodig.
+- **Curven uit het salon** (foto's in `img/`: ronde spiegels met dun zwart ring en LED-gloed, grafietstoelen met koper-amber inzetten, warm hout): boogvormige hero-foto, cirkel voor de tweede foto, grote koperen ring op de achtergrond, sectienummers in een lichtgevende ring, bogen voor dienst- en teamfoto's, galerij in het ritme rechthoek/boog/cirkel, ronde knoppen, boogvormige kaart en vacaturefoto. Koper (`--copper`) alleen voor lijnen en gloed, niet voor tekst (contrast).
+- Productfoto's staan nu op een witte plaat met hairline in plaats van een niet-werkende multiply-blend.
+
+**Meting (standaardbuild, mobiel):** Performance 96, Accessibility 100, Best practices 100, SEO 100, LCP 2,7 s, CLS 0. Rooktest 8/8 ok, geen overflow op 390/820/1440 px.
+
+**Open:** teamfoto's en productfoto's blijven beperkt door de bronkwaliteit; "Regi" heeft nog geen foto. Echte salonfoto's (spiegel met ring, wachtruimte, stoelen) zouden het sterkst zijn als hero.

@@ -107,7 +107,8 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .prods{gap:0 18px}
 .prod{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 20px}
 .prod-s{background:none;border:0;border-top:1px solid var(--line)}
-.pimg img{mix-blend-mode:multiply}
+.pimg{background:#fff;border:1px solid var(--line);padding:10px}
+.pimg img{mix-blend-mode:normal}
 .pm{font:italic 400 15px var(--ital);letter-spacing:0;text-transform:none;color:var(--taupe)}
 .prod h3{font-size:14.5px}
 .prod .btn{min-height:44px;font-size:11px;letter-spacing:.12em}
@@ -178,4 +179,60 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
     .arch-a img{animation:belB linear both;animation-timeline:scroll(root);animation-range:0 60vh}
     @keyframes belB{from{transform:scale(1)}to{transform:scale(1.07)}}
   }
+}
+
+/* =====================================================================
+   PADRÃO ALTO · CURVAS DO SALÃO
+   Het salon: grote ronde spiegels met dun zwart ring en LED-gloed, donkergrafiet stoelen
+   met koper/amber inzetten, warm hout, ivoor wanden. Vertaald naar: bogen (arco), ringen
+   en cirkels op de scherpe editorial-structuur. --copper alleen voor ringen/lijnen, niet voor tekst.
+   ===================================================================== */
+:root{--copper:#A8742F;--glow:0 0 0 5px rgba(168,116,47,.10),0 0 20px rgba(168,116,47,.30)}
+.arco{border-radius:999px 999px 0 0}
+
+/* knoppen en kleine bedieningselementen: volledig rond, als de spiegelring */
+.btn{border-radius:999px}
+.burger{border-radius:50%}
+.more{border-bottom:0;padding:0 2px;position:relative}
+.more::after{content:'';position:absolute;left:2px;right:2px;bottom:9px;height:1px;background:var(--copper)}
+.chips button[aria-selected=true],.chips button[aria-pressed=true]{border-bottom-color:var(--copper)}
+
+/* sectienummer in een lichtgevende ring (de spiegel) */
+.sec .head::before{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border:1px solid var(--ink);border-radius:50%;
+  right:0;top:14px;font-size:20px;box-shadow:var(--glow);background:var(--bg)}
+.sand .head::before{background:var(--sand)}
+
+/* hero: boog + spiegelcirkel + grote ring op de achtergrond */
+.hero{position:relative;overflow:hidden}
+.arch-a{border-radius:999px 999px 0 0;aspect-ratio:4/5.2}
+.hero-v::before{border-radius:999px 999px 0 0;border-color:var(--copper)}
+.arch-b{border-radius:50%}
+.hero .wrap{position:relative;z-index:1}
+.hero::after{content:'';position:absolute;right:-18vw;bottom:-22vw;width:70vw;height:70vw;max-width:880px;max-height:880px;border-radius:50%;
+  border:1px solid rgba(168,116,47,.35);box-shadow:inset 0 0 60px rgba(168,116,47,.07);pointer-events:none}
+
+/* diensten, team, galerij, kaart, vacature: bogen en cirkels in ritme */
+.ico,.ico-foto{border-radius:999px 999px 0 0}
+.av{border-radius:999px 999px 0 0}
+.ph:nth-child(3n+2){border-radius:999px 999px 0 0}
+.ph:nth-child(3n){border-radius:50%}
+.ph:nth-child(3n) .cap{display:none}
+.ph:nth-child(3n) img{object-position:50% 30%}
+.map{border-radius:240px 240px 0 0}
+.vagas-i img{border-radius:999px 999px 0 0}
+.q{border-left-color:var(--copper)}
+.facts .ic,.kicker{color:var(--taupe)}
+.card:hover .ico,.card:hover .ico-foto{box-shadow:var(--glow)}
+
+/* footer en balken */
+.foot{border-top:3px solid var(--copper)}
+.mbar{border-top:1px solid var(--ink)}
+
+@media (min-width:900px){
+  .hero-v{max-width:480px}
+  .arch-b{width:176px;left:-72px;bottom:90px;border-color:var(--bg);box-shadow:var(--glow)}
+  .sec .head::before{top:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ico,.ico-foto,.arch-b{transition:box-shadow .4s}
 }
