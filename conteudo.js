@@ -286,7 +286,7 @@ window.BELIVE = {
     texto: 'Procuramos cabeleireiro(a) especialista em mechas. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
     mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-cabeleireiro',
+    imagem: 'vaga-cabeleireiro-equipe',
     imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
   },
 
