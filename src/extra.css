@@ -37,3 +37,8 @@
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px}
 .foot-b{flex-wrap:wrap;gap:8px 18px}
 #menu a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.card,.card:has(.ico-foto){grid-template-columns:88px minmax(0,1fr)}
+.card .more{white-space:normal}
+.brand{min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
+.card .more{width:auto;max-width:100%}
+@media (max-width:359px){.card .more{letter-spacing:.06em}}
