@@ -281,7 +281,7 @@ const ctx = {
   heroImg: hero.video
     ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de uma cliente mostrando o cabelo no salão Belivê"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
     : img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
-  heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
+  heroExtra: hero.video ? '' : '<figure class="arch arch-b">' + img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }) + '</figure>',
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
