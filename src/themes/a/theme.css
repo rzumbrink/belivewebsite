@@ -264,3 +264,8 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .team .av{width:100%;aspect-ratio:4/5;height:auto;flex:none}
 .team .av img{width:100%;height:100%;object-fit:cover}
 .team a{max-width:100%;overflow-wrap:anywhere}
+
+/* conversão: nota do Google logo no hero */
+.rate-hero{margin-top:18px;font-size:14px}
+.rate-hero a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.rate-hero a:hover{border-color:var(--ink)}

@@ -152,6 +152,7 @@ const equipe = D.equipe.map(m => {
 
 /* ---------- avaliações ---------- */
 const nota = D.nota ? `<p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações</p>` : '';
+const notaHero = D.nota ? `<p class="rate rate-hero"><span class="stars" aria-hidden="true">★★★★★</span> <a href="#avaliacoes"><b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações</a></p>` : '';
 const depoimentos = D.depoimentos.map(d =>
   `<figure class="q"><blockquote><p>“${esc(d.texto)}”</p></blockquote><figcaption><b>${esc(d.autor)}</b> · ${esc(d.fonte)}</figcaption></figure>`).join('\n');
 
@@ -269,7 +270,7 @@ const ctx = {
   icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
   urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
-  heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
+  notaHero, heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
   heroImg: img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
   heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
