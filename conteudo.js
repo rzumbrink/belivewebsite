@@ -148,12 +148,12 @@ window.BELIVE = {
     { foto: 'hidragloss-rosa', grupo: 'estetica', legenda: 'Hidragloss (lábios)', alt: 'Lábios hidratados durante o hidragloss' },
     { foto: 'axila-antes-depois-2', grupo: 'depilacao', legenda: 'Depilação de axilas', alt: 'Axila antes e depois da depilação com cera' },
     { foto: 'massagem-vela', grupo: 'depilacao', legenda: 'Massagem relaxante', alt: 'Massagem na perna com óleo de uma vela de massagem' },
-    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Parede com o logo Belivê iluminado' },
+    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Parede com o logo Belivê iluminado', pos: '0% 50%' },
     { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeiras de corte' },
     { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Lavatórios e produtos profissionais' },
     { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
     { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos' },
-    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas às clientes' }
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas às clientes', pos: '50% 100%' }
   ],
 
   /* ---------- Produtos (loja de retirada) ----------

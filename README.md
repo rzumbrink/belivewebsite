@@ -26,3 +26,7 @@ O Vercel roda `node scripts/build.js` a cada deploy; não há dependências.
 - **Domínio próprio:** troque `config.site` em `conteudo.js` (canonical, sitemap, Open Graph).
 
 O build avisa no terminal sobre tudo que ainda está por preencher.
+
+## Ontwerpconcepten (AI Web Design Studio)
+
+`node scripts/build.js` bouwt standaard concept A (Luxury Editorial, gekozen). `THEME=base` bouwt de vorige site, `THEME=b` concept B (beide `noindex`); `OUT=dist-x` kiest de uitvoermap. Rapport, screenshots en werkwijze: `docs/studio/` en `.claude/STUDIO.md`. QA-scripts: `scripts/qa/`.
