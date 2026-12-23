@@ -138,6 +138,10 @@ window.BELIVE = {
     { foto: 'trab-cabelo', grupo: 'cabelo', legenda: 'Mechas', alt: 'Cabelo loiro iluminado com ondas' },
     { foto: 'trab-make', destaque: true, grupo: 'maquiagem', legenda: 'Maquiagem social', alt: 'Maquiagem com olho esfumado' },
     { foto: 'trab-penteado', grupo: 'maquiagem', legenda: 'Penteado', alt: 'Penteado preso com mechas soltas' },
+    { foto: 'make-olho-marrom', grupo: 'maquiagem', legenda: 'Maquiagem em tons terrosos', alt: 'Maquiagem com sombra marrom, delineado e gloss nos lábios' },
+    { foto: 'make-penteado-preso', grupo: 'maquiagem', legenda: 'Maquiagem e penteado', alt: 'Penteado preso com mechas onduladas e maquiagem em tons neutros' },
+    { foto: 'make-detalhe', grupo: 'maquiagem', legenda: 'Detalhe do olhar', alt: 'Close de maquiagem com delineado, cílios e gloss' },
+    { foto: 'make-vestido-vermelho', grupo: 'maquiagem', legenda: 'Produção para festa', alt: 'Maquiagem e penteado semipreso com cachos, vestido vermelho' },
     { foto: 'trab-unhas', destaque: true, grupo: 'unhas', legenda: 'Unhas – antes e depois', alt: 'Unhas antes e depois da esmaltação' },
     { foto: 'trab-sobrancelha', grupo: 'sobrancelhas', legenda: 'Brow e lash lifting', alt: 'Sobrancelhas e cílios após brow e lash lifting' },
     { foto: 'brow-antes-depois', grupo: 'sobrancelhas', legenda: 'Design de sobrancelhas – antes e depois', alt: 'Sobrancelhas antes e depois do design' },
@@ -154,7 +158,7 @@ window.BELIVE = {
     { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Dois lavatórios com cadeiras pretas e estante de madeira com produtos profissionais' },
     { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
     { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos grandes, cadeiras e luz de LED no teto' },
-    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê', ar: '1' }
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê' }
   ],
 
   /* ---------- Produtos (loja de retirada) ----------
