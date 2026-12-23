@@ -1,0 +1,1 @@
+{ "extends": "a", "themeColor": "#14110F", "preload": ["cormorant-garamond-latin-400-italic.woff2"], "servicoSizes": "(min-width:900px) 150px, 104px" }

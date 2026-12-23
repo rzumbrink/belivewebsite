@@ -250,7 +250,9 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 
 /* ---------- página ---------- */
 const rd = f => fs.readFileSync(f, 'utf8');
-const themeFile = f => (themeDir && fs.existsSync(path.join(themeDir, f))) ? '\n' + rd(path.join(themeDir, f)) : '';
+/* meta.json "extends": "a" → carrega primeiro os arquivos do tema pai (ex.: C = A + camada escura/3D) */
+const themeChain = themeDir ? [...(themeMeta.extends ? [path.join(__dirname, '..', 'src', 'themes', themeMeta.extends)] : []), themeDir] : [];
+const themeFile = f => themeChain.filter(d => fs.existsSync(path.join(d, f))).map(d => '\n' + rd(path.join(d, f))).join('');
 const cssRaw = rd(path.join(src, 'belive.css')) + themeFile('theme.css');
 const jsRaw = rd(path.join(src, 'app.js')) + themeFile('theme.js');
 const hero = D.hero;

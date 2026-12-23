@@ -1,0 +1,115 @@
+/* =====================================================================
+   TEMA C – IMMERSIVE PREMIUM  (bouwt op tema A: zelfde structuur en boogvormen)
+   Donker ebbenhout/grafiet, koperen LED-gloed als in de spiegels, ivoor tekst.
+   Diepte met alleen CSS 3D (perspective, translateZ) – geen WebGL, geen bibliotheek.
+   Pointer-tilt in theme.js (alleen met muis, nooit bij reduced-motion).
+   ===================================================================== */
+:root{
+  --bg:#14110F; --paper:#1B1714; --sand:#191512; --line:#3A322B;
+  --ink:#F3EBDD; --ink-2:#C2B5A3; --taupe:#D9A55B; --blush:#241E19;
+  --copper:#D9A55B; --glow:0 0 0 6px rgba(217,165,91,.10),0 0 28px rgba(217,165,91,.38);
+  --ok:#7AD29E; --off:#E3957F;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink)}
+::selection{background:var(--copper);color:#14110F}
+
+/* knoppen en balken */
+.btn-solid{background:var(--copper);border-color:var(--copper);color:#14110F;font-weight:600}
+.btn-solid:hover{background:#ECC07C;border-color:#ECC07C;color:#14110F}
+.btn-line{border-color:rgba(243,235,221,.55);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#14110F}
+.chips button[aria-selected=true],.chips button[aria-pressed=true]{background:none;color:var(--ink);border-color:transparent;border-bottom-color:var(--copper)}
+.chips button{color:var(--ink-2)}
+.chips button:hover{color:var(--ink)}
+.top{background:rgba(20,17,15,.92);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.burger{border-color:var(--line);color:var(--ink)}
+nav#menu{background:var(--bg);border-bottom:1px solid var(--line)}
+@media (min-width:900px){nav#menu{border-bottom:0;background:none}}
+nav#menu a{color:var(--ink)}
+.mbar{background:rgba(20,17,15,.96);border-top:1px solid var(--line)}
+.mbar .btn-solid{color:#14110F}
+.foot{background:#0D0B09;border-top:3px solid var(--copper)}
+.skip{background:var(--copper);color:#14110F}
+
+/* koppen: lijnen en ringen in koper */
+.head{border-top-color:var(--copper)}
+.sec .head::before{border-color:var(--copper);background:var(--bg);color:var(--ink)}
+.sand .head::before{background:var(--sand)}
+.sand{background:var(--sand)}
+.kicker,.facts .ic,.stars,.pm{color:var(--copper)}
+.more{color:var(--ink)}
+.faq .h3,.precos .h3{border-top-color:var(--copper)}
+.q{border-left-color:var(--copper)}
+.vagas{border-color:var(--line);background:var(--paper)}
+.special{background:var(--paper);color:var(--ink)}
+.aviso{border-color:var(--line);color:var(--ink-2)}
+.facts{border-top-color:var(--line)}
+.lead{color:var(--ink)}
+
+/* hero: donkere zaal met licht-ring (spiegel), foto's zweven in de diepte */
+.hero{background:radial-gradient(ellipse 70% 60% at 78% 38%,rgba(217,165,91,.16),transparent 70%),var(--bg)}
+.hero::after{border-color:rgba(217,165,91,.55);box-shadow:inset 0 0 80px rgba(217,165,91,.10),0 0 60px rgba(217,165,91,.10)}
+.hero-v::before{border-color:var(--copper);box-shadow:var(--glow)}
+.arch-b{border-color:var(--bg)}
+.stamp,.stamp b{color:var(--ink)}
+.stamp::before{color:var(--copper)}
+.hero-v{perspective:1100px}
+.hero-v .arch{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+/* diensten, prijzen, producten */
+.card,.card:has(.ico-foto){border-top-color:var(--line)}
+.cards{border-bottom-color:var(--line)}
+.ico{border-color:var(--line);color:var(--ink)}
+.ico-foto{background:var(--blush)}
+.card .from,.card h3{color:var(--ink)}
+.pn::after{border-bottom-color:var(--ink-2)}
+.pn em{color:var(--ink-2)}
+.panel{background:none}
+.pv{color:var(--ink);background:none}
+.plist li{color:var(--ink)}
+.prod,.prod-s{border-top-color:var(--line);color:var(--ink)}
+.pimg{background:#F6F1E9;border-color:var(--line)}
+.prod h3{color:var(--ink)}
+.busca input{color:var(--ink);border-color:rgba(243,235,221,.4);background:transparent}
+.busca input::placeholder{color:var(--ink-2)}
+.busca .ic{color:var(--ink-2)}
+.busca-n,.busca-vazio{color:var(--ink-2)}
+
+/* galerij, team, reviews, FAQ */
+.ph img{background:var(--blush)}
+.ph .cap,.ph:nth-child(3n) .cap{color:var(--ink)}
+.av{background:var(--blush)}
+.mono{color:var(--copper)}
+.team b{color:var(--ink)}
+.team span{color:var(--ink-2)}
+.q blockquote p{color:var(--ink)}
+.faq details{border-top-color:var(--line)}
+.faq details:last-of-type{border-bottom-color:var(--line)}
+.faq summary,.faq details p{color:var(--ink)}
+.faq details p{color:var(--ink-2)}
+.map{border:1px solid var(--line)}
+
+/* ---------- diepte (CSS 3D) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .hero-v{transform-style:preserve-3d}
+  .hero-v .arch-a{transform:translateZ(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .hero-v .arch-b{transform:translateZ(60px) rotateX(calc(var(--rx,0deg)*1.6)) rotateY(calc(var(--ry,0deg)*1.6))}
+  .hero-v .stamp{transform:translateZ(30px)}
+  .hero::after{animation:cRing 24s linear infinite}
+  @keyframes cRing{to{transform:rotate(360deg)}}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .gal{perspective:1400px}
+    .ph{animation:cDepth 1s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes cDepth{from{opacity:0;transform:rotateX(14deg) translateZ(-90px) translateY(36px)}to{opacity:1;transform:none}}
+    .card{animation:cSlide .9s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes cSlide{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+  }
+}
+@media (min-width:900px) and (hover:hover){
+  .team li{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .team li:hover{transform:translateY(-6px)}
+  .team li:hover .av{box-shadow:var(--glow)}
+}
