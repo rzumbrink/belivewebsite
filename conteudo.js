@@ -160,6 +160,7 @@ window.BELIVE = {
      Formato: [nome, marca, categoria, preço, 'foto:arquivo', [variações opcionais]]
      Só aparecem produtos com 'foto:...' (regra do site). Os sem foto ficam aqui, prontos para quando houver foto. */
   lojaConfig: {
+    ativa: false,   // false = seção "Produtos" fica fora do site (os dados abaixo ficam guardados). Troque para true para mostrar de novo.
     aviso: 'Retirada no salão, de segunda a sábado, das 9h às 19h. Não fazemos entrega.',
     mensagem: 'Reserve pelo WhatsApp e retire quando quiser.'
   },
@@ -312,9 +313,9 @@ window.BELIVE = {
     { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
     { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
     { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
-    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
+    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja.", rSemLoja: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU." },
     { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
+    { p: "Vocês entregam os produtos da loja?", loja: true, r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
     { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
   ]
 };
