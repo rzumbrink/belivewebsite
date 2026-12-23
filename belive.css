@@ -597,3 +597,37 @@ section,.grp-sec{padding:clamp(60px,7vw,88px) 0}
 
 /* CLS: palavras animadas não alteram a altura do título */
 .hero h1 .w{margin-bottom:-.14em}
+
+/* ---------- páginas locais de serviço (gerado por scripts/paginas.js) ---------- */
+.lp-top{background:var(--bg);border-bottom:1px solid var(--line)}
+.lp-top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.lp-logo img{display:block;height:52px;width:auto}
+.lp-hero{padding:48px 0 56px;background:linear-gradient(180deg,var(--tint),var(--bg))}
+.lp-bc{font-size:13px;color:var(--soft);margin-bottom:28px}
+.lp-bc a{color:var(--soft)}
+.lp-hero h1{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:clamp(38px,6.4vw,76px);letter-spacing:-.02em;line-height:1.04;margin:14px 0 18px}
+.lp-intro{max-width:620px;font-size:17px;color:var(--ink);margin:0 0 28px}
+.lp-meta{font-size:13.5px;color:var(--soft);margin:22px 0 0}
+.lp-sec{padding:56px 0}
+.lp-sec.tint{background:var(--tint)}
+.lp-sec h2{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0 0 22px}
+.lp-sec h3{font-size:16px;font-weight:500;margin:28px 0 10px}
+.lp-prices{list-style:none;margin:0;padding:0;max-width:720px}
+.lp-prices li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.lp-prices small{color:var(--soft);font-size:12.5px;margin-left:6px}
+.lp-prices b{font-weight:500;white-space:nowrap}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.lp-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lp-card h3{margin:0 0 8px}
+.lp-card p{margin:0;font-size:14.5px;color:var(--soft)}
+.lp-team{list-style:none;display:flex;flex-wrap:wrap;gap:22px;padding:0;margin:20px 0 0}
+.lp-team li{display:flex;align-items:center;gap:12px}
+.lp-team img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.lp-team span{display:block;font-size:13px;color:var(--soft)}
+.lp-end{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.lp-end .cta{margin-top:20px}
+.lp-links{list-style:none;padding:0;margin:0}
+.lp-links li{padding:8px 0}
+.lp-links a{color:var(--brand);text-underline-offset:4px}
+.lp-foot{padding:28px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+@media(max-width:760px){.lp-end{grid-template-columns:1fr;gap:28px}.lp-hero{padding:32px 0 40px}.lp-sec{padding:40px 0}.lp-prices li{font-size:15px}}

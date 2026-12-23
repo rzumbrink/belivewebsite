@@ -31,3 +31,25 @@ test('aviso expirado ou fechado fica oculto antes da primeira pintura', async ({
   await page.goto('/');
   await expect(page.locator('#aviso')).toBeHidden();
 });
+
+for (const slug of ['mechas-caucaia', 'manicure-caucaia', 'sobrancelhas-caucaia']) {
+  test('página local /' + slug + '/: conteúdo, schema, canonical e axe', async ({ page }) => {
+    const res = await page.goto('/' + slug + '/');
+    expect(res.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText('Caucaia');
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', new RegExp('/' + slug + '/$'));
+    expect(await page.locator('.lp-prices li').count()).toBeGreaterThan(4);
+    await expect(page.locator('a[href^="https://www.trinks.com/belive"]:visible').first()).toBeVisible();
+    const ld = await page.locator('script[type="application/ld+json"]').innerText();
+    expect(JSON.parse(ld).map(x => x['@type'])).toEqual(['Service', 'BreadcrumbList', 'FAQPage']);
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(r.violations.map(v => v.id)).toEqual([]);
+  });
+}
+
+test('preços das páginas locais batem com conteudo.js', async ({ page }) => {
+  await page.goto('/mechas-caucaia/');
+  const txt = await page.locator('.lp-prices').first().innerText();
+  expect(txt).toContain('a partir de R$ 600');   // Mechas softglow
+  expect(txt).toContain('R$ 20');                // Teste de mechas
+});
