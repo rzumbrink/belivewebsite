@@ -64,6 +64,37 @@
     });
   });
 
+  /* ---------- produtos: mostra os primeiros e recolhe o resto ---------- */
+  var listaProd = $('#lista-produtos');
+  if (listaProd) {
+    var LIMITE = 12, todos = $$('[data-g]', listaProd);
+    if (todos.length > LIMITE + 4) {
+      todos.slice(LIMITE).forEach(function (el) { el.setAttribute('data-extra', ''); });
+      listaProd.classList.add('recolhido');
+      var maisWrap = document.createElement('p');
+      maisWrap.className = 'mais-prod';
+      var maisBtn = document.createElement('button');
+      maisBtn.type = 'button';
+      maisBtn.className = 'btn btn-line';
+      maisBtn.setAttribute('aria-controls', 'lista-produtos');
+      maisBtn.setAttribute('aria-expanded', 'false');
+      maisBtn.textContent = 'Ver todos os produtos (' + todos.length + ')';
+      maisWrap.appendChild(maisBtn);
+      listaProd.parentNode.insertBefore(maisWrap, listaProd.nextSibling);
+      var abrirProdutos = function () {
+        listaProd.classList.remove('recolhido');
+        maisBtn.setAttribute('aria-expanded', 'true');
+        maisWrap.hidden = true;
+      };
+      maisBtn.addEventListener('click', abrirProdutos);
+      var filtroProd = $('[data-filtro=produtos]');
+      if (filtroProd) filtroProd.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-f]');
+        if (b && b.getAttribute('data-f') !== 'todas') abrirProdutos();
+      });
+    }
+  }
+
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
   if (lb && typeof lb.showModal === 'function') {
