@@ -214,9 +214,13 @@ html:not(.js) .busca,html:not(.js) .busca-n,html:not(.js) [data-mais]{display:no
 .vagas-i img{border-radius:18px;border:1px solid var(--line)}
 
 /* ---------- localização ---------- */
-.loc{display:grid;gap:30px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;max-width:960px;margin:0 auto;text-align:center}
 address{font-size:18px;line-height:1.5}
-.loc-i .btns{justify-content:flex-start;margin:18px 0 32px}
+.loc-i address{font-size:21px}
+.loc-c{margin-top:10px}
+.loc-i .btns{margin:18px 0 0}
+.loc-h{width:100%;max-width:440px;margin:0 auto}
+.loc-h .status{justify-content:center}
 .status{display:flex;align-items:center;gap:10px;font-weight:500;margin:-6px 0 14px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--taupe)}
 .status.open .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(47,107,71,.16)}
@@ -228,7 +232,7 @@ address{font-size:18px;line-height:1.5}
 .hours tr.hoje th,.hours tr.hoje td{font-weight:600}
 .special{font-size:14px;background:var(--blush);padding:10px 14px;border-radius:10px;margin-bottom:12px}
 .note-l{margin-top:8px}
-.map{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--blush);border:1px solid var(--line)}
+.map{position:relative;height:460px;border-radius:var(--r);overflow:hidden;background:var(--blush);border:1px solid var(--line)}
 .map img,.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .map img{filter:saturate(.7) brightness(1.04)}
 .map-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
@@ -310,8 +314,6 @@ html:not(.js) .map-btn{display:none}
   .quotes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
   .q{flex-basis:auto}
   .vagas{grid-template-columns:1.3fr .7fr;padding:56px 64px;gap:56px}
-  .loc{grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
-  .map{aspect-ratio:1/1}
   .foot-g{grid-template-columns:1.2fr 1fr 1fr;gap:48px}
   #lb button{width:54px;height:54px}.lb-p{left:24px}.lb-n{right:24px}.lb-x{top:20px;right:24px}
 }

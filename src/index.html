@@ -153,23 +153,25 @@
           {{endereco}} – {{bairro}}<br>
           {{cidade}} – {{uf}}, {{cep}}
         </address>
+        <p class="loc-c"><a href="{{urlWhats}}" target="_blank" rel="noopener">WhatsApp {{telefone}}</a> · <a href="{{instagram}}" target="_blank" rel="noopener">{{instagramUser}}</a></p>
         <div class="btns">
           <a class="btn btn-solid" href="{{urlRota}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
           <a class="btn btn-line" href="{{urlWaze}}" target="_blank" rel="noopener">Abrir no Waze</a>
         </div>
+      </div>
+      <div class="loc-m">
+        <div class="map">
+          <iframe src="{{urlEmbed}}" title="Mapa com a localização da Belivê" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="note-l"><a href="{{urlMaps}}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+      </div>
+      <div class="loc-h">
         <h3 class="h3">Horário de funcionamento</h3>
         <p class="status" data-status-box><span class="dot" aria-hidden="true"></span><span data-status>{{horarioTexto}}</span></p>
         <table class="hours"><caption class="sr">Horário de funcionamento por dia da semana</caption><tbody>{{horarios}}</tbody></table>
         <p class="special" data-especiais hidden></p>
         <p class="note-l">{{atendimento}}. Para serviços mais longos, como mechas e coloração, recomendamos agendar.</p>
         <p class="note-l"><b>Pagamento:</b> {{pagamento}}.</p>
-      </div>
-      <div class="loc-m">
-        <div class="map" data-map="{{urlEmbed}}" data-titulo="Mapa com a localização da Belivê">
-          {{mapaImg}}
-          <button class="btn btn-solid map-btn" type="button">Carregar mapa interativo</button>
-        </div>
-        <p class="note-l"><a href="{{urlMaps}}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
       </div>
     </div>
     <div class="faq">

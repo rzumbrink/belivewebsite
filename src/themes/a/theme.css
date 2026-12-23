@@ -218,7 +218,7 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .ph:nth-child(3n){border-radius:50%}
 .ph:nth-child(3n) .cap{display:none}
 .ph:nth-child(3n) img{object-position:50% 30%}
-.map{border-radius:240px 240px 0 0}
+.map{border-radius:0}
 .vagas-i img{border-radius:999px 999px 0 0}
 .q{border-left-color:var(--copper)}
 .facts .ic,.kicker{color:var(--taupe)}

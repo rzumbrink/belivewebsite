@@ -9,7 +9,7 @@ Site de uma página (mobile primeiro) do salão Belivê – Espaço de Beleza, C
 | `conteudo.js` | **Todo o conteúdo**: dados do salão, serviços, preços, fotos, produtos, equipe, avaliações, vagas, FAQ |
 | `src/index.html` | estrutura da página (com espaços `{{...}}` preenchidos pelo build) |
 | `src/belive.css` | aparência |
-| `src/app.js` | lógica (menu, filtros, ampliar fotos, “aberto agora”, mapa) |
+| `src/app.js` | lógica (menu, filtros, ampliar fotos, “aberto agora”) |
 | `scripts/build.js` | junta tudo em `dist/` (HTML completo, sitemap, robots, llms.txt, dados estruturados) |
 | `scripts/fotos.py` | converte fotos novas para WebP em vários tamanhos |
 | `vercel.json` | comando de build, cache e cabeçalhos de segurança |

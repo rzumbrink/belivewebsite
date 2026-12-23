@@ -1,5 +1,5 @@
 /* Belivê – interação. O conteúdo já vem pronto no HTML (gerado a partir de conteudo.js);
-   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora" e mapa. */
+   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora". */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -204,21 +204,6 @@
     });
     if (itens.length) { box.textContent = 'Datas especiais – ' + itens.join(' · '); box.hidden = false; }
   })();
-
-  /* ---------- mapa (só carrega o Google Maps ao clicar) ---------- */
-  var map = $('.map');
-  if (map) {
-    $('.map-btn', map).addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = map.getAttribute('data-map');
-      f.title = map.getAttribute('data-titulo');
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.allowFullscreen = true;
-      map.innerHTML = '';
-      map.appendChild(f);
-    });
-  }
 })();
 
 /* Esconde a barra fixa do celular enquanto o botão principal do topo está visível. */
