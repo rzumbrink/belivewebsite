@@ -1,5 +1,5 @@
 /* Belivê – interação. O conteúdo já vem pronto no HTML (gerado a partir de conteudo.js);
-   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora" e mapa. */
+   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora". */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -56,12 +56,20 @@
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
+    /* fotos: na aba 'Todas' só até 4 fotos (as marcadas com destaque, ou as 4 primeiras) */
+    var mostra = function (el, f) {
+      if (f !== 'todas') return el.getAttribute('data-g') === f;
+      if (alvo !== '#galeria') return true;
+      var tops = itens.filter(function (x) { return x.hasAttribute('data-top'); });
+      return (tops.length ? tops : itens).slice(0, 4).indexOf(el) > -1;
+    };
+    itens.forEach(function (el) { el.hidden = !mostra(el, 'todas'); });
     grupo.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-f]');
       if (!b) return;
       var f = b.getAttribute('data-f');
       $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      itens.forEach(function (el) { el.hidden = !(f === 'todas' || el.getAttribute('data-g') === f); });
+      itens.forEach(function (el) { el.hidden = !mostra(el, f); });
     });
   });
 
@@ -98,6 +106,17 @@
     mais.addEventListener('click', function () { aberto = true; desenhar(); });
     desenhar();
   })();
+
+  /* ---------- preços: 'ver todos os serviços' ---------- */
+  $$('[data-mais-precos]').forEach(function (b) {
+    var pn = b.closest('.panel'), ul = pn ? pn.querySelector('.plist') : b.closest('.mais-precos').previousElementSibling, txt = b.textContent;
+    b.addEventListener('click', function () {
+      var abre = !ul.classList.contains('aberta');
+      ul.classList.toggle('aberta', abre);
+      b.setAttribute('aria-expanded', String(abre));
+      b.textContent = abre ? 'Mostrar menos' : txt;
+    });
+  });
 
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
@@ -185,21 +204,6 @@
     });
     if (itens.length) { box.textContent = 'Datas especiais – ' + itens.join(' · '); box.hidden = false; }
   })();
-
-  /* ---------- mapa (só carrega o Google Maps ao clicar) ---------- */
-  var map = $('.map');
-  if (map) {
-    $('.map-btn', map).addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = map.getAttribute('data-map');
-      f.title = map.getAttribute('data-titulo');
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.allowFullscreen = true;
-      map.innerHTML = '';
-      map.appendChild(f);
-    });
-  }
 })();
 
 /* Esconde a barra fixa do celular enquanto o botão principal do topo está visível. */
@@ -211,29 +215,18 @@
   }).observe(b);
 })();
 
-/* ---------- medição de cliques (Vercel Web Analytics: sem cookies, sem dados pessoais) ----------
-   Só liga no site publicado (nunca em localhost nem em pré-visualização) e só conta: página e tipo de botão.
-   Os cliques aparecem como eventos 'whatsapp', 'agendar', 'rota', 'instagram', 'whatsapp_produto', 'whatsapp_vaga'. */
+/* Video in de hero: pauzeknop, en niet automatisch afspelen bij "minder beweging". */
 (function () {
-  var h = location.hostname;
-  var publicado = h !== 'localhost' && h !== '127.0.0.1' && !/^\d+\.\d+\.\d+\.\d+$/.test(h);
-  if (!publicado) return;
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  var s = document.createElement('script');
-  s.defer = true; s.src = '/_vercel/insights/script.js';
-  s.onerror = function () { s.remove(); };
-  document.head.appendChild(s);
-  var tipo = function (a) {
-    var u = a.href || '';
-    if (/wa\.me|whatsapp/.test(u)) return a.closest('.prod') ? 'whatsapp_produto' : a.closest('#vagas') ? 'whatsapp_vaga' : 'whatsapp';
-    if (a.hasAttribute('data-agendar') || /trinks/.test(u)) return 'agendar';
-    if (/google\.com\/maps\/(dir|search)|waze\.com/.test(u)) return 'rota';
-    if (/instagram\.com/.test(u)) return 'instagram';
-    return null;
-  };
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    var t = a && tipo(a);
-    if (t) window.va('event', { name: t, data: { pagina: location.pathname } });
-  }, true);
+  var v = document.querySelector('.hero video'), b = document.querySelector('.vbtn');
+  if (!v || !b) return;
+  function ui() { var p = v.paused; b.textContent = p ? '▶' : '❚❚'; b.setAttribute('aria-label', p ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+  v.addEventListener('play', ui);
+  v.addEventListener('pause', ui);
+  /* O vídeo só começa a baixar depois que a página carregou: o poster (WebP) é o que aparece primeiro, e o LCP não espera 1,5 MB de vídeo. */
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function iniciar() { if (v.getAttribute('src')) return; v.src = v.getAttribute('data-src'); if (!reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  if (reduz) { b.addEventListener('click', iniciar, { once: true }); }
+  else if (document.readyState === 'complete') setTimeout(iniciar, 300); else window.addEventListener('load', function () { setTimeout(iniciar, 300); });
+  b.addEventListener('click', function () { if (!v.getAttribute('src')) iniciar(); else if (v.paused) v.play(); else v.pause(); });
+  ui();
 })();

@@ -94,9 +94,10 @@ const phs = (names, sizes) => names.map(n => {
 const GSIZES = '(min-width:900px) 280px, 46vw';
 
 /* ---------- produtos (só com foto no topo) ---------- */
+const LOJA = D.lojaConfig.ativa !== false; /* seção Produtos ligada/desligada em conteudo.js */
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
-if (semFoto) warn(`${semFoto} produtos sem foto: aparecem como cartão simples. Adicione 'foto:' em conteudo.js quando tiver a foto.`);
+if (LOJA && semFoto) warn(`${semFoto} produtos sem foto: aparecem como cartão simples. Adicione 'foto:' em conteudo.js quando tiver a foto.`);
 const porCat = {}; comFoto.forEach(p => (porCat[p[2]] = porCat[p[2]] || []).push(p));
 const variados = [];
 for (let i = 0; variados.length < comFoto.length; i++) Object.values(porCat).forEach(l => { if (l[i]) variados.push(l[i]); });
@@ -122,7 +123,7 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
 /* ---------- equipe ---------- */
 const membro = m => {
   const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '112px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
-  return `<li><div class="av">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
+  return `<li><div class="av${m.foto ? '' : ' av-ph'}">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
     (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="@${esc(m.insta)} – Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
 };
 const equipe = D.equipe.map(membro).join('\n');
@@ -161,6 +162,8 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 
+const filtraFaq = l => l.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+D.faq.geral = filtraFaq(D.faq.geral);
 const faqHtml = l => l.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 const faqLd = l => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) });
 
@@ -181,6 +184,7 @@ const icones = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   sym('folha', '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>'),
   sym('whatsapp', '<path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.200z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .7c-.9-.4-1.700-1.200-2.100-2.100l.7-1-1-2z"/>'),
   sym('instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".8"/>'),
+  sym('telefone', '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
   sym('pin', '<path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),
   sym('relogio', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   sym('calendario', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
@@ -220,7 +224,8 @@ const salao = {
   hasMap: urlMaps, areaServed: { '@type': 'City', name: C.cidade },
   foundingDate: '2025-12',
   openingHoursSpecification: abre.map(([d, [a, f]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dow[d], opens: hh(a), closes: hh(f) })),
-  sameAs: [C.instagram],
+  sameAs: [C.instagram, C.trinks].filter(Boolean),
+  specialOpeningHoursSpecification: Object.entries(C.excecoes || {}).map(([data, x]) => ({ '@type': 'OpeningHoursSpecification', validFrom: data, validThrough: data, opens: x ? hh(x[0]) : '00:00', closes: x ? hh(x[1]) : '00:00' })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: cats.map(c => ({ '@type': 'OfferCatalog', name: c, itemListElement: D.precos[c].map(offerOf) })) },
   potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } }
   /* aggregateRating de propósito ausente: o Google não aceita nota própria em LocalBusiness. A nota aparece só como texto, com a fonte. */
@@ -238,7 +243,7 @@ const preload = (foto, sizes) => { const v = manifest[foto]; return `<link rel="
 const HSIZES = '(min-width:900px) 460px, 92vw';
 const agendar = (cls, txt, extra = '') => `<a class="btn ${cls}" href="${esc(urlAgendar)}" data-agendar target="_blank" rel="noopener"${extra}>${txt}</a>`;
 const whatsBtn = (cls, txt, msg) => `<a class="btn ${cls}" href="${esc(wa(msg))}" target="_blank" rel="noopener">${icon('whatsapp')}${txt}</a>`;
-const heroBlock = ({ kicker, h1, texto, foto, alt, pos, foto2, alt2, msg, stamp, cls = '' }) => `<section class="hero${cls}" id="inicio" aria-labelledby="h-hero">
+const heroBlock = ({ kicker, h1, texto, foto, alt, pos, foto2, alt2, msg, stamp, video, cls = '' }) => `<section class="hero${cls}" id="inicio" aria-labelledby="h-hero">
   <div class="wrap hero-g">
     <div class="hero-t">
       <p class="kicker">${kicker}</p>
@@ -254,8 +259,8 @@ const heroBlock = ({ kicker, h1, texto, foto, alt, pos, foto2, alt2, msg, stamp,
       </ul>
     </div>
     <div class="hero-v">
-      <figure class="arch arch-a">${img(foto, { alt, sizes: HSIZES, eager: true }).replace('<img ', pos ? `<img style="object-position:${pos}" ` : '<img ')}</figure>
-      ${foto2 ? `<figure class="arch arch-b">${img(foto2, { alt: alt2, sizes: '220px' })}</figure>` : ''}
+      <figure class="arch arch-a">${video ? `<video data-src="/img/${video}.mp4" poster="/img/${video}.webp" width="720" height="936" muted loop playsinline preload="none" aria-label="Vídeo de clientes no salão Belivê: cabelo, maquiagem e atendimento"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>` : img(foto, { alt, sizes: HSIZES, eager: true }).replace('<img ', pos ? `<img style="object-position:${pos}" ` : '<img ')}</figure>
+      ${foto2 && !video ? `<figure class="arch arch-b">${img(foto2, { alt: alt2, sizes: '220px' })}</figure>` : ''}
       ${stamp ? `<p class="stamp">Aberto desde<br><b>${esc(C.inauguracao)}</b></p>` : ''}
     </div>
   </div>
@@ -269,7 +274,7 @@ const ctaFinal = msg => `<section class="sec cta-final" aria-labelledby="h-cta">
 </section>`;
 const locBlock = (comHoras) => `<section class="sec sand" id="localizacao" aria-labelledby="h-loc">
   <div class="wrap">
-    <header class="head"><p class="kicker">Venha nos visitar</p><h2 id="h-loc">Salão no Padre Romualdo, Caucaia</h2></header>
+    <header class="head"><p class="kicker">Venha nos visitar</p><h2 id="h-loc">Salão no Itambé, Caucaia</h2></header>
     <div class="loc">
       <div class="loc-i">
         <address><b>${esc(C.nome)}</b><br>${esc(C.endereco)} – ${esc(C.bairro)}<br>${esc(C.cidade)} – ${esc(C.uf)}, ${esc(C.cep)}</address>
@@ -285,9 +290,8 @@ const locBlock = (comHoras) => `<section class="sec sand" id="localizacao" aria-
         <p class="note-l"><b>Pagamento:</b> ${esc(C.pagamento)}. Estacionamento grátis para clientes.</p>
       </div>
       <div class="loc-m">
-        <div class="map" data-map="${esc(urlEmbed)}" data-titulo="Mapa com a localização da Belivê">
-          ${img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' })}
-          <button class="btn btn-solid map-btn" type="button">Carregar mapa interativo</button>
+        <div class="map">
+          <iframe src="${esc(urlEmbed)}" title="Mapa com a localização da Belivê" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <p class="note-l"><a href="${esc(urlMaps)}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
       </div>
@@ -295,9 +299,16 @@ const locBlock = (comHoras) => `<section class="sec sand" id="localizacao" aria-
   </div>
 </section>`;
 const faqSec = (lista, titulo = 'Dúvidas frequentes') => `<section class="sec faq-sec" aria-labelledby="h-faq"><div class="wrap faq"><h2 class="h3" id="h-faq">${titulo}</h2>${faqHtml(lista)}</div></section>`;
+const LIMITE_PRECOS = 10; /* serviços visíveis de início em cada categoria; o resto abre em 'Ver todos' */
 const precosSec = p => {
-  const blocos = p.tabs.map(t => `${p.tabs.length > 1 ? `<h3 class="h3">${esc(t)}</h3>` : ''}<ul class="plist">${D.precos[t].map(([nome, valor, dur]) =>
-    `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span></li>`).join('')}</ul>`).join('\n');
+  const blocos = p.tabs.map(t => {
+    const l = D.precos[t], curta = l.length > LIMITE_PRECOS;
+    return `${p.tabs.length > 1 ? `<h3 class="h3">${esc(t)}</h3>` : ''}<ul class="plist${curta ? ' curta' : ''}">${l.map(([nome, valor, dur], k) => {
+      const pr = precoParse(valor);
+      const msg = `Olá! Quero agendar na Belivê: ${nome}${pr.num != null ? ` (${pr.de ? 'a partir de ' : ''}${pr.texto})` : ''}. Quais horários vocês têm disponíveis?`;
+      return `<li${k >= LIMITE_PRECOS ? ' data-extra' : ''}><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+    }).join('')}</ul>${curta ? `<p class="mais-precos"><button type="button" class="btn-mais" data-mais-precos aria-expanded="false">Ver todos os serviços (${l.length - LIMITE_PRECOS} a mais)</button></p>` : ''}`;
+  }).join('\n');
   return `<section class="sec" id="precos" aria-labelledby="h-precos"><div class="wrap precos">
     <header class="head"><p class="kicker">Valores</p><h2 id="h-precos">Valores de ${esc(p.menu.toLowerCase())}</h2></header>
     ${blocos}
@@ -314,8 +325,8 @@ const ctxBase = {
   robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
-  cssHash: hash(cssRaw), jsHash: hash(jsRaw), icones, footNav, urlAgendar: esc(urlAgendar), urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')),
-  logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }),
+  urlTel: 'tel:+' + C.whatsapp, cssHash: hash(cssRaw), jsHash: hash(jsRaw), icones, footNav, urlAgendar: esc(urlAgendar), urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')),
+  logoImg: img('logo', { alt: C.nome, sizes: '220px' }),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
@@ -337,7 +348,7 @@ const cartoes = D.servicos.map(s => `<article class="card">
   <p class="from">${esc(s.desde)}</p>
   <a class="more" href="/${s.pagina}">Ver valores e agendar ${icon('seta')}</a>
 </article>`).join('\n');
-const homeBody = `${heroBlock({ kicker: `${esc(C.bairro)} · ${esc(C.cidade)}, ${esc(C.uf)}`, h1: H0.titulo, texto: H0.texto, foto: H0.foto, alt: H0.fotoAlt, pos: H0.fotoPos, foto2: H0.foto2, alt2: H0.foto2Alt, msg: 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.', stamp: true })}
+const homeBody = `${heroBlock({ kicker: `${esc(C.bairro)} · ${esc(C.cidade)}, ${esc(C.uf)}`, h1: H0.titulo, texto: H0.texto, foto: H0.foto, alt: H0.fotoAlt, pos: H0.fotoPos, foto2: H0.foto2, alt2: H0.foto2Alt, video: H0.video, msg: 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.', stamp: true })}
 <section class="trust" aria-label="Em resumo"><div class="wrap"><ul>${D.confianca.map(c => `<li>${icon(c.icone)}<span><b>${esc(c.texto)}</b><small>${esc(c.sub)}</small></span></li>`).join('')}</ul></div></section>
 
 <section class="sec" id="servicos" aria-labelledby="h-servicos">
@@ -381,7 +392,7 @@ ${locBlock()}
 ${ctaFinal('Olá! Vim pelo site da Belivê e gostaria de agendar um horário.')}`;
 addPage('index.html', '/', {
   titulo: D.seo.titulo, descricao: D.seo.descricao, ogAlt: 'Logo da Belivê – Espaço de Beleza e cliente com cabelo loiro iluminado',
-  preload: preload(H0.foto, HSIZES), body: homeBody, jsonld: ld(salao)
+  preload: H0.video ? `<link rel="preload" as="image" href="/img/${H0.video}.webp" fetchpriority="high">` : preload(H0.foto, HSIZES), body: homeBody, jsonld: ld(salao)
 });
 
 /* --- páginas de serviço --- */
@@ -405,7 +416,7 @@ ${precosSec(p)}
   </div>
 </section>
 ${lista.length ? faqSec(lista) : ''}
-<section class="sec sand outras" aria-labelledby="h-outras"><div class="wrap"><h2 class="h3" id="h-outras">Veja também</h2><p>${outras.map(x => `<a class="btn btn-line btn-sm" href="/${x.slug}">${esc(x.cardNome)}</a>`).join(' ')}</p></div></section>
+<section class="sec sand outras" aria-labelledby="h-outras"><div class="wrap"><h2 class="h3" id="h-outras">Veja também</h2><p>${outras.map(x => `<a class="btn btn-line btn-sm" href="/${x.slug}">${esc(x.cardNome)}</a>`).join(' ')}${p.slug === 'cabelo' ? ' <a class="btn btn-line btn-sm" href="/mechas">Mechas e loiros: preços e fotos</a>' : ''}</p></div></section>
 ${ctaFinal(msg)}`;
   const v = manifest[p.foto], big = v[v.length - 1];
   addPage(p.slug + '.html', url, {
@@ -421,7 +432,7 @@ ${ctaFinal(msg)}`;
 
 /* --- sobre e contato --- */
 const contatoBody = `<nav class="crumbs wrap" aria-label="Você está em"><a href="/">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Salão e contato</span></nav>
-${heroBlock({ kicker: `${esc(C.bairro)} · ${esc(C.cidade)}, ${esc(C.uf)}`, h1: 'Salão no Padre Romualdo, em Caucaia', texto: `Estamos na ${C.endereco}, com estacionamento grátis para clientes. Venha nos visitar ou agende pelo site e pelo WhatsApp.`, foto: 'cadeiras', alt: 'Cadeira de corte preta com detalhe em madeira, em frente ao espelho do salão', msg: 'Olá! Vim pelo site da Belivê.', cls: ' pg' })}
+${heroBlock({ kicker: `${esc(C.bairro)} · ${esc(C.cidade)}, ${esc(C.uf)}`, h1: 'Salão no Itambé, em Caucaia', texto: `Estamos na ${C.endereco}, com estacionamento grátis para clientes. Venha nos visitar ou agende pelo site e pelo WhatsApp.`, foto: 'cadeiras', alt: 'Cadeira de corte preta com detalhe em madeira, em frente ao espelho do salão', msg: 'Olá! Vim pelo site da Belivê.', cls: ' pg' })}
 <section class="sec sand" id="equipe" aria-labelledby="h-equipe">
   <div class="wrap">
     <header class="head"><p class="kicker">Quem cuida de você</p><h2 id="h-equipe">Nossa equipe de profissionais</h2></header>
@@ -430,7 +441,7 @@ ${heroBlock({ kicker: `${esc(C.bairro)} · ${esc(C.cidade)}, ${esc(C.uf)}`, h1: 
 </section>
 ${locBlock()}
 ${faqSec(D.faq.geral, 'Dúvidas frequentes')}
-<section class="sec" id="produtos" aria-labelledby="h-produtos">
+${LOJA ? `<section class="sec" id="produtos" aria-labelledby="h-produtos">
   <div class="wrap">
     <header class="head"><p class="kicker">Loja</p><h2 id="h-produtos">Produtos para retirar no salão</h2><p>${esc(D.lojaConfig.mensagem)}</p></header>
     <p class="aviso">${icon('pin')}${esc(D.lojaConfig.aviso)}</p>
@@ -445,12 +456,12 @@ ${faqSec(D.faq.geral, 'Dúvidas frequentes')}
     <p class="busca-vazio" data-busca-vazio hidden>Nenhum produto encontrado. <a href="${esc(wa('Olá! Vim pelo site da Belivê.'))}" target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>: talvez tenhamos o que você procura.</p>
     <p class="center"><button type="button" class="btn btn-line" data-mais hidden>Ver mais produtos</button></p>
   </div>
-</section>
+</section>` : ''}
 ${vagas}
 ${ctaFinal('Olá! Vim pelo site da Belivê.')}`;
 addPage('sobre-e-contato.html', '/sobre-e-contato', {
-  titulo: 'Salão no Padre Romualdo, Caucaia – endereço e horário | Belivê',
-  descricao: 'Belivê na R. João Forte, 589, Padre Romualdo, Caucaia. Segunda a sábado, 9h às 19h, estacionamento grátis. Veja a equipe, como chegar e tire dúvidas.',
+  titulo: 'Salão no Itambé, Caucaia – endereço e horário | Belivê',
+  descricao: 'Belivê na R. João Forte, 589, Itambé, Caucaia. Segunda a sábado, 9h às 19h, estacionamento grátis. Veja a equipe, como chegar e tire dúvidas.',
   ogAlt: 'Logo da Belivê – Espaço de Beleza', body: contatoBody,
   preload: preload('cadeiras', HSIZES),
   jsonld: ld(crumbs(['Início', '/'], ['Salão e contato', '/sobre-e-contato'])) + '\n' + ld(faqLd(D.faq.geral))
@@ -460,13 +471,42 @@ if (!C.trinks) warn('config.trinks está vazio: o botão "Agendar" abre o WhatsA
 warn('Página "Salão e contato": falta a história curta do salão e os diferenciais reais [PREENCHER].');
 warn('Confirmar o link do Trinks (config.trinks) e o número atual de profissionais.');
 
+/* ---------- medição do Google Ads / GA4 (só com config.medicao.googleAds; só depois do aceite) ---------- */
+const M = C.medicao || {};
+const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
+const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
+  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
+pages.forEach(pg => { pg.html = comMedicao(pg.html); });
+
+/* ---------- página /mechas (já existia no site; tudo vem de conteudo.js) ---------- */
+const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
+const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
+const mechasFotosH = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
+  `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
+const mechasFaq = D.faq.cabelo.concat(D.faq.geral.filter(f => /a partir de/i.test(f.p)));
+const ctxMechas = Object.assign({}, ctxBase, {
+  agendarAttrs: ' target="_blank" rel="noopener"', icones, precosNota: esc(D.precosNota),
+  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | ${C.nome}`),
+  mechasDescricao: esc(`Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e agende online.`),
+  mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+  mechasFotos: mechasFotosH, mechasFaq: faqHtml(mechasFaq),
+  mechasWhats: esc(wa('Olá! Vi a página de mechas no site e gostaria de agendar uma avaliação.')),
+  mechasJsonld: ld({ '@context': 'https://schema.org', '@type': 'Service', '@id': site + '/mechas#servico', name: 'Mechas', serviceType: 'Mechas e loiros', url: site + '/mechas',
+    provider: salaoRef, areaServed: { '@type': 'City', name: C.cidade }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Mechas', itemListElement: mechas.map(offerOf) } })
+});
+pages.push({ file: 'mechas.html', url: '/mechas', html: comMedicao(render(rd(path.join(src, 'mechas.html')).replace('href="/#precos"', 'href="/cabelo#precos"'), ctxMechas)) });
+
 /* ---------- uitvoer ---------- */
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 pages.forEach(pg => fs.writeFileSync(path.join(dist, pg.file), pg.html));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, PREVIEW ? ctxBase.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctxBase.cssHash)
+const privM = !M.googleAds ? priv : priv;
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(priv).replace(/index,follow/, PREVIEW ? ctxBase.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctxBase.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctxBase[k]));
+fs.writeFileSync(path.join(dist, '404.html'), render(rd(path.join(src, '404.html')), Object.assign({}, ctxBase, { icones, agendarAttrs: ' target="_blank" rel="noopener"' })));
+fs.writeFileSync(path.join(dist, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/*.js\n  Cache-Control: public, max-age=31536000, immutable\n`);
+if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });

@@ -214,11 +214,7 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 /* diensten, team, galerij, kaart, vacature: bogen en cirkels in ritme */
 .ico,.ico-foto{border-radius:999px 999px 0 0}
 .av{border-radius:999px 999px 0 0}
-.ph:nth-child(3n+2){border-radius:999px 999px 0 0}
-.ph:nth-child(3n){border-radius:50%}
-.ph:nth-child(3n) .cap{display:none}
-.ph:nth-child(3n) img{object-position:50% 30%}
-.map{border-radius:240px 240px 0 0}
+.map{border-radius:0}
 .vagas-i img{border-radius:999px 999px 0 0}
 .q{border-left-color:var(--copper)}
 .facts .ic,.kicker{color:var(--taupe)}
@@ -239,13 +235,9 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 
 /* galerij: bijschrift onder de foto (nooit over het onderwerp), vorm op de foto zelf */
 .ph,.ph:nth-child(3n+2),.ph:nth-child(3n){aspect-ratio:auto;background:none;overflow:visible;border-radius:0}
-.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--blush)}
-.ph:nth-child(3n+2) img{aspect-ratio:3/4;border-radius:999px 999px 0 0}
-.ph:nth-child(3n) img{aspect-ratio:1;border-radius:50%}
+.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--blush);border-radius:999px 999px 0 0}
 .ph:hover img{transform:none}
-.ph .cap,.ph:nth-child(3n) .cap{position:static;display:block;background:none;padding:10px 2px 0;color:var(--ink);font:italic 400 17px/1.25 var(--ital)}
-.ph:nth-child(3n) .cap{text-align:center}
-.ph:nth-child(3n+2) .cap{text-align:center}
+.ph .cap{text-align:center;position:static;display:block;background:none;padding:10px 2px 0;color:var(--ink);font:italic 400 17px/1.25 var(--ital)}
 
 .ph{text-decoration:none}
 .busca input{font-size:16px;letter-spacing:.01em;background:transparent}
@@ -264,3 +256,15 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .team .av{width:100%;aspect-ratio:4/5;height:auto;flex:none}
 .team .av img{width:100%;height:100%;object-fit:cover}
 .team a{max-width:100%;overflow-wrap:anywhere}
+
+/* team: tijdelijke achtergrond zolang er geen foto is (.av-ph): zacht crème→zand→champagne verloop,
+   fijn boogmotief in lijnen en de voorletter groot in het serif-lettertype. Met foto verandert er niets. */
+.av-ph{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='xMidYMax slice' fill='none' stroke='%23A8742F' stroke-width='.45'%3E%3Cpath d='M12 125V58a38 38 0 0 1 76 0v67' opacity='.34'/%3E%3Cpath d='M22 125V58a28 28 0 0 1 56 0v67' opacity='.28'/%3E%3Cpath d='M32 125V58a18 18 0 0 1 36 0v67' opacity='.22'/%3E%3Cpath d='M42 125V58a8 8 0 0 1 16 0v67' opacity='.16'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+    linear-gradient(165deg,#FBF8F3 0%,#EDE5D9 52%,#E3D3B8 100%);
+  box-shadow:inset 0 0 0 1px rgba(168,116,47,.22);
+}
+.av-ph::after{content:'';position:absolute;inset:7px;border-radius:999px 999px 0 0;border:1px solid rgba(168,116,47,.25);pointer-events:none}
+.av-ph .mono{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(64px,13vw,92px);line-height:1;color:#775737;margin-top:14%;text-shadow:0 1px 0 rgba(255,255,255,.55)}
