@@ -136,6 +136,11 @@ window.BELIVE = {
     { foto: 'castanho-luzes', grupo: 'cabelo', legenda: 'Castanho com luzes', alt: 'Cabelo castanho longo com luzes caramelo e ondas' },
     { foto: 'camadas-luzes', grupo: 'cabelo', legenda: 'Camadas e luzes', alt: 'Cabelo médio em camadas com luzes claras' },
     { foto: 'trab-cabelo', grupo: 'cabelo', legenda: 'Mechas', alt: 'Cabelo loiro iluminado com ondas' },
+    { foto: 'cabelo-loiro-ondas', grupo: 'cabelo', legenda: 'Loiro iluminado', alt: 'Cabelo loiro longo com ondas soltas' },
+    { foto: 'cabelo-loiro-volume', grupo: 'cabelo', legenda: 'Loiro com volume', alt: 'Cabelo loiro com ondas volumosas' },
+    { foto: 'cabelo-mel-franja', grupo: 'cabelo', legenda: 'Mel com franja cortina', alt: 'Cabelo longo em tons de mel com franja cortina' },
+    { foto: 'cabelo-liso-medio', grupo: 'cabelo', legenda: 'Liso médio', alt: 'Cabelo castanho liso e médio, com as pontas mais longas na frente' },
+    { foto: 'cabelo-castanho-mel', grupo: 'cabelo', legenda: 'Castanho com mechas mel', alt: 'Cabelo castanho longo ondulado com mechas cor de mel' },
     { foto: 'trab-make', destaque: true, grupo: 'maquiagem', legenda: 'Maquiagem social', alt: 'Maquiagem com olho esfumado' },
     { foto: 'trab-penteado', grupo: 'maquiagem', legenda: 'Penteado', alt: 'Penteado preso com mechas soltas' },
     { foto: 'make-olho-marrom', grupo: 'maquiagem', legenda: 'Maquiagem em tons terrosos', alt: 'Maquiagem com sombra marrom, delineado e gloss nos lábios' },
@@ -278,11 +283,11 @@ window.BELIVE = {
   vagas: {
     ativo: true,
     titulo: 'Estamos contratando',
-    texto: 'Procuramos manicure e cabeleireiro(a) especialista em mechas. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
+    texto: 'Procuramos cabeleireiro(a) especialista em mechas. Trabalho por comissão. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
     mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-manicure',
-    imagemAlt: 'Cartaz da vaga para manicure na Belivê'
+    imagem: 'vaga-cabeleireiro-equipe',
+    imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
   },
 
   /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */
