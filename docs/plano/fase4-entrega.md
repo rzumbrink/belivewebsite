@@ -1,6 +1,8 @@
 # Belivê – Fase 4: controle e entrega (nada publicado)
 
-Branch: `claude/gallant-hamilton-c8ltcv` · sem PR · sem merge · produção (`main`) intacta.
+Branch: `claude/gallant-hamilton-c8ltcv` · PR #9 (rascunho) · sem merge · produção (`main`) intacta.
+
+> **Atualização 24/12:** a `main` andou (nome Espaço Belivê, bairro Itambé, domínio no ar via Cloudflare, medição Google Ads/GA4 com aviso de cookies, página /mechas, vídeo no início, loja desligada). Tudo isso foi integrado à branch. A medição da Vercel (fase 3) foi retirada: vale a da main. O vídeo agora carrega só depois do load (LCP mobile do início 10,4 s → 2,5 s; a `main` tem hoje o mesmo problema, Performance 75).
 
 ## Resultados dos testes (build local = o que o Vercel publica)
 | Teste | Resultado |
@@ -12,7 +14,7 @@ Branch: `claude/gallant-hamilton-c8ltcv` · sem PR · sem merge · produção (`
 | Rooktest mobile (63 verificações: abrir, erros de JS, menu, lightbox, busca, FAQ, mapa, JSON-LD, botões Trinks/WhatsApp, barra fixa) | tudo ok (`scripts/qa/func.js`) |
 | Rolagem horizontal em 320, 360, 390, 820 e 1440 px, 8 páginas | nenhuma |
 | Formulários | o site não tem formulário: contato só por WhatsApp e Trinks (menos dados pessoais, mais simples para a LGPD) |
-| Medição de cliques | confirmada em teste: `agendar` e `whatsapp` chegam ao Web Analytics com a página; desligada em localhost e em preview |
+| Medição de cliques | a da `main` (`medicao.js`, só após aceite do aviso) vale em todas as páginas |
 
 Não testado: leitor de tela real, iPhone físico, e o domínio `espacobelive.com.br` (ainda não responde).
 
@@ -34,12 +36,10 @@ Não testado: leitor de tela real, iPhone físico, e o domínio `espacobelive.co
 | Lighthouse mobile | 94 / 100 / 100 / 100 | 96–99 / 100 / 100 / 100 |
 
 ## O que VOCÊ precisa fazer
-**Antes de publicar (ordem importante)**
-1. **Domínio:** no Vercel (projeto belivewebsite → Settings → Domains) adicionar `espacobelive.com.br` e `www`; no Registro.br apontar o DNS como o Vercel indicar. Hoje o domínio não responde.
-2. Avisar quando o domínio estiver ativo: eu troco `config.site` para `https://espacobelive.com.br` (canonical, sitemap, Open Graph) e configuro o redirecionamento de `belivewebsite.vercel.app`.
-3. **Web Analytics:** ligar em Vercel → projeto → Analytics → Enable (grátis). Sem isso nenhum clique é contado. Verifique no painel se eventos personalizados aparecem no seu plano; se não, o número de visitas e páginas funciona mesmo assim.
-4. **Trinks:** confirmar que `https://www.trinks.com/belive` é o link certo e abre a agenda.
-5. Revisar as páginas no preview e dar o ok para o merge (eu não faço merge sem sua autorização).
+**Antes de publicar**
+1. Conferir a preview e dar o ok para o merge (eu não faço merge sem sua autorização).
+2. Confirmar que `https://www.trinks.com/belive` é o link certo.
+3. Depois do merge: no Search Console, enviar o novo `sitemap.xml` e pedir indexação das 5 páginas de serviço (`/cabelo`, `/unhas`, `/sobrancelhas-e-cilios`, `/maquiagem-e-noivas`, `/estetica-e-depilacao`).
 
 **Google Bedrijfsprofiel (Google Meu Negócio)**
 - Nome, endereço (R. João Forte, 589 – Padre Romualdo, Caucaia – CE, 61602-275), telefone (85) 99818-4831 e horários **exatamente iguais** ao site (inclusive feriados).
