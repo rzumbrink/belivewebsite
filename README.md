@@ -27,6 +27,20 @@ O Vercel roda `node scripts/build.js` a cada deploy; não há dependências.
 
 O build avisa no terminal sobre tudo que ainda está por preencher.
 
+## Fotos da equipe
+
+Cada pessoa em `conteudo.js` → `equipe` tem **um** campo de foto (`foto`):
+
+- `foto: ''` (vazio) → aparece o fundo elegante com a inicial do nome.
+- `foto: 'regi'` → aparece a foto, recortada para caber no arco.
+
+Passo a passo para uma foto nova:
+1. Crie a pasta `fotos-novas/` e coloque lá o arquivo, **com o nome da pessoa em minúsculas**: `regi.jpg` (ou .png/.webp).
+2. Rode `python3 scripts/fotos.py` — gera `img/regi-480.webp`, `-800.webp`, `-1200.webp` e atualiza `img/manifest.json`.
+3. Em `conteudo.js`, troque `foto: ''` por `foto: 'regi'`.
+
+Formato: retrato na vertical, proporção **4:5** (ideal 1200 × 1500 px, mínimo 800 × 1000), rosto centralizado na metade de cima. O recorte automático é centralizado.
+
 ## Ontwerpconcepten (AI Web Design Studio)
 
 `node scripts/build.js` bouwt standaard concept A (Luxury Editorial, gekozen). `THEME=base` bouwt de vorige site, `THEME=b` concept B (beide `noindex`); `OUT=dist-x` kiest de uitvoermap. Rapport, screenshots en werkwijze: `docs/studio/` en `.claude/STUDIO.md`. QA-scripts: `scripts/qa/`.
