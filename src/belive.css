@@ -376,3 +376,7 @@ html:not(.js) [data-mais-precos]{display:none}
 .doc-page .plist{max-width:780px;margin:0 auto}
 .doc-page .note,.doc-page .center{text-align:center}
 .doc-page .center{margin-top:24px}
+.foot .foot-ic{display:flex;gap:12px;margin-top:14px}
+.foot .foot-ic a{width:44px;height:44px;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:50%;transition:background .2s,color .2s}
+.foot .foot-ic a:hover{background:#fff;color:var(--ink)}
+.foot .foot-ic .ic{width:20px;height:20px}
