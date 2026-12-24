@@ -325,13 +325,24 @@ Object.assign(ctx, {
 /* ---------- privacy-pagina ---------- */
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 
+/* ---------- medição do Google Ads (só com config.medicao.googleAds) ---------- */
+const M = C.medicao || {};
+const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
+const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
+  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}" defer></script>\n</body>`);
+const privacidade = !M.googleAds ? priv : priv
+  .replace(/<li><b>Cookies e medição de acessos\.<\/b>[^\n]*<\/li>/, m => m.replace('Este site não usa cookies de análise nem de publicidade. ', '') +
+    '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>')
+  .replace('Google (mapa)', 'Google (mapa e medição de anúncios)');
+if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Error('privacidade.html mudou: o texto sobre a medição não foi inserido.');
+
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
-fs.writeFileSync(path.join(dist, 'mechas.html'), render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8')));
+fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
 /* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
 fs.writeFileSync(path.join(dist, '_headers'), `/*
@@ -350,6 +361,7 @@ fs.writeFileSync(path.join(dist, '_headers'), `/*
 `);
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
+if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.rmSync(path.join(dist, 'img', 'manifest.json'));
 for (const f of ['logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(dist, f));

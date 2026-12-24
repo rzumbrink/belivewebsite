@@ -25,6 +25,10 @@ window.BELIVE = {
        Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
+    /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
+       googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
+    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C' },
+
     endereco: 'R. João Forte, 589',
     bairro: 'Itambé',
     cidade: 'Caucaia',
