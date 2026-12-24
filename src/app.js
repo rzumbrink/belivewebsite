@@ -109,7 +109,7 @@
 
   /* ---------- preços: 'ver todos os serviços' ---------- */
   $$('[data-mais-precos]').forEach(function (b) {
-    var ul = b.closest('.panel').querySelector('.plist'), txt = b.textContent;
+    var pn = b.closest('.panel'), ul = pn ? pn.querySelector('.plist') : b.closest('.mais-precos').previousElementSibling, txt = b.textContent;
     b.addEventListener('click', function () {
       var abre = !ul.classList.contains('aberta');
       ul.classList.toggle('aberta', abre);
@@ -219,10 +219,14 @@
 (function () {
   var v = document.querySelector('.hero video'), b = document.querySelector('.vbtn');
   if (!v || !b) return;
-  function ui() { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+  function ui() { var p = v.paused; b.textContent = p ? '▶' : '❚❚'; b.setAttribute('aria-label', p ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
   v.addEventListener('play', ui);
   v.addEventListener('pause', ui);
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
-  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  /* O vídeo só começa a baixar depois que a página carregou: o poster (WebP) é o que aparece primeiro, e o LCP não espera 1,5 MB de vídeo. */
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function iniciar() { if (v.getAttribute('src')) return; v.src = v.getAttribute('data-src'); if (!reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  if (reduz) { b.addEventListener('click', iniciar, { once: true }); }
+  else if (document.readyState === 'complete') setTimeout(iniciar, 300); else window.addEventListener('load', function () { setTimeout(iniciar, 300); });
+  b.addEventListener('click', function () { if (!v.getAttribute('src')) iniciar(); else if (v.paused) v.play(); else v.pause(); });
   ui();
 })();

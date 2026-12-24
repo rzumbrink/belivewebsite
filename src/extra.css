@@ -1,0 +1,44 @@
+/* Belivê – páginas novas (faixa de confiança, por que, CTA final, migalhas, páginas de serviço). Vem depois do tema. */
+.hero h1{font-size:clamp(38px,10.5vw,68px);line-height:1.02}
+.hero.pg h1{font-size:clamp(34px,9vw,58px)}
+@media (max-width:899px){
+  .hero{padding-top:16px}
+  .hero-v{order:-1;max-width:none}
+  .hero-v::before,.stamp{display:none}
+  .arch-a{aspect-ratio:5/4;border-radius:999px 999px 0 0}
+}
+.trust{border-block:1px solid var(--line);background:var(--paper)}
+.trust ul{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.trust li{display:flex;gap:10px;align-items:flex-start}
+.trust .ic{margin-top:3px;color:var(--taupe);flex:none}
+.trust span{display:flex;flex-direction:column;line-height:1.35}
+.trust b{font-weight:500;font-size:14px}
+.trust small{font-size:12.5px;color:var(--ink-2)}
+@media (min-width:900px){.trust ul{grid-template-columns:repeat(4,1fr);gap:24px}.trust b{font-size:15px}}
+.why-l{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:w}
+.why-l li{counter-increment:w;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.why-l li::before{content:counter(w);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--taupe);font-family:var(--serif);margin-bottom:12px}
+.why-l h3{font-size:24px;line-height:1.15;margin:0 0 6px}
+.why-l p{margin:0;color:var(--ink-2);font-size:15px}
+@media (min-width:900px){.why-l{grid-template-columns:repeat(3,1fr);gap:24px}}
+.cta-final{text-align:center;background:var(--sand)}
+.cta-final h2{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 10px}
+.cta-final p{color:var(--ink-2);margin:0 0 22px}
+.cta-final .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.crumbs{font-size:13px;color:var(--ink-2);padding-top:14px;padding-bottom:0}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.crumbs span{margin:0 4px}
+.team-strip{display:flex;gap:22px;overflow-x:auto;padding:4px 20px 14px;margin:0 -20px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.team-strip li{flex:0 0 118px;scroll-snap-align:start}
+@media (min-width:900px){.team-strip{justify-content:center;flex-wrap:wrap;overflow:visible}}
+.faq-sec .faq{max-width:760px}
+.outras p{display:flex;flex-wrap:wrap;gap:10px}
+.precos .h3{margin:28px 0 10px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px}
+.foot-b{flex-wrap:wrap;gap:8px 18px}
+#menu a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.card,.card:has(.ico-foto){grid-template-columns:88px minmax(0,1fr)}
+.card .more{white-space:normal}
+.brand{min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
+.card .more{width:auto;max-width:100%}
+@media (max-width:359px){.card .more{letter-spacing:.06em}}

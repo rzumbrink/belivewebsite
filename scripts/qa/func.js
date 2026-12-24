@@ -1,21 +1,33 @@
+// usage: node scripts/qa/func.js dist — rooktest de todas as páginas (mobile 390 px) com servidor local
 const { chromium } = require('playwright'); const { spawn } = require('child_process');
-const dirs = process.argv.slice(2);
-(async()=>{const b=await chromium.launch();
-for (const dir of dirs){ const port=9500+Math.floor(Math.random()*400);
- const srv=spawn('python3',['-m','http.server',port,'-d',dir],{stdio:'ignore'}); await new Promise(r=>setTimeout(r,600));
- const res=[]; const ok=(n,c)=>res.push((c?'ok  ':'FAIL ')+n);
- const p=await b.newPage({viewport:{width:390,height:844}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
- await p.goto(`http://localhost:${port}/`);
- // anchors
- const miss=await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>h.length>1&&!document.querySelector(h)));
- ok('internal anchors resolve '+JSON.stringify(miss),miss.length===0);
- await p.click('.burger'); ok('menu opens',await p.$eval('#menu',e=>e.classList.contains('open'))); await p.click('#menu a[href="#servicos"]');
- const tab=(await p.$$('[role=tab]'))[2]; await tab.scrollIntoViewIfNeeded(); await tab.click(); ok('price tab switches',await tab.getAttribute('aria-selected')==='true');
- const f=(await p.$$('[data-filtro=fotos] button'))[2]; await f.scrollIntoViewIfNeeded(); await f.click(); await p.waitForTimeout(200);
- const vis=await p.$$eval('.ph',els=>els.filter(e=>e.offsetParent!==null).length); ok('gallery filter ('+vis+' visible)',vis>0&&vis<25);
- const ph=await p.$('.ph:not([hidden])'); await ph.scrollIntoViewIfNeeded(); await ph.click(); await p.waitForTimeout(200); ok('lightbox opens',await p.$eval('#lb',e=>e.open)); await p.keyboard.press('Escape');
- const ag=await p.$$eval('[data-agendar]',a=>a.map(x=>x.href)); ok('agendar links -> '+[...new Set(ag)].join(),ag.every(h=>h.includes('trinks.com')));
- ok('jsonld present',(await p.$$('script[type="application/ld+json"]')).length===2);
- ok('no js errors '+errs.join(';'),errs.length===0);
- console.log('==',dir);console.log(res.join('\n')); await p.close(); srv.kill();}
-await b.close();})();
+const dir = process.argv[2] || 'dist', port = 9500 + Math.floor(Math.random() * 400);
+(async () => {
+  const srv = spawn('node', [__dirname + '/../serve.js', dir, port], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 700));
+  const b = await chromium.launch(), res = []; let fail = 0;
+  const ok = (n, c) => { res.push((c ? 'ok   ' : 'FALHA ') + n); if (!c) fail++; };
+  const U = p => `http://localhost:${port}${p}`;
+  const pages = ['/', '/cabelo', '/unhas', '/sobrancelhas-e-cilios', '/maquiagem-e-noivas', '/estetica-e-depilacao', '/sobre-e-contato', '/mechas', '/privacidade'];
+  for (const u of pages) {
+    const p = await b.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+    const r = await p.goto(U(u)); ok(`${u} abre (200)`, r.status() === 200);
+    ok(`${u} sem erros de JS/console ${errs.join(';')}`, errs.length === 0);
+    ok(`${u} sem rolagem horizontal`, await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+    if (u !== '/privacidade' && u !== '/mechas') {
+      ok(`${u} JSON-LD válido`, await p.$$eval('script[type="application/ld+json"]', s => s.every(x => { try { JSON.parse(x.textContent); return true; } catch (e) { return false; } })));
+      const ag = await p.$$eval('[data-agendar]', a => a.map(x => x.href)); ok(`${u} botões Agendar → Trinks`, ag.length >= 3 && ag.every(h => h.includes('trinks.com')));
+      const wa = await p.$$eval('a[href*="wa.me"]', a => a.length); ok(`${u} WhatsApp presente (${wa})`, wa >= 2);
+      ok(`${u} barra fixa visível`, await p.$eval('.mbar', e => getComputedStyle(e).display !== 'none'));
+      await p.click('.burger'); ok(`${u} menu abre`, await p.$eval('#menu', e => e.classList.contains('open')));
+    }
+    if (u === '/') { const ph = await p.$('#galeria .ph'); await ph.scrollIntoViewIfNeeded(); await ph.click(); await p.waitForTimeout(200); ok('/ lightbox abre', await p.$eval('#lb', e => e.open)); await p.keyboard.press('Escape'); }
+    if (u === '/sobre-e-contato') {
+      if (await p.$('#busca-produtos')) { await p.fill('#busca-produtos', 'wella'); await p.waitForTimeout(150); ok('/sobre-e-contato busca de produtos', (await p.$eval('[data-busca-n]', e => e.textContent)).includes('encontrado')); } else ok('/sobre-e-contato loja desligada (sem produtos)', true);
+      const d = await p.$('.faq details'); await d.scrollIntoViewIfNeeded(); await d.click(); ok('/sobre-e-contato FAQ abre', await d.evaluate(e => e.open));
+      ok('/sobre-e-contato mapa presente', await p.$('.map iframe') !== null);
+    }
+    await p.close();
+  }
+  console.log(res.join('\n')); console.log(fail ? `\n✘ ${fail} falha(s)` : `\n✔ ${res.length} verificações ok`);
+  await b.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();
