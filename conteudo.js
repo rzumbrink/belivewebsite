@@ -59,7 +59,7 @@ window.BELIVE = {
   hero: {
     video: 'hero-video-6',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
-    texto: 'Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação no Itambé, em Caucaia. Agende online ou venha direto.',
+    texto: 'Salão de beleza em Itambé, próximo ao Padre Romualdo, em Caucaia – CE. Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação. Agende online ou venha direto.',
     foto: 'mechas-ondas',
     fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
     foto2: 'cachos-luzes',
