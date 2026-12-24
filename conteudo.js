@@ -267,20 +267,22 @@ window.BELIVE = {
     ['Banho de Lua', 'WU', 'Corpo e outros', 55, 'pote']
   ],
 
-  /* ---------- Equipe (foto: nome-base em img/, ou vazio) ---------- */
+  /* ---------- Equipe ----------
+     foto: '' (vazio) = fundo elegante com a inicial do nome.
+     foto: 'nome'     = foto img/nome-*.webp (rode scripts/fotos.py antes). Ver README, seção "Fotos da equipe". */
   equipe: [
-    { nome: 'Regi', funcao: 'Cabelo', foto: 'regi' },
-    { nome: 'Naty', funcao: 'Hair colorist', foto: 'naty', insta: 'naty_brota' },
-    { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: 'mikael', insta: '_mikaelmedeirosbeauty' },
-    { nome: 'John', funcao: 'Cabelo', foto: 'john' },
-    { nome: 'Ariadina', funcao: 'Maquiagem', foto: 'ariadina', insta: 'ariadinamakeup__' },
-    { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: 'deborah' },
-    { nome: 'Daniele', funcao: 'Manicure', foto: 'daniele' },
-    { nome: 'Thais', funcao: 'Manicure', foto: 'thais' },
-    { nome: 'Milena', funcao: 'Manicure', foto: 'milena' },
-    { nome: 'Dora', funcao: 'Manicure', foto: 'dora' },
-    { nome: 'Lidia', funcao: 'Manicure', foto: 'lidia' },
-    { nome: 'Mariana', funcao: 'Recepção', foto: 'mariana' }
+    { nome: 'Regi', funcao: 'Cabelo', foto: '' },
+    { nome: 'Naty', funcao: 'Hair colorist', foto: '', insta: 'naty_brota' },
+    { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: '', insta: '_mikaelmedeirosbeauty' },
+    { nome: 'John', funcao: 'Cabelo', foto: '' },
+    { nome: 'Ariadina', funcao: 'Maquiagem', foto: '', insta: 'ariadinamakeup__' },
+    { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: '' },
+    { nome: 'Daniele', funcao: 'Manicure', foto: '' },
+    { nome: 'Thais', funcao: 'Manicure', foto: '' },
+    { nome: 'Milena', funcao: 'Manicure', foto: '' },
+    { nome: 'Dora', funcao: 'Manicure', foto: '' },
+    { nome: 'Lidia', funcao: 'Manicure', foto: '' },
+    { nome: 'Mariana', funcao: 'Recepção', foto: '' }
   ],
 
   /* ---------- Vagas (ativo: false esconde a seção e o link do menu) ---------- */
