@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{vagasTitulo}}</title>
+<meta name="description" content="{{vagasDescricao}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="{{themeColor}}">
+<link rel="canonical" href="{{site}}/vagas">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{vagasTitulo}}">
+<meta property="og:description" content="{{vagasDescricao}}">
+<meta property="og:url" content="{{site}}/vagas">
+<meta property="og:image" content="{{site}}/img/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+{{themeHead}}
+<link rel="stylesheet" href="/belive.css?v={{cssHash}}">
+</head>
+<body class="doc-page">
+{{icones}}
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="{{nome}} – início"><span class="brand-n">Belivê</span><span class="brand-s">Espaço de beleza</span></a>
+    <a class="btn btn-line btn-sm" href="/">Ver o salão</a>
+  </div>
+</header>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap vaga">
+    <p class="kicker">{{vagaKicker}}</p>
+    <h1>{{vagaCargo}}</h1>
+    <p>{{vagaChamada}}</p>
+    <p>{{vagaTexto}}</p>
+    <h2>O que oferecemos</h2>
+    <ul>{{vagaOferece}}</ul>
+    <h2>Vamos conversar?</h2>
+    <p><a class="btn btn-solid" href="{{vagaWhats}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{vagaBotao}}</a></p>
+    <p>WhatsApp {{telefone}} · <a href="{{instagram}}" target="_blank" rel="noopener">{{instagramUser}}</a></p>
+    <p>{{endereco}} – {{bairro}}, {{cidade}} – {{uf}}</p>
+    <p class="note"><a href="/privacidade">Política de privacidade</a></p>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* Belivê – interação. O conteúdo já vem pronto no HTML (gerado a partir de conteudo.js);
-   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora". */
+   este arquivo só liga menu, preços, filtros, ampliação de fotos, status "aberto agora". */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -20,36 +20,20 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
   }
 
-  /* ---------- abas da tabela de preços ---------- */
-  var tabs = $$('[role=tab]');
-  function selectTab(id, focus) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('aria-controls') === id;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      if (p) p.hidden = !on;
-      if (on && focus) t.focus();
-      if (on) t.scrollIntoView({ block: 'nearest', inline: 'center' });
-    });
+  /* ---------- tabela de preços: 'Ver preços' abre a categoria ---------- */
+  function abrirCategoria(id) {
+    var d = document.getElementById(id);
+    if (!d || d.tagName !== 'DETAILS') return false;
+    d.open = true;
+    d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    return true;
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(t.getAttribute('aria-controls')); });
-    t.addEventListener('keydown', function (e) {
-      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
-      if (n == null) return;
-      e.preventDefault();
-      selectTab(tabs[(n + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
-    });
-  });
   $$('[data-tab]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      e.preventDefault();
-      selectTab(a.getAttribute('data-tab'));
-      var alvo = $('#precos');
-      if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (abrirCategoria(a.getAttribute('data-tab'))) e.preventDefault();
     });
   });
+  if (/^#p-/.test(location.hash)) abrirCategoria(location.hash.slice(1));
 
   /* ---------- filtros (fotos e produtos) ---------- */
   $$('[data-filtro]').forEach(function (grupo) {
@@ -106,17 +90,6 @@
     mais.addEventListener('click', function () { aberto = true; desenhar(); });
     desenhar();
   })();
-
-  /* ---------- preços: 'ver todos os serviços' ---------- */
-  $$('[data-mais-precos]').forEach(function (b) {
-    var ul = b.closest('.panel').querySelector('.plist'), txt = b.textContent;
-    b.addEventListener('click', function () {
-      var abre = !ul.classList.contains('aberta');
-      ul.classList.toggle('aberta', abre);
-      b.setAttribute('aria-expanded', String(abre));
-      b.textContent = abre ? 'Mostrar menos' : txt;
-    });
-  });
 
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');

@@ -7,6 +7,7 @@ Site de uma página (mobile primeiro) do Espaço Belivê, Caucaia/CE. Hospedagem
 | Arquivo | Função |
 |---|---|
 | `conteudo.js` | **Todo o conteúdo**: dados do salão, serviços, preços, fotos, produtos, equipe, avaliações, vagas, FAQ |
+| `src/vagas.html` | página /vagas (texto em `conteudo.js` → `vagas`) |
 | `src/index.html` | estrutura da página (com espaços `{{...}}` preenchidos pelo build) |
 | `src/belive.css` | aparência |
 | `src/app.js` | lógica (menu, filtros, ampliar fotos, “aberto agora”) |
@@ -19,7 +20,7 @@ O Vercel roda `node scripts/build.js` a cada deploy; não há dependências.
 ## Tarefas comuns
 
 - **Mudar preço, serviço, vaga, texto:** edite `conteudo.js`.
-- **Ligar/desligar vagas:** `vagas.ativo` true/false.
+- **Ligar/desligar vagas:** `vagas.ativo` true/false (página /vagas, faixa e link no menu).
 - **Link do Trinks:** `config.trinks`. Vazio = o botão “Agende online” abre o WhatsApp.
 - **Nova foto:** coloque em `fotos-novas/`, rode `python3 scripts/fotos.py`, e inclua o nome em `galeria` (ou `produtos` com `'foto:nome'`).
 - **Ver localmente:** `npm run preview` e abra http://localhost:8000.

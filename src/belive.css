@@ -56,7 +56,7 @@ h1,h2,h3,.brand-n{font-family:var(--serif);font-weight:400;letter-spacing:-.005e
 .bar{display:flex;align-items:center;gap:12px;height:var(--hdr)}
 .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
 .brand-n{font-size:28px;letter-spacing:.04em;text-transform:uppercase}
-.brand-s{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;margin-top:3px;color:var(--ink-2)}
+.brand-s{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px;color:var(--ink-2)}
 .bar-cta{display:none}
 .burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:50%;cursor:pointer}
 nav#menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none;flex-direction:column;box-shadow:var(--shadow)}
@@ -107,7 +107,7 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px
 html:not(.js) .vbtn{display:none}
 .arch-a{aspect-ratio:3/4;border-radius:999px 999px 22px 22px}
 .arch-b{display:none}
-.stamp{position:absolute;right:-8px;bottom:22px;width:128px;height:128px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.35;color:var(--ink);box-shadow:var(--shadow);text-transform:uppercase;letter-spacing:.06em;padding:12px}
+.stamp{position:absolute;right:-8px;bottom:22px;width:128px;height:128px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-content:center;text-align:center;font-size:12px;line-height:1.35;color:var(--ink);box-shadow:var(--shadow);text-transform:uppercase;letter-spacing:.06em;padding:12px}
 .stamp b{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin-top:2px}
 
 /* ---------- serviços ---------- */
@@ -132,10 +132,7 @@ html:not(.js) .vbtn{display:none}
 .chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-selected=true],.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-html:not(.js) .precos .chips{display:none}
-html:not(.js) .panel[hidden]{display:block!important}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:6px 20px}
-html:not(.js) .panel{margin-bottom:14px}
 .plist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .plist li:last-child{border-bottom:0}
 .pn em{font-style:normal;font-size:12.5px;color:var(--ink-2);margin-left:6px;white-space:nowrap}
@@ -172,7 +169,7 @@ dialog#lb[open]{display:grid;place-items:center}
 .prod-s{background:var(--sand);border-style:dashed;align-self:start}
 .pimg{aspect-ratio:1;display:grid;place-items:center;margin-bottom:10px}
 .pimg img{max-height:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
-.pm{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.pm{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
 .prod h3{font-family:var(--sans);font-size:14px;line-height:1.35;font-weight:500;letter-spacing:0;margin:2px 0 4px}
 .po{font-size:12px;color:var(--ink-2);line-height:1.4}
 .pp{font-weight:600;font-size:16px;margin:8px 0 12px}
@@ -208,13 +205,6 @@ html:not(.js) .busca,html:not(.js) .busca-n,html:not(.js) [data-mais]{display:no
 .q figcaption{font-size:13.5px;color:var(--ink-2)}
 .q figcaption b{color:var(--ink);font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-
-/* ---------- vagas ---------- */
-.vagas{display:grid;gap:30px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px 22px}
-.vagas h2{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:10px 0 14px}
-.vagas p:not(.kicker){color:var(--ink-2);margin-bottom:22px}
-.vagas-i{justify-self:center;width:min(64vw,260px)}
-.vagas-i img{border-radius:18px;border:1px solid var(--line)}
 
 /* ---------- localização ---------- */
 .loc{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;max-width:960px;margin:0 auto;text-align:center}
@@ -257,7 +247,7 @@ html:not(.js) .map-btn{display:none}
 .foot a{color:#fff}
 .foot-g{display:grid;gap:30px}
 .foot-l img{width:170px;filter:brightness(0) invert(1);opacity:.92}
-.foot-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E2D9CF;margin-bottom:10px}
+.foot-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#E2D9CF;margin-bottom:10px}
 .foot p+p{margin-top:10px}
 .foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#C9BFB5}
 .foot-b a{color:#C9BFB5}
@@ -289,7 +279,7 @@ html:not(.js) .map-btn{display:none}
   .bar-cta{display:inline-flex}
   .bar{gap:28px}
   .brand-n{font-size:32px}
-  .brand-s{font-size:9px}
+  .brand-s{font-size:12px}
   nav#menu,html:not(.js) nav#menu{position:static;display:flex;flex-direction:row;gap:26px;padding:0;border:0;box-shadow:none;background:none;overflow:visible;order:0;margin-left:auto}
   nav#menu a{border:0;min-height:44px;font-size:14px;letter-spacing:.02em}
   nav#menu a:hover{text-decoration:underline}
@@ -316,7 +306,6 @@ html:not(.js) .map-btn{display:none}
   .team{grid-template-columns:repeat(6,1fr);gap:34px 18px}
   .quotes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
   .q{flex-basis:auto}
-  .vagas{grid-template-columns:1.3fr .7fr;padding:56px 64px;gap:56px}
   .foot-g{grid-template-columns:1.2fr 1fr 1fr;gap:48px}
   #lb button{width:54px;height:54px}.lb-p{left:24px}.lb-n{right:24px}.lb-x{top:20px;right:24px}
 }
@@ -331,8 +320,7 @@ html:not(.js) .map-btn{display:none}
 .panel::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 40%);pointer-events:none;z-index:-1}
 .plist li{position:relative;transition:transform .2s,background .2s;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
 .pv{flex:none;padding:5px 13px;border-radius:999px;background:linear-gradient(180deg,#F8F2EA,#EBDFD2);box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(74,66,61,.10) inset,0 4px 8px -4px rgba(74,66,61,.35);font-size:14.5px}
-.pv small{font-size:11px;text-transform:none}
-.chips button[aria-selected=true]{box-shadow:0 8px 16px -8px rgba(74,66,61,.7),0 1px 0 rgba(255,255,255,.2) inset}
+.pv small{font-size:12px;text-transform:none}
 .chips button{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 @media (hover:hover){
   .card:hover{transform:rotateX(3deg) rotateY(-4deg) translateY(-7px);box-shadow:0 1px 0 #fff inset,0 30px 50px -24px rgba(74,66,61,.45)}
@@ -361,15 +349,35 @@ html:not(.js) .map-btn{display:none}
 @media(min-width:900px){.plist li{break-inside:avoid}}
 .plist .pn{flex:1;min-width:0}
 
-/* tabela de preços: lista curta + ver todos */
-html.js .plist.curta:not(.aberta) li[data-extra]{display:none}
-html:not(.js) [data-mais-precos]{display:none}
-.mais-precos{display:flex;justify-content:center;margin:6px 0 10px}
-.btn-mais{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
-.btn-mais::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-.btn-mais[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
-.btn-mais:hover{background:rgba(239,229,218,.6);border-color:var(--ink)}
-.btn-mais:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* tabela de preços: uma categoria por <details> */
+details.panel{margin-bottom:10px;padding:0 20px}
+.panel summary{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary h4{font:600 14px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;flex:1}
+.panel summary .qt{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.panel summary::after{content:'+';font-size:24px;line-height:1;color:var(--ink-2);width:20px;text-align:center;flex:none}
+.panel[open] summary::after{content:'−'}
+/* telemóvel: 'a partir de' por cima do valor e duração por baixo do nome, para o preço não ser empurrado */
+@media(max-width:899px){
+  .plist li{gap:10px}
+  .plist .pn{display:block;overflow-wrap:break-word}
+  .plist .pn::after{content:none}
+  .plist .pn em{display:block;margin:0}
+  .plist .pv small{display:block;margin:0;line-height:1.3}
+}
+
+/* faixa de vagas na página inicial */
+.vagas-faixa{border-top:1px solid var(--line);padding:18px 0}
+.vagas-faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;text-align:center}
+/* página /vagas */
+.vaga{max-width:640px;margin:0 auto}
+.vaga h1{font-size:clamp(40px,10vw,60px);line-height:1;margin:6px 0 18px;overflow-wrap:anywhere}
+.vaga h2{font-size:28px;margin:34px 0 12px}
+.vaga ul{list-style:disc;padding-left:22px}
+.vaga li{margin-bottom:8px}
+.vaga .btn{margin-top:14px}
+.vaga p{margin-bottom:14px}
+.vaga .note{text-align:left}
 
 /* pagina de servico */
 .doc-page .head h1{font-size:clamp(36px,8vw,56px);line-height:1.05;margin-top:10px}

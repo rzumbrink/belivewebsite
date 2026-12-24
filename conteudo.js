@@ -289,11 +289,12 @@ window.BELIVE = {
   vagas: {
     ativo: true,
     titulo: 'Estamos contratando',
+    cargo: 'cabeleireiro(a)',
+    chamada: 'O Espaço Belivê está crescendo e queremos crescer com você!',
+    oferece: ['Clientela consolidada', 'Divulgação do seu trabalho nas nossas redes sociais', 'Ambiente agradável e organizado', 'Possibilidade de crescimento profissional'],
     texto: 'Procuramos cabeleireiro(a) especialista em mechas. Trabalho por comissão. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
-    mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-cabeleireiro-itambe',
-    imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
+    mensagem: 'Olá! Tenho interesse na vaga da Belivê.'
   },
 
   /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */

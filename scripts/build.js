@@ -95,23 +95,19 @@ const servicos = D.servicos.map(s => {
 </article>`;
 }).join('\n');
 
-const LIMITE_PRECOS = 10; /* serviços visíveis de início em cada categoria; o resto abre em 'Ver todos' */
-const precoTabs = cats.map((c, i) => {
+/* Uma categoria por <details>: começa fechada, abre sem JavaScript. */
+const precoPaineis = cats.map(c => {
   const id = 'p-' + slug(c);
-  return `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c)}</button>`;
-}).join('');
-const precoPaineis = cats.map((c, i) => {
-  const id = 'p-' + slug(c);
-  return `<div class="panel" role="tabpanel" id="${id}" aria-labelledby="t-${id}"${i ? ' hidden' : ''}>
-  <h4 class="sr">${esc(c)}</h4>
-  <ul class="plist${D.precos[c].length > LIMITE_PRECOS ? ' curta' : ''}">${D.precos[c].map(([nome, valor, dur], k) => {
+  const n = D.precos[c].length;
+  return `<details class="panel" id="${id}">
+  <summary><h4>${esc(c)}</h4><span class="qt">${n} ${n === 1 ? 'serviço' : 'serviços'}</span></summary>
+  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) => {
     const p = precoParse(valor);
     const msg = `Olá! Quero agendar na Belivê: ${nome}${p.num != null ? ` (${p.de ? 'a partir de ' : ''}${p.texto})` : ''}. Quais horários vocês têm disponíveis?`;
-    return `<li${k >= LIMITE_PRECOS ? ' data-extra' : ''}><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
-  }).join('')}</ul>${D.precos[c].length > LIMITE_PRECOS ? `
-  <p class="mais-precos"><button type="button" class="btn-mais" data-mais-precos aria-expanded="false">Ver todos os serviços (${D.precos[c].length - LIMITE_PRECOS} a mais)</button></p>` : ''}
+    return `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+  }).join('')}</ul>
   <p class="panel-wa"><a class="btn btn-line btn-sm" href="${wa(`Olá! Quero agendar um horário na Belivê (${c}). Quais horários vocês têm disponíveis?`)}" target="_blank" rel="noopener">${icon('whatsapp')}Agendar ${esc(c.toLowerCase())} pelo WhatsApp</a></p>
-</div>`;
+</details>`;
 }).join('\n');
 
 /* ---------- galeria ---------- */
@@ -165,18 +161,11 @@ const depoimentos = D.depoimentos.map(d =>
 /* ---------- vagas (aan/uit) ---------- */
 const V = D.vagas || {};
 const vagasAtivo = !!V.ativo;
+/* Na página inicial só uma faixa curta; a vaga completa fica em /vagas (src/vagas.html). */
 const vagas = vagasAtivo ? `<!-- 7. VAGAS -->
-<section class="sec" id="vagas" aria-labelledby="h-vagas">
-  <div class="wrap vagas">
-    <div class="vagas-t">
-      <p class="kicker">Trabalhe conosco</p>
-      <h2 id="h-vagas">${esc(V.titulo)}</h2>
-      <p>${esc(V.texto)}</p>
-      <p><a class="btn btn-solid" href="${wa(V.mensagem)}" target="_blank" rel="noopener">${icon('whatsapp')}${esc(V.botao)}</a></p>
-    </div>
-    ${V.imagem ? `<div class="vagas-i">${img(V.imagem, { alt: V.imagemAlt || '', sizes: '(min-width:900px) 300px, 70vw' })}</div>` : ''}
-  </div>
-</section>` : '';
+<aside class="vagas-faixa" id="vagas" aria-label="Trabalhe conosco">
+  <div class="wrap"><p><b>${esc(V.titulo)}:</b> ${esc(V.cargo)}</p><a class="btn btn-line btn-sm" href="/vagas">Ver a vaga</a></div>
+</aside>` : '';
 
 /* ---------- horários ---------- */
 const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -195,8 +184,9 @@ const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f
 
 /* ---------- navegação ---------- */
 const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
-  .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
-  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">');
+  .concat([['localizacao', 'Localização']])
+  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">')
+  .replace('<a href="#localizacao">', (vagasAtivo ? '<a href="/vagas">Vagas</a>\n      ' : '') + '<a href="#localizacao">');
 
 /* ---------- ícones (sprite) ---------- */
 const sym = (id, d) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`;
@@ -284,7 +274,7 @@ const ctx = {
     ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de clientes no salão Belivê: cabelo, maquiagem e atendimento"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
     : img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
   heroExtra: hero.video ? '' : '<figure class="arch arch-b">' + img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }) + '</figure>',
-  servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
+  servicosTexto: esc(D.servicosTexto), servicos, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
@@ -322,6 +312,15 @@ Object.assign(ctx, {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Mechas', itemListElement: mechas.map(offerOf) } })
 });
 
+/* ---------- página /vagas ---------- */
+if (vagasAtivo) Object.assign(ctx, {
+  vagasTitulo: esc(`Vaga para ${V.cargo} em ${C.cidade} | ${C.nome}`),
+  vagasDescricao: esc(`${V.titulo}: ${V.cargo} no ${C.bairro}, ${C.cidade}. ${V.texto}`),
+  vagaCargo: esc(V.cargo.charAt(0).toUpperCase() + V.cargo.slice(1)), vagaKicker: esc(V.titulo), vagaChamada: esc(V.chamada), vagaTexto: esc(V.texto),
+  vagaOferece: V.oferece.map(x => `<li>${esc(x)}</li>`).join(''),
+  vagaBotao: esc(V.botao), vagaWhats: esc(wa(V.mensagem))
+});
+
 /* ---------- privacy-pagina ---------- */
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 
@@ -343,12 +342,15 @@ fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSyn
 fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
+/* sem medição de anúncios: candidaturas não contam como cliente */
+if (vagasAtivo) fs.writeFileSync(path.join(dist, 'vagas.html'), render(fs.readFileSync(path.join(src, 'vagas.html'), 'utf8')));
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
-/* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
+/* O domínio é servido pela Cloudflare, que lê dist/_headers (não o vercel.json).
+   Os cabeçalhos de segurança vêm do vercel.json, para haver uma única fonte. */
+const seguranca = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
+  .headers.find(h => h.source === '/(.*)').headers.map(h => `  ${h.key}: ${h.value}`).join('\n');
 fs.writeFileSync(path.join(dist, '_headers'), `/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+${seguranca}
 
 /img/*
   Cache-Control: public, max-age=31536000, immutable
@@ -371,6 +373,7 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   `  <url><loc>${site}/</loc><lastmod>${hoje}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
   `  <url><loc>${site}/mechas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n` +
+  (vagasAtivo ? `  <url><loc>${site}/vagas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>\n` : '') +
   `  <url><loc>${site}/privacidade</loc><lastmod>${hoje}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 
