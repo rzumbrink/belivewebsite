@@ -13,7 +13,7 @@ window.BELIVE = {
   /* ---------- Dados gerais ---------- */
   config: {
     site: 'https://espacobelive.com.br',               // domínio próprio (sem barra no final)
-    nome: 'Belivê – Espaço de Beleza',
+    nome: 'Espaço Belivê',
     razaoSocial: 'Espaço Belivê',
     cnpj: '53.852.169/0001-36',
     whatsapp: '5585998184831',                       // DDI + DDD + número, só dígitos
@@ -51,7 +51,7 @@ window.BELIVE = {
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
-    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Belivê',
+    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Espaço Belivê',
     descricao: 'Mechas, corte, unhas, sobrancelhas e maquiagem em Caucaia. Seg a sáb, 9h às 19h. Veja os preços e agende online.'
   },
 

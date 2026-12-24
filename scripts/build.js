@@ -275,7 +275,7 @@ const ctx = {
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
-  jsonld: ld(salao) + '\n' + ld(faqLd),
+  jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
   icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
@@ -289,7 +289,7 @@ const ctx = {
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
   mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
-  logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
+  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
@@ -311,7 +311,7 @@ const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|
   `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
 const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
 Object.assign(ctx, {
-  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Belivê`),
+  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Espaço Belivê`),
   mechasDescricao: esc(mechasDesc),
   mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
   mechasFotos,
