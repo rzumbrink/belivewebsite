@@ -27,7 +27,7 @@ window.BELIVE = {
 
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
-    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C' },
+    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C', analytics: 'G-7J92W9STJN' },
 
     endereco: 'R. João Forte, 589',
     bairro: 'Itambé',
