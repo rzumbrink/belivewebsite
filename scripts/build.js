@@ -152,7 +152,7 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
 
 /* ---------- equipe ---------- */
 const equipe = D.equipe.map(m => {
-  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '112px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
+  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '184px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
   return `<li><div class="av">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
     (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="@${esc(m.insta)} – Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
 }).join('\n');
