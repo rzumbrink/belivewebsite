@@ -42,7 +42,7 @@ window.BELIVE = {
     /* Horário (0 = domingo … 6 = sábado): [abre, fecha] em horas. Dia ausente = fechado. */
     horarios: { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
     /* Datas especiais (AAAA-MM-DD): [abre, fecha] ou null = fechado. */
-    excecoes: { '2026-12-20': [9, 16], '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
+    excecoes: { '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
   },
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
@@ -312,7 +312,7 @@ window.BELIVE = {
     { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
     { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
     { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. Nos feriados de fim de ano: 25/12 e 01/01 fechado; 20/12 e 27/12 das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
+    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. No fim de ano: 25/12 e 01/01 fechado; no domingo 27/12, das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
     { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
     { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Padre Romualdo. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
     { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Padre Romualdo. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
