@@ -26,7 +26,7 @@ window.BELIVE = {
     trinks: 'https://www.trinks.com/belive',
 
     endereco: 'R. João Forte, 589',
-    bairro: 'Padre Romualdo',
+    bairro: 'Itambé',
     cidade: 'Caucaia',
     uf: 'CE',
     cep: '61602-275',
@@ -47,15 +47,15 @@ window.BELIVE = {
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
-    titulo: 'Salão de beleza em Caucaia – Padre Romualdo | Belivê',
-    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
+    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Belivê',
+    descricao: 'Mechas, corte, unhas, sobrancelhas e maquiagem em Caucaia. Seg a sáb, 9h às 19h. Veja os preços e agende online.'
   },
 
   /* ---------- Início ---------- */
   hero: {
     video: 'hero-video-6',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
-    texto: 'Cabelo, unhas, sobrancelhas, maquiagem e depilação no Padre Romualdo, em Caucaia. Escolha o serviço e o horário e agende online.',
+    texto: 'Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação no Itambé, em Caucaia. Agende online ou venha direto.',
     foto: 'mechas-ondas',
     fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
     foto2: 'cachos-luzes',
@@ -63,7 +63,7 @@ window.BELIVE = {
   },
 
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
-  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Padre Romualdo, em Caucaia. Veja os valores abaixo e agende online.',
+  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Itambé, em Caucaia. Veja os valores abaixo e agende online.',
   servicos: [
     { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
@@ -307,19 +307,19 @@ window.BELIVE = {
     { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
-    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
-    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
-    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
-    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
-    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
+    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
+    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
+    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Itambé. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
+    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Itambé. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
+    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Itambé. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
     { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. No fim de ano: 25/12 e 01/01 fechado; no domingo 27/12, das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
     { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
-    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Padre Romualdo. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
-    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Padre Romualdo. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
-    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
+    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Itambé. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
+    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Itambé. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
+    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Itambé, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
     { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
     { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
-    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Padre Romualdo, Caucaia." },
+    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Itambé, Caucaia." },
     { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
     { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
     { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },

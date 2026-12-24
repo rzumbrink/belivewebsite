@@ -245,7 +245,8 @@ const salao = {
   hasMap: urlMaps, areaServed: { '@type': 'City', name: C.cidade },
   foundingDate: '2025-12',
   openingHoursSpecification: abre.map(([d, [a, f]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dow[d], opens: hh(a), closes: hh(f) })),
-  sameAs: [C.instagram],
+  sameAs: [C.instagram, C.trinks].filter(Boolean),
+  specialOpeningHoursSpecification: Object.entries(C.excecoes || {}).map(([data, x]) => ({ '@type': 'OpeningHoursSpecification', validFrom: data, validThrough: data, opens: x ? hh(x[0]) : '00:00', closes: x ? hh(x[1]) : '00:00' })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Serviços',
     itemListElement: cats.map(c => ({ '@type': 'OfferCatalog', name: c, itemListElement: D.precos[c].map(offerOf) }))
@@ -286,7 +287,7 @@ const ctx = {
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
-  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
+  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
   logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
