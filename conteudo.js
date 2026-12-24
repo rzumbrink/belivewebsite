@@ -89,7 +89,7 @@ window.BELIVE = {
       ['Lavagem especial','R$ 40'],['Lavagem terapêutica','R$ 60'],['Hidratação','A R$ 80'],['Nutrição','A R$ 70'],['Nutri infusion extreme / intense','R$ 150'],
       ['Reconstrução','A R$ 150'],['Botox capilar','A R$ 150','3h'],['Terapia com algas','A R$ 160'],['Acidificação','A R$ 100'],['Dark oil Sebastian','A R$ 120'],
       ['Coloração base','R$ 60','2h'],['Coloração raiz','R$ 160'],['Retoque de raiz','A R$ 120'],['Coloração global','A R$ 320','3h'],['Cobertura de base','A R$ 200','2h'],
-      ['Color shine','R$ 150'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
+      ['Color shine','R$ 150'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450','5h'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
       ['Decapagem com acidificação','A R$ 350','3h'],['Teste de mechas','R$ 20'],['Nagô','R$ 250','2h'],['Tererê','R$ 60'],['Penteado','R$ 120','2h'],['Tratamento Kids','R$ 60']
     ],
     'Mãos e pés': [
