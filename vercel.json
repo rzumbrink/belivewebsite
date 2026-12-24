@@ -2,9 +2,6 @@
   "buildCommand": "node scripts/build.js",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.espacobelive.com.br" }], "destination": "https://espacobelive.com.br/:path*", "statusCode": 301 }
-  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
