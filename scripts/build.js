@@ -190,7 +190,20 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+/* resposta sobre sábado e feriados: gerada a partir de config.horarios e config.excecoes (só datas de hoje em diante) */
+function respostaFeriados() {
+  const h = n => `${Math.floor(n)}h${n % 1 ? String(Math.round((n % 1) * 60)).padStart(2, '0') : ''}`;
+  const dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const sab = C.horarios[6];
+  const hojeBR = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza' }).format(new Date());
+  const datas = Object.entries(C.excecoes || {}).filter(([d]) => d >= hojeBR).sort()
+    .map(([d, x]) => `${d.slice(8)}/${d.slice(5, 7)} (${dias[new Date(d + 'T12:00:00Z').getUTCDay()]}): ${x ? `das ${h(x[0])} às ${h(x[1])}` : 'fechado'}`);
+  return `${sab ? `Sim, abrimos no sábado, das ${h(sab[0])} às ${h(sab[1])}.` : 'Não abrimos no sábado.'} ` +
+    (datas.length ? `Feriados e datas especiais: ${datas.join('; ')}. ` : 'Em feriados o horário pode mudar. ') +
+    'Confira sempre o horário atualizado aqui no site.';
+}
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => f.feriados ? { ...f, r: respostaFeriados() } : f)
+  .map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
 const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */

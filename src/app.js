@@ -56,20 +56,27 @@
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
-    /* fotos: na aba 'Todas' só até 4 fotos (as marcadas com destaque, ou as 4 primeiras) */
+    /* fotos: a aba 'Todas' começa com 4 fotos (destaques) e o botão 'Ver todas as fotos' mostra as demais */
+    var botao = alvo === '#galeria' ? $('[data-mais-fotos]') : null, todas = false;
     var mostra = function (el, f) {
       if (f !== 'todas') return el.getAttribute('data-g') === f;
-      if (alvo !== '#galeria') return true;
+      if (alvo !== '#galeria' || todas) return true;
       var tops = itens.filter(function (x) { return x.hasAttribute('data-top'); });
       return (tops.length ? tops : itens).slice(0, 4).indexOf(el) > -1;
     };
-    itens.forEach(function (el) { el.hidden = !mostra(el, 'todas'); });
+    var desenhar = function (f) {
+      itens.forEach(function (el) { el.hidden = !mostra(el, f); });
+      if (botao) { botao.hidden = f !== 'todas' || todas || itens.length <= 4; botao.textContent = 'Ver todas as fotos (' + itens.length + ')'; }
+    };
+    desenhar('todas');
+    if (botao) botao.addEventListener('click', function () { todas = true; desenhar('todas'); });
     grupo.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-f]');
       if (!b) return;
       var f = b.getAttribute('data-f');
       $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      itens.forEach(function (el) { el.hidden = !mostra(el, f); });
+      todas = false;
+      desenhar(f);
     });
   });
 
@@ -138,8 +145,13 @@
         lista = fotos.filter(function (x) { return !x.hidden; });
         mostrar(lista.indexOf(a));
         lb.showModal();
+        /* entrada no histórico para o botão "voltar" fechar a foto em vez de sair do site */
+        history.pushState({ belFoto: true }, '');
       });
     });
+    /* fechar por qualquer meio (botão, Esc, toque fora) também retira a entrada do histórico */
+    lb.addEventListener('close', function () { if (history.state && history.state.belFoto) history.back(); });
+    window.addEventListener('popstate', function () { if (lb.open) lb.close(); });
     $('.lb-x', lb).addEventListener('click', function () { lb.close(); });
     $('.lb-p', lb).addEventListener('click', function () { mostrar(atual - 1); });
     $('.lb-n', lb).addEventListener('click', function () { mostrar(atual + 1); });
