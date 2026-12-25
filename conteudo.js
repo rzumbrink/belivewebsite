@@ -69,13 +69,13 @@ window.BELIVE = {
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
   servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Itambé, em Caucaia. Veja os valores abaixo e agende online.',
   servicos: [
-    { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
+    { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo', pagina: 'mechas',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
-    { nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
+    { nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés', pagina: 'unhas',
       texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.' },
-    { nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
+    { nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios', pagina: 'sobrancelhas',
       texto: 'Design, henna, brow lamination, lash lifting, nano fios e nanoblading.' },
-    { nome: 'Maquiagem', icone: 'pincel', foto: 'trab-make', pos: '50% 30%', desde: 'a partir de R$ 150', tab: 'Maquiagem',
+    { nome: 'Maquiagem', icone: 'pincel', foto: 'trab-make', pos: '50% 30%', desde: 'a partir de R$ 150', tab: 'Maquiagem', pagina: 'maquiagem-noiva',
       texto: 'Maquiagem social, artística e de noiva, com ou sem cílios. Também atendemos a domicílio.' },
     { nome: 'Estética facial', icone: 'brilho', foto: 'limpeza-mascara', pos: '50% 45%', desde: 'a partir de R$ 70', tab: 'Estética facial',
       texto: 'Limpeza de pele, limpeza profunda, hidragloss e spa facial.' },
@@ -307,32 +307,77 @@ window.BELIVE = {
   ],
   nota: { valor: '4,6', total: 22, fonte: 'Google' },
 
-  /* ---------- Perguntas frequentes ---------- */
+  /* ---------- Perguntas frequentes (página inicial). Perguntas de cada serviço ficam em "paginas". ---------- */
   faq: [
     { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
     { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
-    { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
-    { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
+    { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h. Em feriados e datas especiais o horário pode mudar: confira aqui no site ou pelo WhatsApp." },
+    { p: "Onde fica e tem estacionamento?", r: "Na R. João Forte, 589, no bairro Itambé, em Caucaia (CE), CEP 61602-275. O estacionamento é grátis para clientes." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
-    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
-    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
-    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Itambé. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
-    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Itambé. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
-    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Itambé. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. No fim de ano: 25/12 e 01/01 fechado; no domingo 27/12, das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
-    { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
-    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Itambé. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
-    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Itambé. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
-    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Itambé, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
-    { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
-    { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
-    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Itambé, Caucaia." },
-    { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
-    { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
-    { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
-    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja.", rSemLoja: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU." },
+    { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Por exemplo: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15 e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
+    { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente. Para presentear alguém, peça o vale-presente pelo WhatsApp." },
     { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", loja: true, r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
-    { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
+    { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
+    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja.", rSemLoja: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU." },
+    { p: "Vocês entregam os produtos da loja?", loja: true, r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." }
+  ],
+
+  /* ---------- Páginas de serviço (/mechas, /unhas, /sobrancelhas, /maquiagem-noiva) ----------
+     precos: [categoria da tabela, filtro opcional pelo nome]. fotos: nomes da galeria.
+     [[Nome do serviço]] no texto vira o preço da tabela, para não repetir valores. */
+  paginas: [
+    { slug: 'mechas', menu: 'Mechas', servico: 'Mechas', tipo: 'Mechas e loiros',
+      h1: 'Mechas e loiros em Caucaia', intro: 'Valores das mechas na Belivê, fotos e perguntas frequentes.',
+      titulo: 'Mechas e loiros em Caucaia: preços e fotos | Espaço Belivê',
+      descricao: 'Mechas [[Mechas brunette glow]] em Caucaia. Veja fotos da Belivê, conheça o teste de mechas e agende online.',
+      precos: [['Cabelo', 'mecha|descolora|decapagem']],
+      fotos: ['mechas-ondas', 'cachos-luzes', 'castanho-luzes', 'camadas-luzes', 'trab-cabelo', 'cabelo-loiro-ondas', 'cabelo-loiro-volume', 'cabelo-castanho-mel'],
+      whats: 'Olá! Vi a página de mechas no site e gostaria de agendar uma avaliação.',
+      faqTitulo: 'Dúvidas sobre mechas',
+      faq: [
+        { p: 'Quanto custam as mechas e quanto tempo levam?', r: 'Brunette glow [[Mechas brunette glow]], softglow [[Mechas softglow]] e blond protect [[Mechas blond protect]]. Cada uma leva cerca de 5 horas.' },
+        { p: 'Vocês fazem teste de mechas?', r: 'Sim. O teste custa [[Teste de mechas]] e mostra como o seu cabelo reage antes do procedimento completo.' },
+        { p: 'Por que o preço é "a partir de"?', r: 'O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Avaliamos antes de começar e informamos o valor antes do serviço.' }
+      ] },
+    { slug: 'unhas', menu: 'Unhas', servico: 'Manicure e pedicure', tipo: 'Manicure, pedicure e alongamento de unhas',
+      h1: 'Unhas em Caucaia', intro: 'Manicure, pedicure, esmaltação em gel e alongamento na Belivê, no Itambé.',
+      titulo: 'Unhas em Caucaia: manicure e alongamento | Espaço Belivê',
+      descricao: 'Manicure [[Mão]], pé e mão [[Pé e mão]] e alongamento [[Alongamento acrílico / gel / polygel]] em Caucaia. Veja os preços e agende online.',
+      precos: [['Mãos e pés']], fotos: ['trab-unhas', 'unhas'],
+      whats: 'Olá! Vi a página de unhas no site e gostaria de agendar um horário.',
+      faqTitulo: 'Dúvidas sobre unhas',
+      faq: [
+        { p: 'Quanto custa fazer pé e mão?', r: 'Mão [[Mão]], pé [[Pé]] ou os dois juntos [[Pé e mão]].' },
+        { p: 'Quanto custa o alongamento de unhas e quanto tempo leva?', r: 'O alongamento em acrílico, gel ou polygel é [[Alongamento acrílico / gel / polygel]] e leva cerca de 3h15. A manutenção custa [[Manutenção]].' },
+        { p: 'Vocês fazem esmaltação em gel?', r: 'Sim, por [[Esmaltação em gel]]. A remoção da esmaltação em gel custa [[Remoção de esmaltação em gel]].' },
+        { p: 'Vocês atendem crianças?', r: 'Sim. A esmaltação infantil custa [[Esmaltação infantil]].' }
+      ] },
+    { slug: 'sobrancelhas', menu: 'Sobrancelhas', servico: 'Sobrancelhas e cílios', tipo: 'Design de sobrancelhas e cílios',
+      h1: 'Sobrancelhas e cílios em Caucaia', intro: 'Design, henna, brow lamination, lash lifting e nanoblading na Belivê.',
+      titulo: 'Sobrancelhas e cílios em Caucaia: preços | Espaço Belivê',
+      descricao: 'Design de sobrancelhas [[Design simples]], henna e lash lifting em Caucaia. Veja fotos de antes e depois e agende online.',
+      precos: [['Sobrancelha & cílios']],
+      fotos: ['trab-sobrancelha', 'brow-antes-depois', 'lash-lifting-antes-depois', 'henna-sobrancelha', 'linha-sobrancelha'],
+      whats: 'Olá! Vi a página de sobrancelhas no site e gostaria de agendar um horário.',
+      faqTitulo: 'Dúvidas sobre sobrancelhas e cílios',
+      faq: [
+        { p: 'Quanto custa o design de sobrancelhas?', r: 'Design simples [[Design simples]] e design personalizado [[Design personalizado]]. A aplicação de henna custa [[Aplicação de henna]].' },
+        { p: 'Vocês fazem nano fios e nanoblading?', r: 'Sim. Nano fios [[Nano fios]] e nanoblading [[Nanoblading]], cada um com cerca de 2 horas.' },
+        { p: 'Vocês fazem lash lifting?', r: 'Sim, o lash lifting custa [[Lash lifting]].' }
+      ] },
+    { slug: 'maquiagem-noiva', menu: 'Noiva e make', servico: 'Maquiagem de noiva', tipo: 'Maquiagem de noiva, social e penteado',
+      h1: 'Maquiagem de noiva em Caucaia', intro: 'Maquiagem de noiva civil, social e penteado na Belivê, no Itambé.',
+      titulo: 'Maquiagem de noiva em Caucaia: preços | Espaço Belivê',
+      descricao: 'Maquiagem de noiva civil com cílios [[Maquiagem noiva civil + cílios]] em Caucaia, maquiagem social e penteado. Agende online.',
+      precos: [['Maquiagem'], ['Cabelo', '^Penteado$']],
+      fotos: ['make-penteado-preso', 'make-olho-marrom', 'make-detalhe', 'make-vestido-vermelho', 'trab-make', 'trab-penteado'],
+      fotosTitulo: 'Maquiagem e penteado feitos na Belivê',
+      whats: 'Olá! Vi a página de maquiagem de noiva no site e gostaria de informações. A data é: ',
+      faqTitulo: 'Dúvidas sobre maquiagem de noiva',
+      faq: [
+        { p: 'Quanto custa a maquiagem de noiva?', r: 'A maquiagem de noiva civil com cílios custa [[Maquiagem noiva civil + cílios]]. Para outros tipos de cerimônia, consulte pelo WhatsApp.' },
+        { p: 'Com quanto tempo de antecedência devo agendar?', r: 'Para casamentos e formaturas, agende com antecedência. Envie a data pelo WhatsApp para verificar a disponibilidade.' },
+        { p: 'Vocês atendem a domicílio?', r: 'Sim, para maquiagem social (sem cílios [[Maquiagem a domicílio sem cílios]], com cílios [[Maquiagem a domicílio com cílios]]), penteado [[Penteado a domicílio]] e babyliss [[Babyliss a domicílio]].' }
+      ] }
   ]
 };

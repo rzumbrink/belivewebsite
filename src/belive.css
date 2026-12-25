@@ -61,11 +61,19 @@ h1,h2,h3,.brand-n{font-family:var(--serif);font-weight:400;letter-spacing:-.005e
 .burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:50%;cursor:pointer}
 nav#menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none;flex-direction:column;box-shadow:var(--shadow)}
 nav#menu.open{display:flex}
+nav#menu{max-height:calc(100vh - var(--hdr));max-height:calc(100dvh - var(--hdr));overflow-y:auto}
+.sub{display:flex;flex-direction:column;flex:none}
+.sub-l{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding-left:16px;border-bottom:1px solid var(--line)}
+nav#menu .sub-l a{min-height:44px;border-bottom:0}
+.pag-link{display:inline-block;text-decoration:underline;padding:4px 0}
+.outros{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 nav#menu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:15px;border-bottom:1px solid var(--line)}
 nav#menu a:last-child{border-bottom:0}
 /* sem JavaScript: o menu fica visível em linha, com rolagem */
 html:not(.js) .burger{display:none}
 html:not(.js) nav#menu{position:static;display:flex;flex-direction:row;overflow-x:auto;box-shadow:none;border:0;padding:0;gap:16px}
+html:not(.js) .sub{flex-direction:row;gap:16px}
+html:not(.js) .sub-l{display:flex;border:0;padding:0}
 html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}
 
 /* ---------- barra de contato fixa (celular) ---------- */
@@ -283,6 +291,11 @@ html:not(.js) .map-btn{display:none}
   nav#menu,html:not(.js) nav#menu{position:static;display:flex;flex-direction:row;gap:26px;padding:0;border:0;box-shadow:none;background:none;overflow:visible;order:0;margin-left:auto}
   nav#menu a{border:0;min-height:44px;font-size:14px;letter-spacing:.02em}
   nav#menu a:hover{text-decoration:underline}
+  nav#menu,html:not(.js) nav#menu{max-height:none}
+  .sub,html:not(.js) .sub{position:relative;flex-direction:row;align-items:center}
+  .sub>a::after{content:'▾';margin-left:4px}
+  .sub-l,html:not(.js) .sub-l{display:flex;flex-direction:column;position:absolute;top:100%;left:-16px;min-width:220px;padding:6px 16px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);visibility:hidden;opacity:0}
+  .sub:hover .sub-l,.sub:focus-within .sub-l{visibility:visible;opacity:1}
   .brand{margin-right:0}
   .sec{padding:104px 0}
   .head{margin-bottom:52px}

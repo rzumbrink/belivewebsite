@@ -9,6 +9,7 @@ Site de uma página (mobile primeiro) do Espaço Belivê, Caucaia/CE. Hospedagem
 | `conteudo.js` | **Todo o conteúdo**: dados do salão, serviços, preços, fotos, produtos, equipe, avaliações, vagas, FAQ |
 | `src/vagas.html` | página /vagas (texto em `conteudo.js` → `vagas`) |
 | `src/index.html` | estrutura da página (com espaços `{{...}}` preenchidos pelo build) |
+| `src/servico.html` | modelo das páginas de serviço (`paginas` em `conteudo.js`) |
 | `src/belive.css` | aparência |
 | `src/app.js` | lógica (menu, filtros, ampliar fotos, “aberto agora”) |
 | `scripts/build.js` | junta tudo em `dist/` (HTML completo, sitemap, robots, llms.txt, dados estruturados) |

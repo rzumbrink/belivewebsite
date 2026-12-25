@@ -89,7 +89,7 @@ const servicos = D.servicos.map(s => {
   return `<article class="card">
   ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: themeMeta.servicoSizes || '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
   <h3>${esc(s.nome)}</h3>
-  <p>${esc(s.texto)}</p>
+  <p>${esc(s.texto)}${s.pagina ? ` <a class="pag-link" href="/${s.pagina}">Ver a página de ${esc(D.paginas.find(p => p.slug === s.pagina).menu.toLowerCase())}</a>` : ''}</p>
   <p class="from">${esc(s.desde)}</p>
   <a class="more" href="#${id}" data-tab="${id}">Ver preços ${icon('seta')}</a>
 </article>`;
@@ -182,11 +182,13 @@ const abre = Object.entries(C.horarios);
 const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
 const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
-/* ---------- navegação ---------- */
-const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
-  .concat([['localizacao', 'Localização']])
-  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">')
-  .replace('<a href="#localizacao">', (vagasAtivo ? '<a href="/vagas">Vagas</a>\n      ' : '') + '<a href="#localizacao">');
+/* ---------- navegação: as páginas de serviço ficam dentro de "Serviços" ---------- */
+const link = (href, t) => `<a href="${href}">${t}</a>`;
+const nav = [
+  `<div class="sub">${link('#servicos', 'Serviços')}<div class="sub-l">${D.paginas.map(p => link('/' + p.slug, esc(p.menu))).join('')}</div></div>`,
+  link('#fotos', 'Fotos'), ...(LOJA ? [link('#produtos', 'Produtos')] : []), link('#equipe', 'Equipe'), link('#avaliacoes', 'Avaliações'),
+  ...(vagasAtivo ? [link('/vagas', 'Vagas')] : []), link('#localizacao', 'Localização')
+].join('\n      ');
 
 /* ---------- ícones (sprite) ---------- */
 const sym = (id, d) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`;
@@ -293,23 +295,33 @@ function render(tpl) {
   return out;
 }
 
-/* ---------- pagina /mechas (alles uit conteudo.js) ---------- */
-const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
-const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
-const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e agende online.`;
-const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
-  `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
-const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
-Object.assign(ctx, {
-  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Espaço Belivê`),
-  mechasDescricao: esc(mechasDesc),
-  mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
-  mechasFotos,
-  mechasFaq: mechasFaq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n'),
-  mechasWhats: esc(wa('Olá! Vi a página de mechas no site e gostaria de agendar uma avaliação.')),
-  mechasJsonld: ld({ '@context': 'https://schema.org', '@type': 'Service', '@id': site + '/mechas#servico', name: 'Mechas', serviceType: 'Mechas e loiros', url: site + '/mechas',
-    provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Mechas', itemListElement: mechas.map(offerOf) } })
+/* ---------- páginas de serviço (D.paginas, modelo src/servico.html) ---------- */
+const precoDe = {};
+cats.forEach(c => D.precos[c].forEach(([n, v]) => { precoDe[n] = precoParse(v); }));
+const comPrecos = txt => txt.replace(/\[\[(.+?)\]\]/g, (m, n) => {
+  if (!precoDe[n] || precoDe[n].num == null) throw new Error('Preço não encontrado na tabela: ' + n);
+  return (precoDe[n].de ? 'a partir de ' : '') + precoDe[n].texto;
+});
+const paginas = D.paginas.map(pg => {
+  const linhas = pg.precos.flatMap(([cat, filtro]) => D.precos[cat].filter(([n]) => !filtro || new RegExp(filtro, 'i').test(n)));
+  const fotos = pg.fotos.map(nome => {
+    const g = D.galeria.find(x => x.foto === nome);
+    if (!g) throw new Error(`Foto "${nome}" da página /${pg.slug} não está na galeria.`);
+    return `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`;
+  }).join('\n');
+  const perguntas = pg.faq.map(f => ({ p: f.p, r: comPrecos(f.r) }));
+  const url = `${site}/${pg.slug}`;
+  return { slug: pg.slug, ctx: {
+    pagSlug: pg.slug, pagTitulo: esc(pg.titulo), pagDescricao: esc(comPrecos(pg.descricao)), pagH1: esc(pg.h1), pagIntro: esc(pg.intro),
+    pagPrecos: linhas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+    pagFotosTitulo: esc(pg.fotosTitulo || 'Fotos'), pagFotos: fotos, pagFaqTitulo: esc(pg.faqTitulo),
+    pagFaq: perguntas.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n'),
+    pagWhats: esc(wa(pg.whats)),
+    pagOutros: D.paginas.filter(o => o !== pg).map(o => `<a class="btn btn-line btn-sm" href="/${o.slug}">${esc(o.menu)}</a>`).join('\n      '),
+    pagJsonld: ld({ '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#servico', name: pg.servico, serviceType: pg.tipo, url,
+      provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: pg.servico, itemListElement: linhas.map(offerOf) } })
+  } };
 });
 
 /* ---------- página /vagas ---------- */
@@ -342,7 +354,8 @@ fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
 fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
-fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
+const tplServico = fs.readFileSync(path.join(src, 'servico.html'), 'utf8');
+paginas.forEach(p => { Object.assign(ctx, p.ctx); fs.writeFileSync(path.join(dist, p.slug + '.html'), comMedicao(render(tplServico))); });
 /* sem medição de anúncios: candidaturas não contam como cliente */
 if (vagasAtivo) fs.writeFileSync(path.join(dist, 'vagas.html'), render(fs.readFileSync(path.join(src, 'vagas.html'), 'utf8')));
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
@@ -373,7 +386,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   `  <url><loc>${site}/</loc><lastmod>${hoje}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
-  `  <url><loc>${site}/mechas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n` +
+  paginas.map(p => `  <url><loc>${site}/${p.slug}</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n`).join('') +
   (vagasAtivo ? `  <url><loc>${site}/vagas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>\n` : '') +
   `  <url><loc>${site}/privacidade</loc><lastmod>${hoje}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);

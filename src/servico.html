@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{mechasTitulo}}</title>
-<meta name="description" content="{{mechasDescricao}}">
+<title>{{pagTitulo}}</title>
+<meta name="description" content="{{pagDescricao}}">
 <meta name="robots" content="{{robots}}">
 <meta name="theme-color" content="{{themeColor}}">
-<link rel="canonical" href="{{site}}/mechas">
+<link rel="canonical" href="{{site}}/{{pagSlug}}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="{{mechasTitulo}}">
-<meta property="og:description" content="{{mechasDescricao}}">
-<meta property="og:url" content="{{site}}/mechas">
+<meta property="og:title" content="{{pagTitulo}}">
+<meta property="og:description" content="{{pagDescricao}}">
+<meta property="og:url" content="{{site}}/{{pagSlug}}">
 <meta property="og:image" content="{{site}}/img/og.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 {{themeHead}}
 <link rel="stylesheet" href="/belive.css?v={{cssHash}}">
-{{mechasJsonld}}
+{{pagJsonld}}
 </head>
 <body class="doc-page">
 {{icones}}
@@ -30,21 +30,22 @@
 <main id="conteudo">
 <section class="sec">
   <div class="wrap">
-    <header class="head"><p class="kicker">{{bairro}} · {{cidade}}, {{uf}}</p><h1>Mechas e loiros em {{cidade}}</h1><p>Valores das mechas na Belivê, fotos e perguntas frequentes.</p></header>
-    <ul class="plist">{{mechasPrecos}}</ul>
+    <header class="head"><p class="kicker">{{bairro}} · {{cidade}}, {{uf}}</p><h1>{{pagH1}}</h1><p>{{pagIntro}}</p></header>
+    <ul class="plist">{{pagPrecos}}</ul>
     <p class="note">{{precosNota}}</p>
-    <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>Agende online</a> <a class="btn btn-line" href="{{mechasWhats}}" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>Agende online</a> <a class="btn btn-line" href="{{pagWhats}}" target="_blank" rel="noopener">WhatsApp</a></p>
   </div>
 </section>
 <section class="sec sand">
   <div class="wrap">
-    <header class="head"><h2>Fotos</h2></header>
-    <div class="gal">{{mechasFotos}}</div>
+    <header class="head"><h2>{{pagFotosTitulo}}</h2></header>
+    <div class="gal">{{pagFotos}}</div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="faq"><h2 class="h3">Dúvidas sobre mechas</h2>{{mechasFaq}}</div>
+    <div class="faq"><h2 class="h3">{{pagFaqTitulo}}</h2>{{pagFaq}}</div>
+    <p class="center outros">{{pagOutros}}</p>
     <p class="center"><a class="btn btn-line" href="/#precos">Ver todos os serviços e preços</a></p>
     <p class="center">{{endereco}} – {{bairro}}, {{cidade}} – {{uf}} · {{telefone}}</p>
   </div>
