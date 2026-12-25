@@ -1,5 +1,5 @@
 /* Belivê – interação. O conteúdo já vem pronto no HTML (gerado a partir de conteudo.js);
-   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora" e mapa. */
+   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora". */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -53,47 +53,70 @@
 
   /* ---------- filtros (fotos e produtos) ---------- */
   $$('[data-filtro]').forEach(function (grupo) {
+    if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
+    /* fotos: na aba 'Todas' só até 4 fotos (as marcadas com destaque, ou as 4 primeiras) */
+    var mostra = function (el, f) {
+      if (f !== 'todas') return el.getAttribute('data-g') === f;
+      if (alvo !== '#galeria') return true;
+      var tops = itens.filter(function (x) { return x.hasAttribute('data-top'); });
+      return (tops.length ? tops : itens).slice(0, 4).indexOf(el) > -1;
+    };
+    itens.forEach(function (el) { el.hidden = !mostra(el, 'todas'); });
     grupo.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-f]');
       if (!b) return;
       var f = b.getAttribute('data-f');
       $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      itens.forEach(function (el) { el.hidden = !(f === 'todas' || el.getAttribute('data-g') === f); });
+      itens.forEach(function (el) { el.hidden = !mostra(el, f); });
     });
   });
 
-  /* ---------- produtos: mostra os primeiros e recolhe o resto ---------- */
-  var listaProd = $('#lista-produtos');
-  if (listaProd) {
-    var LIMITE = 12, todos = $$('[data-g]', listaProd);
-    if (todos.length > LIMITE + 4) {
-      todos.slice(LIMITE).forEach(function (el) { el.setAttribute('data-extra', ''); });
-      listaProd.classList.add('recolhido');
-      var maisWrap = document.createElement('p');
-      maisWrap.className = 'mais-prod';
-      var maisBtn = document.createElement('button');
-      maisBtn.type = 'button';
-      maisBtn.className = 'btn btn-line';
-      maisBtn.setAttribute('aria-controls', 'lista-produtos');
-      maisBtn.setAttribute('aria-expanded', 'false');
-      maisBtn.textContent = 'Ver todos os produtos (' + todos.length + ')';
-      maisWrap.appendChild(maisBtn);
-      listaProd.parentNode.insertBefore(maisWrap, listaProd.nextSibling);
-      var abrirProdutos = function () {
-        listaProd.classList.remove('recolhido');
-        maisBtn.setAttribute('aria-expanded', 'true');
-        maisWrap.hidden = true;
-      };
-      maisBtn.addEventListener('click', abrirProdutos);
-      var filtroProd = $('[data-filtro=produtos]');
-      if (filtroProd) filtroProd.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-f]');
-        if (b && b.getAttribute('data-f') !== 'todas') abrirProdutos();
+  /* ---------- produtos: filtro por categoria + busca + 'ver mais' (lista curta no início) ---------- */
+  (function () {
+    var lista = $('#lista-produtos'), grupo = $('[data-filtro=produtos]'), caixa = $('#busca-produtos');
+    if (!lista || !grupo || !caixa) return;
+    var itens = $$('.prod', lista), n = $('[data-busca-n]'), vazio = $('[data-busca-vazio]'), mais = $('[data-mais]');
+    var LIMITE = 8, f = 'todas', q = '', aberto = false;
+    var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    function desenhar() {
+      var termos = norm(q).split(' ').filter(Boolean), achados = 0, mostrados = 0, curto = !aberto && !termos.length;
+      itens.forEach(function (el) {
+        var ok = (f === 'todas' || el.getAttribute('data-g') === f) && termos.every(function (t) { return (el.getAttribute('data-q') || '').indexOf(t) > -1; });
+        if (ok) achados++;
+        var ver = ok && (!curto || mostrados < LIMITE);
+        if (ver) mostrados++;
+        el.hidden = !ver;
       });
+      vazio.hidden = achados > 0;
+      mais.hidden = mostrados >= achados;
+      mais.textContent = 'Ver mais produtos (' + (achados - mostrados) + ')';
+      n.textContent = !achados ? '' : (termos.length || f !== 'todas')
+        ? achados + (achados === 1 ? ' produto encontrado' : ' produtos encontrados')
+        : 'Mostrando ' + mostrados + ' de ' + achados + ' produtos';
     }
-  }
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-f]'); if (!b) return;
+      f = b.getAttribute('data-f'); aberto = false;
+      $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      desenhar();
+    });
+    caixa.addEventListener('input', function () { q = caixa.value; desenhar(); });
+    mais.addEventListener('click', function () { aberto = true; desenhar(); });
+    desenhar();
+  })();
+
+  /* ---------- preços: 'ver todos os serviços' ---------- */
+  $$('[data-mais-precos]').forEach(function (b) {
+    var ul = b.closest('.panel').querySelector('.plist'), txt = b.textContent;
+    b.addEventListener('click', function () {
+      var abre = !ul.classList.contains('aberta');
+      ul.classList.toggle('aberta', abre);
+      b.setAttribute('aria-expanded', String(abre));
+      b.textContent = abre ? 'Mostrar menos' : txt;
+    });
+  });
 
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
@@ -181,21 +204,6 @@
     });
     if (itens.length) { box.textContent = 'Datas especiais – ' + itens.join(' · '); box.hidden = false; }
   })();
-
-  /* ---------- mapa (só carrega o Google Maps ao clicar) ---------- */
-  var map = $('.map');
-  if (map) {
-    $('.map-btn', map).addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = map.getAttribute('data-map');
-      f.title = map.getAttribute('data-titulo');
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.allowFullscreen = true;
-      map.innerHTML = '';
-      map.appendChild(f);
-    });
-  }
 })();
 
 /* Esconde a barra fixa do celular enquanto o botão principal do topo está visível. */
@@ -205,4 +213,16 @@
   new IntersectionObserver(function (e) {
     document.body.classList.toggle('hero-cta', e[0].isIntersecting);
   }).observe(b);
+})();
+
+/* Video in de hero: pauzeknop, en niet automatisch afspelen bij "minder beweging". */
+(function () {
+  var v = document.querySelector('.hero video'), b = document.querySelector('.vbtn');
+  if (!v || !b) return;
+  function ui() { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+  v.addEventListener('play', ui);
+  v.addEventListener('pause', ui);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  ui();
 })();

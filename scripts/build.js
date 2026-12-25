@@ -13,7 +13,14 @@ const vm = require('vm');
 const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
-const dist = path.join(root, 'dist');
+/* THEME=a|b → desenho alternativo (src/themes/<id>/theme.css [+ theme.js]); vazio = site atual. OUT = pasta de saída. */
+const DEFAULT_THEME = 'a';   // desenho escolhido (Luxury Editorial). THEME=base = site anterior; THEME=b = alternativa. Só o padrão é indexável.
+const THEME = process.env.THEME !== undefined ? process.env.THEME.trim() : DEFAULT_THEME;
+const themeDir = THEME && THEME !== 'base' ? path.join(__dirname, '..', 'src', 'themes', THEME) : null;
+if (themeDir && !fs.existsSync(themeDir)) throw new Error('Tema desconhecido: ' + THEME);
+const PREVIEW = THEME !== DEFAULT_THEME;
+const dist = path.join(root, process.env.OUT || 'dist');
+const themeMeta = themeDir && fs.existsSync(path.join(themeDir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(themeDir, 'meta.json'), 'utf8')) : {};
 const src = path.join(root, 'src');
 const warnings = [];
 const warn = m => warnings.push(m);
@@ -80,7 +87,7 @@ cats.forEach(c => D.precos[c].forEach(([nome, valor]) => {
 const servicos = D.servicos.map(s => {
   const id = 'p-' + slug(s.tab);
   return `<article class="card">
-  ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
+  ${s.foto ? `<span class="ico ico-foto">${img(s.foto, { sizes: themeMeta.servicoSizes || '112px' }).replace('<img ', `<img style="object-position:${s.pos || '50% 50%'}" `)}</span>` : `<span class="ico">${icon(s.icone)}</span>`}
   <h3>${esc(s.nome)}</h3>
   <p>${esc(s.texto)}</p>
   <p class="from">${esc(s.desde)}</p>
@@ -88,6 +95,7 @@ const servicos = D.servicos.map(s => {
 </article>`;
 }).join('\n');
 
+const LIMITE_PRECOS = 10; /* serviços visíveis de início em cada categoria; o resto abre em 'Ver todos' */
 const precoTabs = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c)}</button>`;
@@ -96,25 +104,34 @@ const precoPaineis = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<div class="panel" role="tabpanel" id="${id}" aria-labelledby="t-${id}"${i ? ' hidden' : ''}>
   <h4 class="sr">${esc(c)}</h4>
-  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) =>
-    `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span></li>`).join('')}</ul>
+  <ul class="plist${D.precos[c].length > LIMITE_PRECOS ? ' curta' : ''}">${D.precos[c].map(([nome, valor, dur], k) => {
+    const p = precoParse(valor);
+    const msg = `Olá! Quero agendar na Belivê: ${nome}${p.num != null ? ` (${p.de ? 'a partir de ' : ''}${p.texto})` : ''}. Quais horários vocês têm disponíveis?`;
+    return `<li${k >= LIMITE_PRECOS ? ' data-extra' : ''}><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+  }).join('')}</ul>${D.precos[c].length > LIMITE_PRECOS ? `
+  <p class="mais-precos"><button type="button" class="btn-mais" data-mais-precos aria-expanded="false">Ver todos os serviços (${D.precos[c].length - LIMITE_PRECOS} a mais)</button></p>` : ''}
+  <p class="panel-wa"><a class="btn btn-line btn-sm" href="${wa(`Olá! Quero agendar um horário na Belivê (${c}). Quais horários vocês têm disponíveis?`)}" target="_blank" rel="noopener">${icon('whatsapp')}Agendar ${esc(c.toLowerCase())} pelo WhatsApp</a></p>
 </div>`;
 }).join('\n');
 
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
   const href = biggest(g.foto);
-  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`;
+  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}"${g.destaque ? ' data-top' : ''} aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', (g.pos || g.ar) ? `<img style="${g.pos ? `object-position:${esc(g.pos)};` : ''}${g.ar ? `aspect-ratio:${esc(g.ar)};` : ''}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
 }).join('\n');
 const usados = new Set(D.galeria.map(g => g.grupo));
 const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.has(f.id)).map((f, i) =>
   `<button type="button" data-f="${esc(f.id)}" aria-pressed="${i === 0}">${esc(f.nome)}</button>`).join('');
 
 /* ---------- produtos (só com foto) ---------- */
+const LOJA = D.lojaConfig.ativa !== false; /* seção Produtos ligada/desligada em conteudo.js */
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
-if (semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
-const ordenados = [...comFoto, ...D.produtos.filter(p => !/^foto:/.test(p[4]))];
+if (LOJA && semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
+const porCat = {}; comFoto.forEach(p => (porCat[p[2]] = porCat[p[2]] || []).push(p));
+const variados = []; // uma foto por categoria de cada vez: os primeiros produtos mostrados têm variedade
+for (let i = 0; variados.length < comFoto.length; i++) Object.values(porCat).forEach(l => { if (l[i]) variados.push(l[i]); });
+const ordenados = [...variados, ...D.produtos.filter(p => !/^foto:/.test(p[4]))];
 const pcats = [...new Set(ordenados.map(p => p[2]))];
 const produtoFiltros = ['Todos', ...pcats].map((c, i) =>
   `<button type="button" data-f="${i ? esc(slug(c)) : 'todas'}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
@@ -122,7 +139,8 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
   const temFoto = /^foto:/.test(foto);
   const f = foto.replace(/^foto:/, '');
   const msg = `Olá! Quero reservar na Belivê: ${nome} (${marca}) – ${brl(preco)}. Retiro no salão.`;
-  return `<article class="prod${temFoto ? '' : ' prod-s'}" data-g="${esc(slug(cat))}">
+  const q = slug([nome, marca, cat, (opcoes || []).join(' ')].join(' ')).replace(/-/g, ' ');
+  return `<article class="prod${temFoto ? '' : ' prod-s'}" data-g="${esc(slug(cat))}" data-q="${esc(q)}">
   ${temFoto ? `<div class="pimg">${img(f, { alt: `${nome} – ${marca}`, sizes: '(min-width:900px) 200px, 44vw' })}</div>` : ''}
   <p class="pm">${esc(marca)}</p>
   <h3>${esc(nome)}</h3>
@@ -134,9 +152,9 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
 
 /* ---------- equipe ---------- */
 const equipe = D.equipe.map(m => {
-  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '112px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
-  return `<li><div class="av">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
-    (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
+  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '(min-width:900px) 190px, 45vw' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
+  return `<li><div class="av${m.foto ? '' : ' av-ph'}">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
+    (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="@${esc(m.insta)} – Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
 }).join('\n');
 
 /* ---------- avaliações ---------- */
@@ -172,12 +190,13 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faq = D.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
-const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ['produtos', 'Produtos'], ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
+const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
   .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
-  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ');
+  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">');
 
 /* ---------- ícones (sprite) ---------- */
 const sym = (id, d) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`;
@@ -190,10 +209,12 @@ const icones = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   sym('folha', '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>'),
   sym('whatsapp', '<path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.200z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .7c-.9-.4-1.700-1.200-2.100-2.100l.7-1-1-2z"/>'),
   sym('instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".8"/>'),
+  sym('telefone', '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
   sym('pin', '<path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),
   sym('relogio', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   sym('calendario', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
   sym('seta', '<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  sym('busca', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
   sym('menu', '<path d="M4 8h16M4 16h16"/>'),
   sym('x', '<path d="M6 6l12 12M18 6 6 18"/>'),
   sym('esq', '<path d="m15 5-7 7 7 7"/>'),
@@ -225,20 +246,23 @@ const salao = {
   hasMap: urlMaps, areaServed: { '@type': 'City', name: C.cidade },
   foundingDate: '2025-12',
   openingHoursSpecification: abre.map(([d, [a, f]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dow[d], opens: hh(a), closes: hh(f) })),
-  sameAs: [C.instagram],
+  sameAs: [C.instagram, C.trinks].filter(Boolean),
+  specialOpeningHoursSpecification: Object.entries(C.excecoes || {}).map(([data, x]) => ({ '@type': 'OpeningHoursSpecification', validFrom: data, validThrough: data, opens: x ? hh(x[0]) : '00:00', closes: x ? hh(x[1]) : '00:00' })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Serviços',
     itemListElement: cats.map(c => ({ '@type': 'OfferCatalog', name: c, itemListElement: D.precos[c].map(offerOf) }))
   },
   potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } }
 };
-if (D.nota) salao.aggregateRating = { '@type': 'AggregateRating', ratingValue: D.nota.valor.replace(',', '.'), reviewCount: String(D.nota.total), bestRating: '5' };
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
+/* aggregateRating bewust niet in JSON-LD: Google staat zelf-gepubliceerde sterren voor een lokaal bedrijf niet toe. De score blijft zichtbaar op de pagina. */
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItens.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 /* ---------- página ---------- */
-const cssRaw = fs.readFileSync(path.join(src, 'belive.css'), 'utf8');
-const jsRaw = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
+const rd = f => fs.readFileSync(f, 'utf8');
+const themeFile = f => (themeDir && fs.existsSync(path.join(themeDir, f))) ? '\n' + rd(path.join(themeDir, f)) : '';
+const cssRaw = rd(path.join(src, 'belive.css')) + themeFile('theme.css');
+const jsRaw = rd(path.join(src, 'app.js')) + themeFile('theme.js');
 const hero = D.hero;
 const heroV = manifest[hero.foto];
 const ctx = {
@@ -246,26 +270,32 @@ const ctx = {
   bairro: esc(C.bairro), cidade: esc(C.cidade), uf: esc(C.uf), cep: esc(C.cep), endereco: esc(C.endereco),
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
-  preloadHero: `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
+  preloadHero: hero.video ? `<link rel="preload" as="image" href="/img/${hero.video}.webp" fetchpriority="high">` : `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
+  robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
+  themeColor: themeMeta.themeColor || '#FBF9F6',
+  themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
-  jsonld: ld(salao) + '\n' + ld(faqLd),
+  jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
   icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
-  urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
+  urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
-  heroImg: img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
-  heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
+  heroImg: hero.video
+    ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de clientes no salão Belivê: cabelo, maquiagem e atendimento"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
+    : img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
+  heroExtra: hero.video ? '' : '<figure class="arch arch-b">' + img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }) + '</figure>',
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
-  lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos,
+  lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
-  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
-  logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
+  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
+  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
 // logo.webp is niet in het manifest: voeg toe als het ontbreekt
 function render(tpl) {
+  if (!LOJA) tpl = tpl.replace(/<!-- 4\. PRODUTOS -->[\s\S]*?<\/section>\s*/, '');
   const out = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in ctx)) throw new Error('Onbekende plek in template: ' + m);
     return ctx[k];
@@ -273,17 +303,66 @@ function render(tpl) {
   return out;
 }
 
+/* ---------- pagina /mechas (alles uit conteudo.js) ---------- */
+const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
+const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
+const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e agende online.`;
+const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
+  `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
+const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
+Object.assign(ctx, {
+  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Espaço Belivê`),
+  mechasDescricao: esc(mechasDesc),
+  mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+  mechasFotos,
+  mechasFaq: mechasFaq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n'),
+  mechasWhats: esc(wa('Olá! Vi a página de mechas no site e gostaria de agendar uma avaliação.')),
+  mechasJsonld: ld({ '@context': 'https://schema.org', '@type': 'Service', '@id': site + '/mechas#servico', name: 'Mechas', serviceType: 'Mechas e loiros', url: site + '/mechas',
+    provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Mechas', itemListElement: mechas.map(offerOf) } })
+});
+
 /* ---------- privacy-pagina ---------- */
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
+
+/* ---------- medição do Google Ads (só com config.medicao.googleAds) ---------- */
+const M = C.medicao || {};
+const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
+const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
+  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
+const privacidade = !M.googleAds ? priv : priv
+  .replace(/<li><b>Cookies e medição de acessos\.<\/b>[^\n]*<\/li>/, m => m.replace('Este site não usa cookies de análise nem de publicidade. ', '') +
+    '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' +
+    (M.analytics ? '\n<li><b>Estatísticas de visitas (Google Analytics).</b> Somente se você aceitar, o site usa cookies do Google para contar visitas, ver quais páginas e botões são usados e de onde vêm os visitantes. O Google recebe informações do aparelho, do navegador e da navegação no site. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' : ''))
+  .replace('Google (mapa)', M.analytics ? 'Google (mapa, medição de anúncios e estatísticas)' : 'Google (mapa e medição de anúncios)');
+if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Error('privacidade.html mudou: o texto sobre a medição não foi inserido.');
 
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
+fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
+fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
+/* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
+fs.writeFileSync(path.join(dist, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+`);
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
+if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.rmSync(path.join(dist, 'img', 'manifest.json'));
 for (const f of ['logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
@@ -292,6 +371,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   `  <url><loc>${site}/</loc><lastmod>${hoje}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
+  `  <url><loc>${site}/mechas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n` +
   `  <url><loc>${site}/privacidade</loc><lastmod>${hoje}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 

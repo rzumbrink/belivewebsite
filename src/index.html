@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{seoTitulo}}</title>
+<meta name="google-site-verification" content="3c0fuBduHmjlI8NjIkQP17TfyBcOb3lex_5Htn6u7eg">
 <meta name="description" content="{{seoDescricao}}">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#FBF9F6">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="{{themeColor}}">
 <meta name="geo.region" content="BR-CE">
 <meta name="geo.placename" content="Caucaia">
 <link rel="canonical" href="{{site}}/">
@@ -20,7 +21,7 @@
 <meta property="og:image" content="{{site}}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo da Belivê – Espaço de Beleza e cliente com cabelo loiro iluminado">
+<meta property="og:image:alt" content="Logo do Espaço Belivê e cliente com cabelo loiro iluminado">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -28,6 +29,7 @@
 <link rel="preload" href="/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{preloadHero}}
+{{themeHead}}
 <link rel="stylesheet" href="/belive.css?v={{cssHash}}">
 <script>document.documentElement.classList.add('js')</script>
 {{jsonld}}
@@ -71,7 +73,7 @@
     </div>
     <div class="hero-v">
       <figure class="arch arch-a">{{heroImg}}</figure>
-      <figure class="arch arch-b">{{heroImg2}}</figure>
+      {{heroExtra}}
       <p class="stamp">Aberto desde<br><b>{{inauguracao}}</b></p>
     </div>
   </div>
@@ -97,7 +99,7 @@
 <!-- 3. FOTOS -->
 <section class="sec sand" id="fotos" aria-labelledby="h-fotos">
   <div class="wrap">
-    <header class="head"><p class="kicker">Galeria</p><h2 id="h-fotos">Fotos de cabelo, unhas e maquiagem</h2><p>Trabalhos feitos na Belivê e um pouco do nosso espaço.</p></header>
+    <header class="head"><p class="kicker">Galeria</p><h2 id="h-fotos">Fotos dos nossos serviços</h2><p>Trabalhos feitos na Belivê e um pouco do nosso espaço.</p></header>
     <div class="chips" role="group" aria-label="Filtrar fotos" data-filtro="fotos">{{galeriaFiltros}}</div>
     <div class="gal" id="galeria">{{galeria}}</div>
     <p class="center ig"><a class="btn btn-line" href="{{instagram}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Mais no Instagram {{instagramUser}}</a></p>
@@ -110,7 +112,15 @@
     <header class="head"><p class="kicker">Loja</p><h2 id="h-produtos">Produtos</h2><p>{{lojaMensagem}}</p></header>
     <p class="aviso"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>{{lojaAviso}}</p>
     <div class="chips" role="group" aria-label="Filtrar produtos" data-filtro="produtos">{{produtoFiltros}}</div>
-    <div class="prods" id="lista-produtos">{{produtos}}</div>
+    <form class="busca" role="search" data-busca onsubmit="return false">
+      <label class="sr" for="busca-produtos">Buscar produto ou marca</label>
+      <svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg>
+      <input type="search" id="busca-produtos" name="q" placeholder="Buscar produto ou marca" autocomplete="off" enterkeyhint="search">
+    </form>
+    <p class="busca-n" aria-live="polite" data-busca-n></p>
+    <div class="prods" id="lista-produtos" data-total="{{produtosTotal}}">{{produtos}}</div>
+    <p class="busca-vazio" data-busca-vazio hidden>Nenhum produto encontrado. <a href="{{urlWhats}}" target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>: talvez tenhamos o que você procura.</p>
+    <p class="center"><button type="button" class="btn btn-line" data-mais hidden>Ver mais produtos</button></p>
   </div>
 </section>
 
@@ -136,7 +146,7 @@
 <!-- 8. LOCALIZAÇÃO -->
 <section class="sec sand" id="localizacao" aria-labelledby="h-loc">
   <div class="wrap">
-    <header class="head"><p class="kicker">Venha nos visitar</p><h2 id="h-loc">Salão no Padre Romualdo, Caucaia</h2></header>
+    <header class="head"><p class="kicker">Venha nos visitar</p><h2 id="h-loc">Salão no Itambé, Caucaia</h2></header>
     <div class="loc">
       <div class="loc-i">
         <address>
@@ -144,23 +154,25 @@
           {{endereco}} – {{bairro}}<br>
           {{cidade}} – {{uf}}, {{cep}}
         </address>
+        <p class="loc-c"><a href="{{urlWhats}}" target="_blank" rel="noopener">WhatsApp {{telefone}}</a> · <a href="{{instagram}}" target="_blank" rel="noopener">{{instagramUser}}</a></p>
         <div class="btns">
           <a class="btn btn-solid" href="{{urlRota}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
           <a class="btn btn-line" href="{{urlWaze}}" target="_blank" rel="noopener">Abrir no Waze</a>
         </div>
+      </div>
+      <div class="loc-m">
+        <div class="map">
+          <iframe src="{{urlEmbed}}" title="Mapa com a localização da Belivê" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="note-l"><a href="{{urlMaps}}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+      </div>
+      <div class="loc-h">
         <h3 class="h3">Horário de funcionamento</h3>
         <p class="status" data-status-box><span class="dot" aria-hidden="true"></span><span data-status>{{horarioTexto}}</span></p>
         <table class="hours"><caption class="sr">Horário de funcionamento por dia da semana</caption><tbody>{{horarios}}</tbody></table>
         <p class="special" data-especiais hidden></p>
         <p class="note-l">{{atendimento}}. Para serviços mais longos, como mechas e coloração, recomendamos agendar.</p>
         <p class="note-l"><b>Pagamento:</b> {{pagamento}}.</p>
-      </div>
-      <div class="loc-m">
-        <div class="map" data-map="{{urlEmbed}}" data-titulo="Mapa com a localização da Belivê">
-          {{mapaImg}}
-          <button class="btn btn-solid map-btn" type="button">Carregar mapa interativo</button>
-        </div>
-        <p class="note-l"><a href="{{urlMaps}}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
       </div>
     </div>
     <div class="faq">
@@ -178,7 +190,7 @@
     <div>
       <p class="foot-h">Contato</p>
       <p>{{endereco}} – {{bairro}}<br>{{cidade}} – {{uf}}, {{cep}}</p>
-      <p><a href="{{urlWhats}}" target="_blank" rel="noopener">WhatsApp {{telefone}}</a><br><a href="{{instagram}}" target="_blank" rel="noopener">Instagram {{instagramUser}}</a></p>
+      <p class="foot-ic"><a href="{{urlWhats}}" target="_blank" rel="noopener" aria-label="WhatsApp {{telefone}}" title="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a><a href="{{urlTel}}" aria-label="Ligar {{telefone}}" title="Ligar"><svg class="ic" aria-hidden="true"><use href="#i-telefone"/></svg></a><a href="{{instagram}}" target="_blank" rel="noopener" aria-label="Instagram {{instagramUser}}" title="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></p>
     </div>
     <div>
       <p class="foot-h">Horário</p>

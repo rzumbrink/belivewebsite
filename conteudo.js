@@ -12,8 +12,8 @@ window.BELIVE = {
 
   /* ---------- Dados gerais ---------- */
   config: {
-    site: 'https://belivewebsite.vercel.app',        // PREENCHER quando tiver o domínio próprio (sem barra no final)
-    nome: 'Belivê – Espaço de Beleza',
+    site: 'https://espacobelive.com.br',               // domínio próprio (sem barra no final)
+    nome: 'Espaço Belivê',
     razaoSocial: 'Espaço Belivê',
     cnpj: '53.852.169/0001-36',
     whatsapp: '5585998184831',                       // DDI + DDD + número, só dígitos
@@ -25,8 +25,12 @@ window.BELIVE = {
        Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
+    /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
+       googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
+    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C', analytics: 'G-7J92W9STJN' },
+
     endereco: 'R. João Forte, 589',
-    bairro: 'Padre Romualdo',
+    bairro: 'Itambé',
     cidade: 'Caucaia',
     uf: 'CE',
     cep: '61602-275',
@@ -42,19 +46,20 @@ window.BELIVE = {
     /* Horário (0 = domingo … 6 = sábado): [abre, fecha] em horas. Dia ausente = fechado. */
     horarios: { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
     /* Datas especiais (AAAA-MM-DD): [abre, fecha] ou null = fechado. */
-    excecoes: { '2026-12-20': [9, 16], '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
+    excecoes: { '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
   },
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
-    titulo: 'Salão de beleza em Caucaia – Padre Romualdo | Belivê',
-    descricao: 'Salão de beleza em Caucaia (CE), no Padre Romualdo: cabelo, mechas, manicure, sobrancelhas, maquiagem e depilação. Seg a sáb, 9h às 19h. Agende online.'
+    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Espaço Belivê',
+    descricao: 'Mechas, corte, unhas, sobrancelhas e maquiagem em Caucaia. Seg a sáb, 9h às 19h. Veja os preços e agende online.'
   },
 
   /* ---------- Início ---------- */
   hero: {
+    video: 'hero-video-6',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
-    texto: 'Cabelo, unhas, sobrancelhas, maquiagem e depilação no Padre Romualdo, em Caucaia. Escolha o serviço e o horário e agende online.',
+    texto: 'Salão de beleza em Itambé, próximo ao Padre Romualdo, em Caucaia – CE. Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação. Agende online ou venha direto.',
     foto: 'mechas-ondas',
     fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
     foto2: 'cachos-luzes',
@@ -62,7 +67,7 @@ window.BELIVE = {
   },
 
   /* ---------- Serviços (cartões). "tab" = categoria da tabela de preços abaixo ---------- */
-  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Padre Romualdo, em Caucaia. Veja os valores abaixo e agende online.',
+  servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Itambé, em Caucaia. Veja os valores abaixo e agende online.',
   servicos: [
     { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
       texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
@@ -88,7 +93,7 @@ window.BELIVE = {
       ['Lavagem especial','R$ 40'],['Lavagem terapêutica','R$ 60'],['Hidratação','A R$ 80'],['Nutrição','A R$ 70'],['Nutri infusion extreme / intense','R$ 150'],
       ['Reconstrução','A R$ 150'],['Botox capilar','A R$ 150','3h'],['Terapia com algas','A R$ 160'],['Acidificação','A R$ 100'],['Dark oil Sebastian','A R$ 120'],
       ['Coloração base','R$ 60','2h'],['Coloração raiz','R$ 160'],['Retoque de raiz','A R$ 120'],['Coloração global','A R$ 320','3h'],['Cobertura de base','A R$ 200','2h'],
-      ['Color shine','R$ 150'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
+      ['Color shine','R$ 150'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450','5h'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
       ['Decapagem com acidificação','A R$ 350','3h'],['Teste de mechas','R$ 20'],['Nagô','R$ 250','2h'],['Tererê','R$ 60'],['Penteado','R$ 120','2h'],['Tratamento Kids','R$ 60']
     ],
     'Mãos e pés': [
@@ -129,15 +134,24 @@ window.BELIVE = {
     { id: 'espaco', nome: 'O salão' }
   ],
   galeria: [
-    { foto: 'mechas-ondas', grupo: 'cabelo', legenda: 'Mechas e ondas', alt: 'Cabelo loiro iluminado e ondulado' },
+    { foto: 'mechas-ondas', destaque: true, grupo: 'cabelo', legenda: 'Mechas e ondas', alt: 'Cabelo loiro iluminado e ondulado' },
     { foto: 'cachos-luzes', grupo: 'cabelo', legenda: 'Cachos com luzes', alt: 'Cabelo cacheado com luzes douradas' },
     { foto: 'liso-longo', grupo: 'cabelo', legenda: 'Liso longo', alt: 'Cabelo preto, liso e longo, com franja lateral' },
     { foto: 'castanho-luzes', grupo: 'cabelo', legenda: 'Castanho com luzes', alt: 'Cabelo castanho longo com luzes caramelo e ondas' },
     { foto: 'camadas-luzes', grupo: 'cabelo', legenda: 'Camadas e luzes', alt: 'Cabelo médio em camadas com luzes claras' },
     { foto: 'trab-cabelo', grupo: 'cabelo', legenda: 'Mechas', alt: 'Cabelo loiro iluminado com ondas' },
-    { foto: 'trab-make', grupo: 'maquiagem', legenda: 'Maquiagem social', alt: 'Maquiagem com olho esfumado' },
+    { foto: 'cabelo-loiro-ondas', grupo: 'cabelo', legenda: 'Loiro iluminado', alt: 'Cabelo loiro longo com ondas soltas' },
+    { foto: 'cabelo-loiro-volume', grupo: 'cabelo', legenda: 'Loiro com volume', alt: 'Cabelo loiro com ondas volumosas' },
+    { foto: 'cabelo-mel-franja', grupo: 'cabelo', legenda: 'Mel com franja cortina', alt: 'Cabelo longo em tons de mel com franja cortina' },
+    { foto: 'cabelo-liso-medio', grupo: 'cabelo', legenda: 'Liso médio', alt: 'Cabelo castanho liso e médio, com as pontas mais longas na frente' },
+    { foto: 'cabelo-castanho-mel', grupo: 'cabelo', legenda: 'Castanho com mechas mel', alt: 'Cabelo castanho longo ondulado com mechas cor de mel' },
+    { foto: 'trab-make', destaque: true, grupo: 'maquiagem', legenda: 'Maquiagem social', alt: 'Maquiagem com olho esfumado' },
     { foto: 'trab-penteado', grupo: 'maquiagem', legenda: 'Penteado', alt: 'Penteado preso com mechas soltas' },
-    { foto: 'trab-unhas', grupo: 'unhas', legenda: 'Unhas – antes e depois', alt: 'Unhas antes e depois da esmaltação' },
+    { foto: 'make-olho-marrom', grupo: 'maquiagem', legenda: 'Maquiagem em tons terrosos', alt: 'Maquiagem com sombra marrom, delineado e gloss nos lábios' },
+    { foto: 'make-penteado-preso', grupo: 'maquiagem', legenda: 'Maquiagem e penteado', alt: 'Penteado preso com mechas onduladas e maquiagem em tons neutros' },
+    { foto: 'make-detalhe', grupo: 'maquiagem', legenda: 'Detalhe do olhar', alt: 'Close de maquiagem com delineado, cílios e gloss' },
+    { foto: 'make-vestido-vermelho', grupo: 'maquiagem', legenda: 'Produção para festa', alt: 'Maquiagem e penteado semipreso com cachos, vestido vermelho' },
+    { foto: 'trab-unhas', destaque: true, grupo: 'unhas', legenda: 'Unhas – antes e depois', alt: 'Unhas antes e depois da esmaltação' },
     { foto: 'trab-sobrancelha', grupo: 'sobrancelhas', legenda: 'Brow e lash lifting', alt: 'Sobrancelhas e cílios após brow e lash lifting' },
     { foto: 'brow-antes-depois', grupo: 'sobrancelhas', legenda: 'Design de sobrancelhas – antes e depois', alt: 'Sobrancelhas antes e depois do design' },
     { foto: 'lash-lifting-antes-depois', grupo: 'sobrancelhas', legenda: 'Lash lifting – antes e depois', alt: 'Cílios antes e depois do lash lifting' },
@@ -148,18 +162,19 @@ window.BELIVE = {
     { foto: 'hidragloss-rosa', grupo: 'estetica', legenda: 'Hidragloss (lábios)', alt: 'Lábios hidratados durante o hidragloss' },
     { foto: 'axila-antes-depois-2', grupo: 'depilacao', legenda: 'Depilação de axilas', alt: 'Axila antes e depois da depilação com cera' },
     { foto: 'massagem-vela', grupo: 'depilacao', legenda: 'Massagem relaxante', alt: 'Massagem na perna com óleo de uma vela de massagem' },
-    { foto: 'salao-logo', grupo: 'espaco', legenda: 'Nosso salão', alt: 'Parede com o logo Belivê iluminado' },
-    { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeiras de corte' },
-    { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Lavatórios e produtos profissionais' },
+    { foto: 'salao-logo', destaque: true, grupo: 'espaco', legenda: 'Nosso salão', alt: 'Logo Belivê em um grande círculo iluminado na parede, ao lado de duas cadeiras' },
+    { foto: 'cadeiras', grupo: 'espaco', legenda: 'Área de cabelo', alt: 'Cadeira de corte preta com detalhe em madeira, em frente ao espelho do salão' },
+    { foto: 'lavatorios', grupo: 'espaco', legenda: 'Lavatórios', alt: 'Dois lavatórios com cadeiras pretas e estante de madeira com produtos profissionais' },
     { foto: 'unhas', grupo: 'espaco', legenda: 'Espaço de unhas', alt: 'Mesa de manicure com esmaltes' },
-    { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos' },
-    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas às clientes' }
+    { foto: 'salao', grupo: 'espaco', legenda: 'Ambiente', alt: 'Vista do salão com espelhos grandes, cadeiras e luz de LED no teto' },
+    { foto: 'cafe', grupo: 'espaco', legenda: 'Um mimo para você', alt: 'Bebidas servidas em uma bandeja diante do logo Belivê' }
   ],
 
   /* ---------- Produtos (loja de retirada) ----------
      Formato: [nome, marca, categoria, preço, 'foto:arquivo', [variações opcionais]]
      Só aparecem produtos com 'foto:...' (regra do site). Os sem foto ficam aqui, prontos para quando houver foto. */
   lojaConfig: {
+    ativa: false,   // false = seção "Produtos" fica fora do site (os dados abaixo ficam guardados). Troque para true para mostrar de novo.
     aviso: 'Retirada no salão, de segunda a sábado, das 9h às 19h. Não fazemos entrega.',
     mensagem: 'Reserve pelo WhatsApp e retire quando quiser.'
   },
@@ -252,18 +267,21 @@ window.BELIVE = {
     ['Banho de Lua', 'WU', 'Corpo e outros', 55, 'pote']
   ],
 
-  /* ---------- Equipe (foto: nome-base em img/, ou vazio) ---------- */
+  /* ---------- Equipe ----------
+     foto: '' (vazio) = fundo elegante com a inicial do nome.
+     foto: 'nome'     = foto img/nome-*.webp (rode scripts/fotos.py antes). Ver README, seção "Fotos da equipe". */
   equipe: [
     { nome: 'Regi', funcao: 'Cabelo', foto: '' },
-    { nome: 'Naty', funcao: 'Hair colorist', foto: 'naty', insta: 'naty_brota' },
-    { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: 'mikael', insta: '_mikaelmedeirosbeauty' },
-    { nome: 'John', funcao: 'Cabelo', foto: 'john' },
-    { nome: 'Ariadina', funcao: 'Maquiagem', foto: 'ariadina', insta: 'ariadinamakeup__' },
-    { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: 'deborah' },
-    { nome: 'Daniele', funcao: 'Manicure', foto: 'daniele' },
-    { nome: 'Thais', funcao: 'Manicure', foto: 'thais' },
-    { nome: 'Dora', funcao: 'Manicure', foto: 'dora' },
-    { nome: 'Lidia', funcao: 'Manicure', foto: 'lidia' },
+    { nome: 'Naty', funcao: 'Hair colorist', foto: '', insta: 'naty_brota' },
+    { nome: 'Mikael', funcao: 'Cabelo e beleza', foto: '', insta: '_mikaelmedeirosbeauty' },
+    { nome: 'John', funcao: 'Cabelo', foto: '' },
+    { nome: 'Ariadina', funcao: 'Maquiagem', foto: '', insta: 'ariadinamakeup__' },
+    { nome: 'Deborah', funcao: 'Estética, sobrancelhas e cílios', foto: '' },
+    { nome: 'Daniele', funcao: 'Manicure', foto: '' },
+    { nome: 'Thais', funcao: 'Manicure', foto: '' },
+    { nome: 'Milena', funcao: 'Manicure', foto: '' },
+    { nome: 'Dora', funcao: 'Manicure', foto: '' },
+    { nome: 'Lidia', funcao: 'Manicure', foto: '' },
     { nome: 'Mariana', funcao: 'Recepção', foto: '' }
   ],
 
@@ -271,11 +289,11 @@ window.BELIVE = {
   vagas: {
     ativo: true,
     titulo: 'Estamos contratando',
-    texto: 'Procuramos manicure e cabeleireiro(a) especialista em mechas. Trabalho por comissão, em um salão novo. Envie seu portfólio pelo WhatsApp.',
+    texto: 'Procuramos cabeleireiro(a) especialista em mechas. Trabalho por comissão. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
     mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-manicure',
-    imagemAlt: 'Cartaz da vaga para manicure na Belivê'
+    imagem: 'vaga-cabeleireiro-itambe',
+    imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
   },
 
   /* ---------- Avaliações: só reais. A nota abaixo vem do Google; apague "nota" se não quiser mostrá-la. ---------- */
@@ -295,25 +313,25 @@ window.BELIVE = {
     { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
-    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
-    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Padre Romualdo (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
-    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
-    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Padre Romualdo. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
-    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Padre Romualdo. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. Nos feriados de fim de ano: 25/12 e 01/01 fechado; 20/12 e 27/12 das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
+    { p: "Onde fazer mechas em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). Fazemos mechas brunette glow (a partir de R$ 450), softglow (a partir de R$ 600) e blond protect (a partir de R$ 700), além de tonalização e tratamentos para cabelo com mechas. O teste de mechas custa R$ 20." },
+    { p: "Onde fazer corte e escova em Caucaia?", r: "Na Belivê, no Itambé (R. João Forte, 589). O corte com lavagem custa R$ 80, o corte com finalização R$ 150 e a escova a partir de R$ 50. Também fazemos hidratação, nutrição, reconstrução e botox capilar." },
+    { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Itambé. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
+    { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Itambé. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
+    { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Itambé. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
+    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. No fim de ano: 25/12 e 01/01 fechado; no domingo 27/12, das 9h às 16h. Confira sempre o horário atualizado aqui no site." },
     { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
-    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Padre Romualdo. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
-    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Padre Romualdo. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
-    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Padre Romualdo, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
+    { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Itambé. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
+    { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Itambé. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
+    { p: "Onde fica a Belivê?", r: "Na R. João Forte, 589, no bairro Itambé, em Caucaia (CE), CEP 61602-275. Temos estacionamento grátis para clientes." },
     { p: "Vocês fazem teste de mechas?", r: "Sim. O teste de mechas custa R$ 20 e mostra como o seu cabelo reage antes do procedimento completo." },
     { p: "Quais formas de pagamento vocês aceitam?", r: "PIX, cartões de crédito e débito, dinheiro e vale-presente." },
-    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Padre Romualdo, Caucaia." },
+    { p: "Tem estacionamento?", r: "Sim, estacionamento grátis para clientes. Estamos na R. João Forte, 589 – Itambé, Caucaia." },
     { p: "Vocês atendem crianças?", r: "Sim. Temos esmaltação infantil e tratamento capilar kids." },
     { p: "Vocês atendem a domicílio?", r: "Sim, para maquiagem social, penteado e babyliss. Consulte a disponibilidade pelo WhatsApp." },
     { p: "Fazem maquiagem e penteado para noivas e eventos?", r: "Sim. Fazemos maquiagem de noiva, maquiagem social com ou sem cílios, maquiagem artística e penteados. Para casamentos e formaturas, agende com antecedência." },
-    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja." },
+    { p: "Quais produtos vocês usam?", r: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU. Muitos deles você também encontra na nossa loja.", rSemLoja: "Trabalhamos com marcas profissionais como Wella, Sebastian, London, Truss e WU." },
     { p: "E se eu me atrasar ou precisar cancelar?", r: "Avise o quanto antes pelo WhatsApp, assim podemos remarcar e liberar o horário para outra cliente." },
-    { p: "Vocês entregam os produtos da loja?", r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
+    { p: "Vocês entregam os produtos da loja?", loja: true, r: "Por enquanto, não. Os produtos da loja são retirados aqui no salão, de segunda a sábado, das 9h às 19h. Reserve pelo WhatsApp e retire quando quiser." },
     { p: "Vocês têm vale-presente?", r: "Sim! O vale-presente é uma ótima opção para aniversários e datas especiais. Peça pelo WhatsApp." }
   ]
 };
