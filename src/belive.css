@@ -8,7 +8,7 @@
 
 :root{
   --bg:#FBF9F6; --paper:#fff; --sand:#F3EEE8; --line:#E7E0D8;
-  --ink:#4A423D; --ink-2:#6B6159; --taupe:#A89580; --blush:#EFE5DA;
+  --ink:#4A423D; --ink-2:#6B6159; --taupe:#A89580; --taupe-ui:#86725E; --blush:#EFE5DA;
   --ok:#2F6B47; --off:#8A5A4A;
   --serif:'Gilda Display',Georgia,'Times New Roman',serif;
   --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -54,7 +54,7 @@ h1,h2,h3,.brand-n{font-family:var(--serif);font-weight:400;letter-spacing:-.005e
 /* ---------- cabeçalho ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(251,249,246,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;height:var(--hdr)}
-.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1;text-decoration:none;margin-right:auto}
 .brand-n{font-size:28px;letter-spacing:.04em;text-transform:uppercase}
 .brand-s{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;margin-top:3px;color:var(--ink-2)}
 .bar-cta{display:none}
@@ -95,7 +95,7 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px
 .cta .btn{flex:1 1 170px}
 .facts{display:grid;gap:14px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
 .facts li{display:flex;gap:12px;align-items:flex-start}
-.facts .ic{margin-top:3px;color:var(--taupe)}
+.facts .ic{margin-top:3px;color:var(--taupe-ui)}
 .facts span{display:flex;flex-direction:column;line-height:1.4}
 .facts b{font-weight:500;font-size:15px}
 .facts small{font-size:13.5px;color:var(--ink-2)}
@@ -225,7 +225,7 @@ address{font-size:18px;line-height:1.5}
 .loc-h{width:100%;max-width:440px;margin:0 auto}
 .loc-h .status{justify-content:center}
 .status{display:flex;align-items:center;gap:10px;font-weight:500;margin:-6px 0 14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--taupe)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--taupe-ui)}
 .status.open .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(47,107,71,.16)}
 .status.open{color:var(--ok)}
 .status.closed .dot{background:var(--off)}
@@ -351,6 +351,9 @@ html:not(.js) .map-btn{display:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 @media print{.top,.mbar,#lb{display:none}}
+
+/* tapdoel (min. 44px) */
+.note-l a{display:inline-flex;align-items:center;min-height:44px}
 
 /* ---------- agendar pelo WhatsApp na tabela de preços ---------- */
 .wa-row{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -6px -8px 0;border-radius:50%;color:var(--ink)}

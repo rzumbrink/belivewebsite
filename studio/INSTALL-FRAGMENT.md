@@ -1,0 +1,2 @@
+# Studio importfragment (alleen na handmatige review)
+Voeg aan bestaande CLAUDE.md in een lokale goedgekeurde werkbranch toe: `@studio/CLAUDE-STUDIO.md` (zorg dat het bestand bestaat). Lees alle strengere bestaande regels; dit fragment vervangt niets. Beoordeel bij Belivê de wijzigingen met Helena; gebruik het register voor bestaande rollen. Herstart Claude Code indien bestanden niet zichtbaar zijn.

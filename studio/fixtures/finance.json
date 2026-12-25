@@ -1,0 +1,24 @@
+{
+  "fictional": true,
+  "month": "2027-01",
+  "payments": [
+    {
+      "id": "demo-1",
+      "currency": "BRL",
+      "amount_cents": 10000,
+      "paid_cents": 10000
+    },
+    {
+      "id": "demo-2",
+      "currency": "BRL",
+      "amount_cents": 15000,
+      "paid_cents": 0
+    },
+    {
+      "id": "demo-3",
+      "currency": "EUR",
+      "amount_cents": 4200,
+      "paid_cents": 0
+    }
+  ]
+}
