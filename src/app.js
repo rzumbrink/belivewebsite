@@ -59,21 +59,25 @@
     var contador = $('[data-service-count]', busca), resultados = $('[data-service-results]', busca);
     var vazio = $('[data-service-empty]', busca);
     var normalizar = function (txt) {
-      return txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      return txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     };
     var aliases = {
       'maos e pes': 'manicure pedicure unhas',
-      'sobrancelha & cilios': 'sobrancelhas cílios',
+      'sobrancelha cilios': 'sobrancelhas sombrancelhas cílios',
       'estetica facial': 'rosto pele',
       'maquiagem': 'make maquiagem'
     };
+    var sinonimos = { mechas: 'luzes' }; /* palavra no nome do serviço → como as clientes também procuram */
     var linhas = $$('.panel .plist li', catalogo).map(function (linha) {
       var categoria = $('h4', linha.closest('.panel')).textContent.trim();
-      var nome = $('.pn', linha).textContent.trim();
+      var dur = $('.pn em', linha), duracao = dur ? dur.textContent.trim() : '';
+      var nome = $('.pn', linha).firstChild.textContent.trim();
+      var extra = normalizar(nome).split(' ').map(function (w) { return sinonimos[w] || ''; }).join(' ');
       var preco = $('.pv', linha).textContent.replace(/\s+/g, ' ').trim();
       var link = $('.wa-row', linha);
-      return { categoria: categoria, nome: nome, preco: preco, href: link.href,
-        label: link.getAttribute('aria-label'), busca: normalizar(categoria + ' ' + nome + ' ' + (aliases[normalizar(categoria)] || '')) };
+      return { categoria: categoria, nome: nome, duracao: duracao, preco: preco, href: link.href,
+        label: link.getAttribute('aria-label'), busca: ' ' + normalizar(categoria + ' ' + nome + ' ' + extra + ' ' + (aliases[normalizar(categoria)] || '')) + ' ',
+        palavrasNome: ' ' + normalizar(nome) + ' ' };
     });
     function desenhar() {
       var consulta = normalizar(campo.value), termos = consulta.split(/\s+/).filter(Boolean);
@@ -84,8 +88,14 @@
       contador.textContent = '';
       vazio.hidden = true;
       if (!ativo) return;
+      /* início de palavra; termos curtos (pé, mão, gel) usam a palavra inteira quando ela existe num nome */
+      var padroes = termos.map(function (t) {
+        var inteira = ' ' + t + ' ';
+        var exata = t.length <= 3 && linhas.some(function (s) { return s.palavrasNome.indexOf(inteira) !== -1; });
+        return { campo: exata ? 'palavrasNome' : 'busca', texto: exata ? inteira : ' ' + t };
+      });
       var encontrados = linhas.filter(function (s) {
-        return termos.every(function (t) { return s.busca.indexOf(t) !== -1; });
+        return padroes.every(function (p) { return s[p.campo].indexOf(p.texto) !== -1; });
       });
       contador.textContent = encontrados.length + (encontrados.length === 1 ? ' serviço encontrado' : ' serviços encontrados');
       vazio.hidden = encontrados.length !== 0;
@@ -93,7 +103,7 @@
         var li = document.createElement('li'), detalhes = document.createElement('div');
         var cat = document.createElement('small'), nome = document.createElement('strong');
         var preco = document.createElement('span'), acao = document.createElement('a');
-        cat.textContent = s.categoria; nome.textContent = s.nome;
+        cat.textContent = s.categoria + (s.duracao ? ' · ' + s.duracao : ''); nome.textContent = s.nome;
         preco.textContent = s.preco; preco.className = 'search-price';
         acao.href = s.href; acao.target = '_blank'; acao.rel = 'noopener';
         acao.className = 'btn btn-line btn-sm'; acao.textContent = 'Agendar';

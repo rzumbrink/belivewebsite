@@ -299,3 +299,11 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
   .hero-v{width:100%;max-width:360px;justify-self:center}
   .hero .arch-a{aspect-ratio:4/4}
 }
+
+/* Cabeçalho entre 900 e 1099px: menu mais compacto para o botão caber na tela. */
+@media(min-width:900px) and (max-width:1099px){
+  .bar{gap:16px}
+  nav#menu{gap:14px}
+  nav#menu a{font-size:11px;letter-spacing:.06em}
+  .bar-cta{padding:0 14px;letter-spacing:.08em;white-space:nowrap}
+}
