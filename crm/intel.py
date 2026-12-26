@@ -129,10 +129,10 @@ def gravar(res):
     acoes = []
     for r in res:
         if r["segmento"] in ("Ativa",) and not r["vip"]: continue
-        if not r["aceita"] or not r["telefone"]: continue
+        if not r["aceita"]: continue
         m = mensagem(r)
         if m: acoes.append(dict(prioridade=r["risco"], cliente=r["cliente"], segmento=r["segmento"], vip="sim" if r["vip"] else "",
-                                dias_sem_vir=r["dias_sem_vir"], valor_anual=r["valor_anual"], mensagem=m,
+                                telefone=r["telefone"] or "ONTBREEKT", dias_sem_vir=r["dias_sem_vir"], valor_anual=r["valor_anual"], mensagem=m,
                                 link_whatsapp=wa_link(r["telefone"], m)))
     with (OUT / "acoes.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(acoes[0].keys())) if acoes else None
