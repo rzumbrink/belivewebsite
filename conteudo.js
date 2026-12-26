@@ -28,7 +28,7 @@ window.BELIVE = {
     /* Pausa temporária do agendamento online. null = normal (nada muda).
        Exemplo: pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp.' }
        Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
-    pausaAgenda: null,
+    pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp para combinar o seu horário.' },
 
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
@@ -328,7 +328,7 @@ window.BELIVE = {
   /* ---------- Perguntas frequentes ---------- */
   faq: [
     { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
-    { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
+    { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831.", rPausa: "A agenda online está pausada até 31/12. Fale com a gente pelo WhatsApp (85) 99818-4831 para combinar o seu horário." },
     { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },

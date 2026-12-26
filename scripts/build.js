@@ -61,6 +61,9 @@ const enderecoCompleto = `${C.endereco}, ${C.bairro}, ${C.cidade} - ${C.uf}, ${C
 const pausa = C.pausaAgenda || null; /* conteudo.js: pausaAgenda → botões de agenda online viram WhatsApp */
 const urlAgendar = (!pausa && C.trinks) || wa(pausa ? 'Olá! Vim pelo site da Belivê e gostaria de saber os horários disponíveis.' : 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
 const agendarTexto = pausa ? 'Fale pelo WhatsApp' : 'Agende online';
+/* Durante a pausa nenhum texto público promete agenda online (descrição, hero, serviços, mechas, FAQ). */
+const semAgenda = t => pausa ? String(t).replace(/agende online/g, 'fale pelo WhatsApp').replace(/Agende online/g, 'Fale pelo WhatsApp') : t;
+if (pausa) { D.seo.descricao = semAgenda(D.seo.descricao); D.hero.texto = semAgenda(D.hero.texto); D.servicosTexto = semAgenda(D.servicosTexto); }
 const urlRota = `https://www.google.com/maps/dir/?api=1&destination=${enc(C.nome + ', ' + enderecoCompleto)}&destination_place_id=${C.placeId}`;
 const urlMaps = `https://www.google.com/maps/search/?api=1&query=${enc(C.nome)}&query_place_id=${C.placeId}`;
 const urlWaze = `https://waze.com/ul?ll=${C.lat},${C.lng}&navigate=yes&zoom=17`;
@@ -193,7 +196,7 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f).map(f => (pausa && f.rPausa) ? { ...f, r: f.rPausa } : f);
 const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
@@ -311,7 +314,7 @@ function render(tpl) {
 /* ---------- pagina /mechas (alles uit conteudo.js) ---------- */
 const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
 const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
-const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e agende online.`;
+const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e ${pausa ? 'fale pelo WhatsApp' : 'agende online'}.`;
 const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
   `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
 const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
@@ -434,7 +437,7 @@ const llms = [
   `- Horário: ${C.horarioTexto}. ${C.atendimento}.`,
   `- WhatsApp: ${C.telefone} (${wa()})`,
   `- Instagram: ${C.instagram}`,
-  C.trinks ? `- Agendamento online (Trinks): ${C.trinks}` : null,
+  C.trinks ? (pausa ? `- Agendamento online (Trinks) pausado: ${pausa.texto || ''}` : `- Agendamento online (Trinks): ${C.trinks}`) : null,
   `- Site: ${site}/`, '',
   '## Serviços e preços', '',
   ...cats.map(c => `### ${c}\n` + D.precos[c].map(([n, v, d]) => `- ${n}: ${precoParse(v).de ? 'a partir de ' : ''}${precoParse(v).texto}${d ? ' (' + d + ')' : ''}`).join('\n') + '\n'),
