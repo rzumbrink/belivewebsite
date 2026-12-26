@@ -161,7 +161,6 @@ window.BELIVE = {
     { foto: 'unhas-vermelho-vivo', grupo: 'unhas', legenda: 'Vermelho vivo', alt: 'Unhas curtas quadradas com esmalte vermelho vivo' },
     { foto: 'unhas-preto', grupo: 'unhas', legenda: 'Preto intenso', alt: 'Unhas curtas com esmalte preto' },
     { foto: 'unhas-dourado', grupo: 'unhas', legenda: 'Dourado', alt: 'Unhas com esmalte dourado metálico' },
-    { foto: 'unhas-natal', grupo: 'unhas', legenda: 'Especial de Natal', alt: 'Unhas vermelhas e nude em frente ao logo Belivê' },
     { foto: 'unhas-vinho', destaque: true, grupo: 'unhas', legenda: 'Esmaltação vinho', alt: 'Unhas quadradas com esmalte vinho brilhante' },
     { foto: 'unhas-perolado', grupo: 'unhas', legenda: 'Esmaltação perolada', alt: 'Unhas curtas com esmalte claro perolado' },
     { foto: 'unhas-ameixa', grupo: 'unhas', legenda: 'Ameixa cintilante', alt: 'Unhas ovais com esmalte ameixa cintilante' },
