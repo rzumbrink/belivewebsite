@@ -51,7 +51,7 @@ window.BELIVE = {
     /* Horário (0 = domingo … 6 = sábado): [abre, fecha] em horas. Dia ausente = fechado. */
     horarios: { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
     /* Datas especiais (AAAA-MM-DD): [abre, fecha] ou null = fechado. */
-    excecoes: { '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null }
+    excecoes: { '2026-12-25': null, '2026-12-27': [9, 16], '2027-01-01': null, '2027-01-02': null, '2027-01-03': null, '2027-01-04': null, '2027-01-05': null, '2027-01-06': null }
   },
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
