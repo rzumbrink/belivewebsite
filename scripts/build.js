@@ -19,7 +19,7 @@ const DEFAULT_THEME = 'a';   // desenho escolhido (Luxury Editorial). THEME=base
 const THEME = process.env.THEME !== undefined ? process.env.THEME.trim() : DEFAULT_THEME;
 const themeDir = THEME && THEME !== 'base' ? path.join(__dirname, '..', 'src', 'themes', THEME) : null;
 if (themeDir && !fs.existsSync(themeDir)) throw new Error('Tema desconhecido: ' + THEME);
-const PREVIEW = THEME !== DEFAULT_THEME;
+const PREVIEW = THEME !== DEFAULT_THEME || process.env.BELIVE_PREVIEW === '1';
 const dist = path.join(root, process.env.OUT || 'dist');
 const themeMeta = themeDir && fs.existsSync(path.join(themeDir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(themeDir, 'meta.json'), 'utf8')) : {};
 const src = path.join(root, 'src');
@@ -60,7 +60,8 @@ const wa = txt => waBase + (txt ? `?text=${enc(txt)}` : '');
 const enderecoCompleto = `${C.endereco}, ${C.bairro}, ${C.cidade} - ${C.uf}, ${C.cep}`;
 const pausa = C.pausaAgenda || null; /* conteudo.js: pausaAgenda → botões de agenda online viram WhatsApp */
 const urlAgendar = (!pausa && C.trinks) || wa(pausa ? 'Olá! Vim pelo site da Belivê e gostaria de saber os horários disponíveis.' : 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
-const agendarTexto = pausa ? 'Fale pelo WhatsApp' : 'Agende online';
+const onlineAtivo = !pausa && !!C.trinks;
+const agendarTexto = onlineAtivo ? 'Agende online' : 'Fale pelo WhatsApp';
 /* Durante a pausa nenhum texto público promete agenda online (descrição, hero, serviços, mechas, FAQ). */
 const semAgenda = t => pausa ? String(t).replace(/agende online/g, 'fale pelo WhatsApp').replace(/Agende online/g, 'Fale pelo WhatsApp') : t;
 if (pausa) { D.seo.descricao = semAgenda(D.seo.descricao); D.hero.texto = semAgenda(D.hero.texto); D.servicosTexto = semAgenda(D.servicosTexto); }
@@ -285,7 +286,11 @@ const ctx = {
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
   jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
-  icones, nav, urlAgendar: esc(urlAgendar), agendarTexto, avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
+  icones, nav, urlAgendar: esc(urlAgendar), agendarTexto,
+  heroAgendarIcon: icon(onlineAtivo ? 'calendario' : 'whatsapp'),
+  heroContato: onlineAtivo ? `<a class="hero-contact" href="${esc(wa('Olá! Vim pelo site da Belivê.'))}" target="_blank" rel="noopener">Prefere conversar? WhatsApp</a>` : '',
+  mobileContato: onlineAtivo ? `<a class="btn btn-line" href="${esc(wa('Olá! Vim pelo site da Belivê.'))}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>` : '<a class="btn btn-line" href="#precos">Ver preços</a>',
+  avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
@@ -335,7 +340,7 @@ Object.assign(ctx, {
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 
 /* ---------- medição do Google Ads (só com config.medicao.googleAds) ---------- */
-const M = C.medicao || {};
+const M = PREVIEW ? {} : (C.medicao || {});
 const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
 const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
   `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);

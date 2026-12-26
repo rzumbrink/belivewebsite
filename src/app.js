@@ -51,6 +51,64 @@
     });
   });
 
+  /* ---------- busca de serviços (dados da tabela, sem APIs) ---------- */
+  (function () {
+    var busca = $('[data-service-search]'), catalogo = $('[data-service-catalog]');
+    if (!busca || !catalogo) return;
+    var campo = $('#buscar-servico', busca), lista = $('[data-service-list]', busca);
+    var contador = $('[data-service-count]', busca), resultados = $('[data-service-results]', busca);
+    var vazio = $('[data-service-empty]', busca);
+    var normalizar = function (txt) {
+      return txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    };
+    var aliases = {
+      'maos e pes': 'manicure pedicure unhas',
+      'sobrancelha & cilios': 'sobrancelhas cílios',
+      'estetica facial': 'rosto pele',
+      'maquiagem': 'make maquiagem'
+    };
+    var linhas = $$('.panel .plist li', catalogo).map(function (linha) {
+      var categoria = $('h4', linha.closest('.panel')).textContent.trim();
+      var nome = $('.pn', linha).textContent.trim();
+      var preco = $('.pv', linha).textContent.replace(/\s+/g, ' ').trim();
+      var link = $('.wa-row', linha);
+      return { categoria: categoria, nome: nome, preco: preco, href: link.href,
+        label: link.getAttribute('aria-label'), busca: normalizar(categoria + ' ' + nome + ' ' + (aliases[normalizar(categoria)] || '')) };
+    });
+    function desenhar() {
+      var consulta = normalizar(campo.value), termos = consulta.split(/\s+/).filter(Boolean);
+      var ativo = consulta.length >= 2;
+      catalogo.hidden = ativo;
+      resultados.hidden = !ativo;
+      lista.replaceChildren();
+      contador.textContent = '';
+      vazio.hidden = true;
+      if (!ativo) return;
+      var encontrados = linhas.filter(function (s) {
+        return termos.every(function (t) { return s.busca.indexOf(t) !== -1; });
+      });
+      contador.textContent = encontrados.length + (encontrados.length === 1 ? ' serviço encontrado' : ' serviços encontrados');
+      vazio.hidden = encontrados.length !== 0;
+      encontrados.forEach(function (s) {
+        var li = document.createElement('li'), detalhes = document.createElement('div');
+        var cat = document.createElement('small'), nome = document.createElement('strong');
+        var preco = document.createElement('span'), acao = document.createElement('a');
+        cat.textContent = s.categoria; nome.textContent = s.nome;
+        preco.textContent = s.preco; preco.className = 'search-price';
+        acao.href = s.href; acao.target = '_blank'; acao.rel = 'noopener';
+        acao.className = 'btn btn-line btn-sm'; acao.textContent = 'Agendar';
+        acao.setAttribute('aria-label', s.label);
+        detalhes.append(cat, nome); li.append(detalhes, preco, acao); lista.append(li);
+      });
+    }
+    busca.hidden = false;
+    campo.addEventListener('input', desenhar);
+    desenhar();
+    $$('[data-tab]').forEach(function (a) {
+      a.addEventListener('click', function () { if (campo.value) { campo.value = ''; desenhar(); } });
+    });
+  })();
+
   /* ---------- filtros (fotos e produtos) ---------- */
   $$('[data-filtro]').forEach(function (grupo) {
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
