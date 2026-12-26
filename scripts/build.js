@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 /* THEME=a|b → desenho alternativo (src/themes/<id>/theme.css [+ theme.js]); vazio = site atual. OUT = pasta de saída. */
@@ -57,7 +58,12 @@ const site = C.site.replace(/\/$/, '');
 const waBase = `https://wa.me/${C.whatsapp}`;
 const wa = txt => waBase + (txt ? `?text=${enc(txt)}` : '');
 const enderecoCompleto = `${C.endereco}, ${C.bairro}, ${C.cidade} - ${C.uf}, ${C.cep}`;
-const urlAgendar = C.trinks || wa('Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
+const pausa = C.pausaAgenda || null; /* conteudo.js: pausaAgenda → botões de agenda online viram WhatsApp */
+const urlAgendar = (!pausa && C.trinks) || wa(pausa ? 'Olá! Vim pelo site da Belivê e gostaria de saber os horários disponíveis.' : 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
+const agendarTexto = pausa ? 'Fale pelo WhatsApp' : 'Agende online';
+/* Durante a pausa nenhum texto público promete agenda online (descrição, hero, serviços, mechas, FAQ). */
+const semAgenda = t => pausa ? String(t).replace(/agende online/g, 'fale pelo WhatsApp').replace(/Agende online/g, 'Fale pelo WhatsApp') : t;
+if (pausa) { D.seo.descricao = semAgenda(D.seo.descricao); D.hero.texto = semAgenda(D.hero.texto); D.servicosTexto = semAgenda(D.servicosTexto); }
 const urlRota = `https://www.google.com/maps/dir/?api=1&destination=${enc(C.nome + ', ' + enderecoCompleto)}&destination_place_id=${C.placeId}`;
 const urlMaps = `https://www.google.com/maps/search/?api=1&query=${enc(C.nome)}&query_place_id=${C.placeId}`;
 const urlWaze = `https://waze.com/ul?ll=${C.lat},${C.lng}&navigate=yes&zoom=17`;
@@ -190,13 +196,15 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f);
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f).map(f => (pausa && f.rPausa) ? { ...f, r: f.rPausa } : f);
 const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
 const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
   .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
   .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">');
+/* páginas de serviço: links reais no rodapé (o menu do topo fica como está) */
+const paginasServico = (D.paginas || []);
 
 /* ---------- ícones (sprite) ---------- */
 const sym = (id, d) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`;
@@ -252,7 +260,7 @@ const salao = {
     '@type': 'OfferCatalog', name: 'Serviços',
     itemListElement: cats.map(c => ({ '@type': 'OfferCatalog', name: c, itemListElement: D.precos[c].map(offerOf) }))
   },
-  potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } }
+  ...(pausa ? {} : { potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } } })
 };
 /* aggregateRating bewust niet in JSON-LD: Google staat zelf-gepubliceerde sterren voor een lokaal bedrijf niet toe. De score blijft zichtbaar op de pagina. */
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItens.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
@@ -276,7 +284,7 @@ const ctx = {
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
   jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
-  icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
+  icones, nav, urlAgendar: esc(urlAgendar), agendarTexto, avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
@@ -306,7 +314,7 @@ function render(tpl) {
 /* ---------- pagina /mechas (alles uit conteudo.js) ---------- */
 const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
 const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
-const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e agende online.`;
+const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e ${pausa ? 'fale pelo WhatsApp' : 'agende online'}.`;
 const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
   `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
 const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
@@ -337,6 +345,41 @@ const privacidade = !M.googleAds ? priv : priv
   .replace('Google (mapa)', M.analytics ? 'Google (mapa, medição de anúncios e estatísticas)' : 'Google (mapa e medição de anúncios)');
 if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Error('privacidade.html mudou: o texto sobre a medição não foi inserido.');
 
+
+/* ---------- páginas de serviço (D.paginas → /<slug>) ---------- */
+const svLinks = [['mechas', 'Mechas'], ...paginasServico.map(pg => [pg.slug, pg.nome])];
+ctx.linksServicos = svLinks.map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
+const servicoTpl = fs.readFileSync(path.join(src, 'servico.html'), 'utf8');
+const servicoPaginas = paginasServico.map(pg => {
+  const lista = (D.precos[pg.categoria] || []).filter(([n]) => !pg.excluir || !new RegExp(pg.excluir, 'i').test(n));
+  if (!lista.length) throw new Error(`Página /${pg.slug}: categoria "${pg.categoria}" sem serviços em conteudo.js`);
+  const mins = lista.map(([, v]) => precoParse(v).num).filter(n => n != null);
+  const url = `${site}/${pg.slug}`;
+  const faqPg = faqItens.filter(f => new RegExp(pg.faq, 'i').test(f.p));
+  const fotos = D.galeria.filter(g => g.grupo === pg.grupoFotos && !(pg.excluir && new RegExp(pg.excluir, 'i').test(`${g.legenda} ${g.alt}`)));
+  const outras = svLinks.filter(([s]) => s !== pg.slug).map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
+  const vars = {
+    svNome: esc(pg.nome), svUrl: url, svH1: esc(`${pg.nome} em ${C.cidade}`), svIntro: esc(pg.intro),
+    svTitulo: esc(`${pg.nome} em ${C.cidade}: preços e fotos | Espaço Belivê`),
+    svDescricao: esc(`${pg.nome} em ${C.cidade}, no ${C.bairro}.${mins.length ? ` Valores a partir de R$ ${Math.min(...mins)}.` : ''} Veja os serviços, fotos e dúvidas. ${pausa ? 'Fale com a gente pelo WhatsApp.' : 'Agende online.'}`),
+    svPrecos: lista.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+    svWhats: esc(wa(`Olá! Vi a página de ${pg.nome.toLowerCase()} no site e gostaria de agendar um horário.`)),
+    svFotos: fotos.length ? `<section class="sec sand"><div class="wrap"><header class="head"><h2>Fotos</h2></header><div class="gal">${fotos.map(g =>
+      `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n')}</div></div></section>` : '',
+    svFaq: faqPg.length ? `<div class="faq"><h2 class="h3">Dúvidas sobre ${esc(pg.nome.toLowerCase())}</h2>${faqPg.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n')}</div>` : '',
+    svOutras: `Outros serviços: ${outras}`,
+    svJsonld: ld({ '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', '@id': url + '#servico', name: pg.nome, url,
+        provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: pg.nome, itemListElement: lista.map(offerOf) } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site + '/' },
+        { '@type': 'ListItem', position: 2, name: pg.nome, item: url }] }
+    ] })
+  };
+  return { pg, html: comMedicao(render(servicoTpl.replace(/\{\{sv(\w+)\}\}/g, (m, k) => { const v = vars['sv' + k]; if (v === undefined) throw new Error('Plek onbekend: ' + m); return v; }))) };
+});
+
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
@@ -344,6 +387,7 @@ fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSyn
 fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
+for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), html);
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
 /* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
 fs.writeFileSync(path.join(dist, '_headers'), `/*
@@ -367,12 +411,23 @@ for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, 
 fs.rmSync(path.join(dist, 'img', 'manifest.json'));
 for (const f of ['logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
 
-const hoje = new Date().toISOString().slice(0, 10);
+/* lastmod = data do último commit que mudou os arquivos-fonte da página (não a data do build). Sem git: sem lastmod. */
+const ultimaMudanca = arquivos => {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...arquivos], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return out || null;
+  } catch (e) { return null; }
+};
+const base = ['conteudo.js', 'scripts/build.js', 'src/belive.css', 'src/app.js'];
+const paginasSitemap = [
+  { loc: '/', fontes: [...base, 'src/index.html'] },
+  { loc: '/mechas', fontes: [...base, 'src/mechas.html'] },
+  ...paginasServico.map(pg => ({ loc: '/' + pg.slug, fontes: [...base, 'src/servico.html'] })),
+  { loc: '/privacidade', fontes: ['src/privacidade.html'] }
+];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  `  <url><loc>${site}/</loc><lastmod>${hoje}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
-  `  <url><loc>${site}/mechas</loc><lastmod>${hoje}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n` +
-  `  <url><loc>${site}/privacidade</loc><lastmod>${hoje}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n`);
+  paginasSitemap.map(({ loc, fontes }) => { const d = ultimaMudanca(fontes); return `  <url><loc>${site}${loc === '/' ? '/' : loc}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 
 /* llms.txt: resumo para buscadores com IA, gerado do mesmo conteúdo */
@@ -383,7 +438,7 @@ const llms = [
   `- Horário: ${C.horarioTexto}. ${C.atendimento}.`,
   `- WhatsApp: ${C.telefone} (${wa()})`,
   `- Instagram: ${C.instagram}`,
-  C.trinks ? `- Agendamento online (Trinks): ${C.trinks}` : null,
+  C.trinks ? (pausa ? `- Agendamento online (Trinks) pausado: ${pausa.texto || ''}` : `- Agendamento online (Trinks): ${C.trinks}`) : null,
   `- Site: ${site}/`, '',
   '## Serviços e preços', '',
   ...cats.map(c => `### ${c}\n` + D.precos[c].map(([n, v, d]) => `- ${n}: ${precoParse(v).de ? 'a partir de ' : ''}${precoParse(v).texto}${d ? ' (' + d + ')' : ''}`).join('\n') + '\n'),

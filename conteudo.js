@@ -25,6 +25,11 @@ window.BELIVE = {
        Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
+    /* Pausa temporária do agendamento online. null = normal (nada muda).
+       Exemplo: pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp.' }
+       Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
+    pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp para combinar o seu horário.' },
+
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
     medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C', analytics: 'G-7J92W9STJN' },
@@ -306,10 +311,24 @@ window.BELIVE = {
   ],
   nota: { valor: '4,6', total: 22, fonte: 'Google' },
 
+  /* ---------- Páginas de serviço (uma URL por serviço; preços e textos vêm daqui, nada é inventado) ----------
+     categoria = chave de "precos"; excluir = regex dos serviços que ficam de fora (já têm página própria);
+     faq = regex das perguntas da seção de dúvidas; grupoFotos = grupo da galeria. */
+  paginas: [
+    { slug: 'manicure-pedicure', nome: 'Manicure e pedicure', categoria: 'Mãos e pés', faq: 'manicure|alongamento de unhas', grupoFotos: 'unhas',
+      intro: 'Mão, pé, esmaltação em gel, alongamento e spa dos pés na Belivê, no Itambé, em Caucaia.' },
+    { slug: 'cabeleireiro', nome: 'Cabeleireiro', categoria: 'Cabelo', excluir: 'mecha|descolora|decapagem', faq: 'corte e escova', grupoFotos: 'cabelo',
+      intro: 'Corte, escova, coloração e tratamentos para o cabelo na Belivê, no Itambé, em Caucaia. Mechas têm página própria.' },
+    { slug: 'sobrancelhas', nome: 'Design de sobrancelhas', categoria: 'Sobrancelha & cílios', faq: 'sobrancelha', grupoFotos: 'sobrancelhas',
+      intro: 'Design, henna, brow lamination, lash lifting e nanoblading na Belivê, no Itambé, em Caucaia.' },
+    { slug: 'maquiagem', nome: 'Maquiagem', categoria: 'Maquiagem', faq: 'maquiagem|noivas', grupoFotos: 'maquiagem',
+      intro: 'Maquiagem social, artística e de noiva civil, no salão ou a domicílio, em Caucaia.' }
+  ],
+
   /* ---------- Perguntas frequentes ---------- */
   faq: [
     { p: "Preciso agendar ou posso ir sem hora marcada?", r: "Atendemos com hora marcada e também por ordem de chegada. Para serviços mais longos, como mechas, coloração, alongamento de unhas e nanoblading, recomendamos agendar para garantir o seu horário." },
-    { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831." },
+    { p: "Como faço para agendar?", r: "Pelo agendamento online aqui no site (Trinks), escolhendo o serviço, a profissional e o horário, ou pelo WhatsApp (85) 99818-4831.", rPausa: "A agenda online está pausada até 31/12. Fale com a gente pelo WhatsApp (85) 99818-4831 para combinar o seu horário." },
     { p: "Qual é o horário de funcionamento?", r: "De segunda a sábado, das 9h às 19h." },
     { p: "Quanto tempo dura cada serviço?", r: "Depende do serviço e do cabelo. Alguns exemplos: mechas cerca de 5 horas, coloração global cerca de 3 horas, alongamento de unhas cerca de 3h15, penteado cerca de 2 horas, nanoblading cerca de 2 horas e massagem relaxante 50 minutos. Na hora de agendar, informamos o tempo previsto." },
     { p: "Por que alguns preços são \"a partir de\"?", r: "O valor final depende do comprimento e do volume do cabelo, da quantidade de produto e do resultado desejado. Fazemos uma avaliação antes de começar e informamos o valor antes do serviço." },
