@@ -187,7 +187,6 @@ details.panel:last-of-type{border-bottom:1px solid var(--line)}
    en cirkels op de scherpe editorial-structuur. --copper alleen voor ringen/lijnen, niet voor tekst.
    ===================================================================== */
 :root{--copper:#A8742F;--glow:0 0 0 5px rgba(168,116,47,.10),0 0 20px rgba(168,116,47,.30)}
-.arco{border-radius:999px 999px 0 0}
 
 /* knoppen en kleine bedieningselementen: volledig rond, als de spiegelring */
 .btn{border-radius:999px}
@@ -275,4 +274,11 @@ details.panel:last-of-type{border-bottom:1px solid var(--line)}
   .bar{gap:16px}
   nav#menu{gap:14px}
   nav#menu a{letter-spacing:.04em}
+  .brand-s{display:none}
+  .bar-cta{white-space:nowrap;padding:0 14px}
 }
+
+/* aanraakdoelen: minstens 44 px hoog, zonder dat de opmaak verschuift */
+.brand{min-height:44px;justify-content:center}
+.pag-link{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.loc-c a,.note-l a,.vaga a:not(.btn),.doc a:not(.btn),#bel-aviso p a{display:inline-block;padding:13px 0;margin:-13px 0}

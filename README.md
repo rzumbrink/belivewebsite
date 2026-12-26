@@ -10,7 +10,7 @@ Site de uma página (mobile primeiro) do Espaço Belivê, Caucaia/CE. Hospedagem
 | `src/vagas.html` | página /vagas (texto em `conteudo.js` → `vagas`) |
 | `src/index.html` | estrutura da página (com espaços `{{...}}` preenchidos pelo build) |
 | `src/servico.html` | modelo das páginas de serviço (`paginas` em `conteudo.js`) |
-| `src/belive.css` | aparência |
+| `src/belive.css` | aparência (vai dentro da própria página, sem arquivo separado) |
 | `src/app.js` | lógica (menu, filtros, ampliar fotos, “aberto agora”) |
 | `scripts/build.js` | junta tudo em `dist/` (HTML completo, sitemap, robots, llms.txt, dados estruturados) |
 | `scripts/fotos.py` | converte fotos novas para WebP em vários tamanhos |
@@ -27,7 +27,9 @@ O Vercel roda `node scripts/build.js` a cada deploy; não há dependências.
 - **Ver localmente:** `npm run preview` e abra http://localhost:8000.
 - **Domínio próprio:** troque `config.site` em `conteudo.js` (canonical, sitemap, Open Graph).
 
-O build avisa no terminal sobre tudo que ainda está por preencher.
+O build avisa no terminal sobre tudo que ainda está por preencher, datas vencidas e preços diferentes do Trinks (`dados/README.md`).
+
+Imagens, vídeo, fontes e `app.js` saem em `dist/` com a versão no nome. Só os arquivos usados por alguma página são publicados.
 
 ## Fotos da equipe
 

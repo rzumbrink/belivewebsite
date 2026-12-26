@@ -110,6 +110,34 @@ const precoPaineis = cats.map(c => {
 </details>`;
 }).join('\n');
 
+/* ---------- controle: verlopen datums en prijzen t.o.v. opgeslagen Trinks-lijst ---------- */
+const vandaag = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza' }).format(new Date()); // AAAA-MM-DD
+Object.keys(C.excecoes || {}).filter(d => d < vandaag).forEach(d => warn(`Verlopen datum: ${d} staat nog in config.excecoes (conteudo.js).`));
+JSON.stringify([D.seo, D.hero, D.faq, D.vagas, D.paginas, D.servicosTexto, D.precosNota, D.lojaConfig]).replace(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g, (m, d, mes, a) => {
+  if (`${a}-${mes}-${d}` < vandaag) warn(`Verlopen datum in een tekst: ${m}.`);
+  return m;
+});
+/* dados/trinks-precos.csv: "nome do serviço;preço", nomes iguais aos do site. Zie dados/README.md. */
+const trinksCsv = path.join(root, 'dados', 'trinks-precos.csv');
+const trinks = !fs.existsSync(trinksCsv) ? [] : fs.readFileSync(trinksCsv, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)
+  .filter(l => l.trim() && !l.startsWith('#') && !/^servi[cç]o;/i.test(l)).map(l => l.split(';').map(x => x.trim()));
+if (!trinks.length) warn('Geen Trinks-lijst opgeslagen (dados/trinks-precos.csv): prijzen niet vergeleken.');
+else {
+  const opSite = new Map(cats.flatMap(c => D.precos[c]).map(([n, v]) => [slug(n), [n, precoParse(v)]]));
+  const gezien = new Set();
+  trinks.forEach(([nome, valor]) => {
+    const t = String(valor || '').replace(/[^\d.,]/g, '');
+    const num = parseFloat(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t);
+    const s = opSite.get(slug(nome));
+    if (!s) return warn(`Trinks-lijst: "${nome}" staat niet (onder die naam) op de site.`);
+    gezien.add(slug(nome));
+    if (Number.isNaN(num)) warn(`Trinks-lijst: geen leesbare prijs bij "${nome}".`);
+    else if (s[1].num !== num) warn(`Prijsverschil "${s[0]}": site ${s[1].de ? 'a partir de ' : ''}${s[1].texto}, Trinks ${brl(num)}.`);
+  });
+  const mist = [...opSite].filter(([k]) => !gezien.has(k)).map(([, [n]]) => n);
+  if (mist.length) warn(`${mist.length} diensten van de site staan niet in de Trinks-lijst: ${mist.slice(0, 8).join(', ')}${mist.length > 8 ? ', …' : ''}.`);
+}
+
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
   const href = biggest(g.foto);
@@ -186,7 +214,7 @@ const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f
 const link = (href, t) => `<a href="${href}">${t}</a>`;
 const nav = [
   `<div class="sub">${link('#servicos', 'Serviços')}<div class="sub-l">${D.paginas.map(p => link('/' + p.slug, esc(p.menu))).join('')}</div></div>`,
-  link('#fotos', 'Fotos'), ...(LOJA ? [link('#produtos', 'Produtos')] : []), link('#equipe', 'Equipe'), link('#avaliacoes', 'Avaliações'),
+  link('#precos', 'Preços'), link('#fotos', 'Fotos'), ...(LOJA ? [link('#produtos', 'Produtos')] : []), link('#equipe', 'Equipe'), link('#avaliacoes', 'Avaliações'),
   ...(vagasAtivo ? [link('/vagas', 'Vagas')] : []), link('#localizacao', 'Localização')
 ].join('\n      ');
 
@@ -253,7 +281,9 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 /* ---------- página ---------- */
 const rd = f => fs.readFileSync(f, 'utf8');
 const themeFile = f => (themeDir && fs.existsSync(path.join(themeDir, f))) ? '\n' + rd(path.join(themeDir, f)) : '';
-const cssRaw = rd(path.join(src, 'belive.css')) + themeFile('theme.css');
+/* CSS staat in de pagina zelf (geen blokkerend bestand); commentaar en inspringing gaan eruit. */
+const cssRaw = (rd(path.join(src, 'belive.css')) + themeFile('theme.css'))
+  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
 const jsRaw = rd(path.join(src, 'app.js')) + themeFile('theme.js');
 const hero = D.hero;
 const heroV = manifest[hero.foto];
@@ -266,7 +296,7 @@ const ctx = {
   robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
-  cssHash: hash(cssRaw), jsHash: hash(jsRaw),
+  css: `<style>\n${cssRaw}\n</style>`, appJs: `app.${hash(jsRaw)}.js`,
   jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
   icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
@@ -280,12 +310,10 @@ const ctx = {
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
-  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
-  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
+  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
-// logo.webp is niet in het manifest: voeg toe als het ontbreekt
 function render(tpl) {
   if (!LOJA) tpl = tpl.replace(/<!-- 4\. PRODUTOS -->[\s\S]*?<\/section>\s*/, '');
   const out = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
@@ -339,8 +367,9 @@ const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 /* ---------- medição do Google Ads (só com config.medicao.googleAds) ---------- */
 const M = C.medicao || {};
 const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
+const medNome = `medicao.${hash(medJs)}.js`;
 const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
-  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
+  `<script src="/${medNome}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
 const privacidade = !M.googleAds ? priv : priv
   .replace(/<li><b>Cookies e medição de acessos\.<\/b>[^\n]*<\/li>/, m => m.replace('Este site não usa cookies de análise nem de publicidade. ', '') +
     '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' +
@@ -352,7 +381,7 @@ if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Er
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace('{{css}}', () => ctx.css)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
 const tplServico = fs.readFileSync(path.join(src, 'servico.html'), 'utf8');
 paginas.forEach(p => { Object.assign(ctx, p.ctx); fs.writeFileSync(path.join(dist, p.slug + '.html'), comMedicao(render(tplServico))); });
@@ -370,16 +399,11 @@ ${seguranca}
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/*.css
-  Cache-Control: public, max-age=31536000, immutable
 /*.js
   Cache-Control: public, max-age=31536000, immutable
 `);
-fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
-fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
-if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
-for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
-fs.rmSync(path.join(dist, 'img', 'manifest.json'));
+fs.writeFileSync(path.join(dist, ctx.appJs), jsRaw);
+if (medJs) fs.writeFileSync(path.join(dist, medNome), medJs);
 for (const f of ['logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
 
 const hoje = new Date().toISOString().slice(0, 10);
@@ -407,8 +431,28 @@ const llms = [
 ].filter(x => x != null).join('\n');
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 
+/* ---------- afbeeldingen, video en fonts: versie in de bestandsnaam ----------
+   Alleen wat een pagina echt gebruikt gaat mee. Een vervangen bestand krijgt zo vanzelf een nieuwe naam. */
+const assets = new Map();
+const metVersie = (m, dir, naam, ext) => {
+  if (!assets.has(m)) {
+    const bron = path.join(root, dir, `${naam}.${ext}`);
+    if (!fs.existsSync(bron)) throw new Error('Bestand ontbreekt: ' + m);
+    const doel = `/${dir}/${naam}.${hash(fs.readFileSync(bron))}.${ext}`;
+    fs.mkdirSync(path.join(dist, dir), { recursive: true });
+    fs.copyFileSync(bron, path.join(dist, doel));
+    assets.set(m, doel);
+  }
+  return assets.get(m);
+};
+fs.readdirSync(dist).filter(f => /\.(html|txt|xml)$/.test(f)).forEach(f => {
+  const p = path.join(dist, f);
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\/(img|fonts)\/([\w-]+)\.(webp|mp4|jpg|png|svg|woff2)/g, metVersie));
+});
+fs.copyFileSync(path.join(root, 'img', 'og.jpg'), path.join(dist, 'img', 'og.jpg')); // oud adres voor al gedeelde links
+
 /* ---------- resumo ---------- */
 const kb = f => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(1) + ' KB';
-console.log(`✔ dist/ gerado: index.html ${kb('index.html')}, belive.css ${kb('belive.css')}, app.js ${kb('app.js')}`);
+console.log(`✔ dist/ gerado: index.html ${kb('index.html')}, CSS inline ${(cssRaw.length / 1024).toFixed(1)} KB, app.js ${kb(ctx.appJs)}, ${assets.size} bestanden in img/ en fonts/`);
 console.log(`  ${cats.length} categorias de preço, ${comFoto.length} produtos com foto + ${semFoto} sem foto, ${D.galeria.length} fotos, ${D.equipe.length} pessoas, vagas ${vagasAtivo ? 'ativas' : 'desligadas'}`);
 if (warnings.length) { console.log('\nATENÇÃO – por preencher / a verificar:'); warnings.forEach(w => console.log('  • ' + w)); }

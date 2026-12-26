@@ -30,7 +30,7 @@
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{preloadHero}}
 {{themeHead}}
-<link rel="stylesheet" href="/belive.css?v={{cssHash}}">
+{{css}}
 <script>document.documentElement.classList.add('js')</script>
 {{jsonld}}
 </head>
@@ -160,8 +160,12 @@
         </div>
       </div>
       <div class="loc-m">
-        <div class="map">
-          <iframe src="{{urlEmbed}}" title="Mapa com a localização da Belivê" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map" data-mapa="{{urlEmbed}}">
+          <button type="button" class="map-btn">
+            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+            <b>Ver o mapa</b>
+            <small>Ao tocar, o Google Maps é carregado.</small>
+          </button>
         </div>
         <p class="note-l"><a href="{{urlMaps}}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
       </div>
@@ -216,6 +220,6 @@
 </dialog>
 
 <script type="application/json" id="bel-cfg">{{cfgJson}}</script>
-<script src="/app.js?v={{jsHash}}" defer></script>
+<script src="/{{appJs}}" defer></script>
 </body>
 </html>

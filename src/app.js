@@ -35,15 +35,13 @@
   });
   if (/^#p-/.test(location.hash)) abrirCategoria(location.hash.slice(1));
 
-  /* ---------- filtros (fotos e produtos) ---------- */
+  /* ---------- filtros das fotos ---------- */
   $$('[data-filtro]').forEach(function (grupo) {
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
-    var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
-    var itens = $$('[data-g]', $(alvo));
+    var itens = $$('#galeria [data-g]'); /* só a galeria usa este bloco */
     /* fotos: na aba 'Todas' só até 4 fotos (as marcadas com destaque, ou as 4 primeiras) */
     var mostra = function (el, f) {
       if (f !== 'todas') return el.getAttribute('data-g') === f;
-      if (alvo !== '#galeria') return true;
       var tops = itens.filter(function (x) { return x.hasAttribute('data-top'); });
       return (tops.length ? tops : itens).slice(0, 4).indexOf(el) > -1;
     };
@@ -90,6 +88,19 @@
     mais.addEventListener('click', function () { aberto = true; desenhar(); });
     desenhar();
   })();
+
+  /* ---------- mapa: o Google Maps só carrega depois do toque ---------- */
+  var mapa = $('[data-mapa]');
+  if (mapa) $('button', mapa).addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.title = 'Mapa com a localização da Belivê';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.allowFullscreen = true;
+    f.src = mapa.getAttribute('data-mapa');
+    mapa.textContent = '';
+    mapa.appendChild(f);
+    f.focus();
+  });
 
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
