@@ -1,5 +1,5 @@
 /* Belivê – interação. O conteúdo já vem pronto no HTML (gerado a partir de conteudo.js);
-   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora" e mapa. */
+   este arquivo só liga menu, abas de preços, filtros, ampliação de fotos, status "aberto agora". */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -56,12 +56,20 @@
     if (grupo.getAttribute('data-filtro') === 'produtos') return; /* produtos: bloco próprio abaixo */
     var alvo = grupo.getAttribute('data-filtro') === 'fotos' ? '#galeria' : '#lista-produtos';
     var itens = $$('[data-g]', $(alvo));
+    /* fotos: na aba 'Todas' só até 4 fotos (as marcadas com destaque, ou as 4 primeiras) */
+    var mostra = function (el, f) {
+      if (f !== 'todas') return el.getAttribute('data-g') === f;
+      if (alvo !== '#galeria') return true;
+      var tops = itens.filter(function (x) { return x.hasAttribute('data-top'); });
+      return (tops.length ? tops : itens).slice(0, 4).indexOf(el) > -1;
+    };
+    itens.forEach(function (el) { el.hidden = !mostra(el, 'todas'); });
     grupo.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-f]');
       if (!b) return;
       var f = b.getAttribute('data-f');
       $$('button', grupo).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      itens.forEach(function (el) { el.hidden = !(f === 'todas' || el.getAttribute('data-g') === f); });
+      itens.forEach(function (el) { el.hidden = !mostra(el, f); });
     });
   });
 
@@ -99,11 +107,22 @@
     desenhar();
   })();
 
+  /* ---------- preços: 'ver todos os serviços' ---------- */
+  $$('[data-mais-precos]').forEach(function (b) {
+    var ul = b.closest('.panel').querySelector('.plist'), txt = b.textContent;
+    b.addEventListener('click', function () {
+      var abre = !ul.classList.contains('aberta');
+      ul.classList.toggle('aberta', abre);
+      b.setAttribute('aria-expanded', String(abre));
+      b.textContent = abre ? 'Mostrar menos' : txt;
+    });
+  });
+
   /* ---------- ampliar fotos ---------- */
   var lb = $('#lb');
   if (lb && typeof lb.showModal === 'function') {
     var lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCount = $('.lb-c', lb), atual = 0, lista = [];
-    var fotos = $$('#galeria .ph');
+    var fotos = $$('#galeria a.ph');
     var mostrar = function (i) {
       atual = (i + lista.length) % lista.length;
       var a = lista[atual], im = $('img', a);
@@ -185,21 +204,6 @@
     });
     if (itens.length) { box.textContent = 'Datas especiais – ' + itens.join(' · '); box.hidden = false; }
   })();
-
-  /* ---------- mapa (só carrega o Google Maps ao clicar) ---------- */
-  var map = $('.map');
-  if (map) {
-    $('.map-btn', map).addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = map.getAttribute('data-map');
-      f.title = map.getAttribute('data-titulo');
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.allowFullscreen = true;
-      map.innerHTML = '';
-      map.appendChild(f);
-    });
-  }
 })();
 
 /* Esconde a barra fixa do celular enquanto o botão principal do topo está visível. */
@@ -209,4 +213,16 @@
   new IntersectionObserver(function (e) {
     document.body.classList.toggle('hero-cta', e[0].isIntersecting);
   }).observe(b);
+})();
+
+/* Video in de hero: pauzeknop, en niet automatisch afspelen bij "minder beweging". */
+(function () {
+  var v = document.querySelector('.hero video'), b = document.querySelector('.vbtn');
+  if (!v || !b) return;
+  function ui() { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+  v.addEventListener('play', ui);
+  v.addEventListener('pause', ui);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  ui();
 })();

@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 /* THEME=a|b → desenho alternativo (src/themes/<id>/theme.css [+ theme.js]); vazio = site atual. OUT = pasta de saída. */
@@ -57,7 +58,16 @@ const site = C.site.replace(/\/$/, '');
 const waBase = `https://wa.me/${C.whatsapp}`;
 const wa = txt => waBase + (txt ? `?text=${enc(txt)}` : '');
 const enderecoCompleto = `${C.endereco}, ${C.bairro}, ${C.cidade} - ${C.uf}, ${C.cep}`;
-const urlAgendar = C.trinks || wa('Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
+const pausa = C.pausaAgenda || null; /* conteudo.js: pausaAgenda → botões de agenda online viram WhatsApp */
+const urlAgendar = (!pausa && C.trinks) || wa(pausa ? 'Olá! Vim pelo site da Belivê e gostaria de saber os horários disponíveis.' : 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
+const agendarTexto = pausa ? 'Fale pelo WhatsApp' : 'Agendar horário';
+/* Na pausa o botão principal já abre o WhatsApp: o segundo botão leva então aos preços ou ao mapa (nunca dois botões iguais). */
+const semBotaoRepetido = (html, whats) => !pausa ? html : html.replace(
+  `<a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>{{agendarTexto}}</a> <a class="btn btn-line" href="{{${whats}}}" target="_blank" rel="noopener">WhatsApp</a>`,
+  `<a class="btn btn-solid" href="{{${whats}}}" target="_blank" rel="noopener">{{agendarTexto}}</a> <a class="btn btn-line" href="/#precos">Todos os preços</a>`);
+/* Durante a pausa nenhum texto público promete agenda online (descrição, hero, serviços, mechas, FAQ). */
+const semAgenda = t => pausa ? String(t).replace(/agende online/g, 'fale pelo WhatsApp').replace(/Agende online/g, 'Fale pelo WhatsApp') : t;
+if (pausa) { D.seo.descricao = semAgenda(D.seo.descricao); D.hero.texto = semAgenda(D.hero.texto); D.servicosTexto = semAgenda(D.servicosTexto); }
 const urlRota = `https://www.google.com/maps/dir/?api=1&destination=${enc(C.nome + ', ' + enderecoCompleto)}&destination_place_id=${C.placeId}`;
 const urlMaps = `https://www.google.com/maps/search/?api=1&query=${enc(C.nome)}&query_place_id=${C.placeId}`;
 const urlWaze = `https://waze.com/ul?ll=${C.lat},${C.lng}&navigate=yes&zoom=17`;
@@ -95,6 +105,7 @@ const servicos = D.servicos.map(s => {
 </article>`;
 }).join('\n');
 
+const LIMITE_PRECOS = 10; /* serviços visíveis de início em cada categoria; o resto abre em 'Ver todos' */
 const precoTabs = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c)}</button>`;
@@ -103,24 +114,31 @@ const precoPaineis = cats.map((c, i) => {
   const id = 'p-' + slug(c);
   return `<div class="panel" role="tabpanel" id="${id}" aria-labelledby="t-${id}"${i ? ' hidden' : ''}>
   <h4 class="sr">${esc(c)}</h4>
-  <ul class="plist">${D.precos[c].map(([nome, valor, dur]) =>
-    `<li><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span></li>`).join('')}</ul>
+  <ul class="plist${D.precos[c].length > LIMITE_PRECOS ? ' curta' : ''}">${D.precos[c].map(([nome, valor, dur], k) => {
+    const p = precoParse(valor);
+    const msg = `Olá! Quero agendar na Belivê: ${nome}${p.num != null ? ` (${p.de ? 'a partir de ' : ''}${p.texto})` : ''}. Quais horários vocês têm disponíveis?`;
+    return `<li${k >= LIMITE_PRECOS ? ' data-extra' : ''}><span class="pn">${esc(nome)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(valor)}</span><a class="wa-row" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar ${esc(nome)} pelo WhatsApp">${icon('whatsapp')}</a></li>`;
+  }).join('')}</ul>${D.precos[c].length > LIMITE_PRECOS ? `
+  <p class="mais-precos"><button type="button" class="btn-mais" data-mais-precos aria-expanded="false">Ver todos os serviços (${D.precos[c].length - LIMITE_PRECOS} a mais)</button></p>` : ''}
+  <p class="panel-wa"><a class="btn btn-line btn-sm" href="${wa(`Olá! Quero agendar um horário na Belivê (${c}). Quais horários vocês têm disponíveis?`)}" target="_blank" rel="noopener">${icon('whatsapp')}Agendar ${esc(c.toLowerCase())} pelo WhatsApp</a></p>
 </div>`;
 }).join('\n');
 
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
+  if (g.video) return `<div class="ph" data-g="${esc(g.grupo)}"><video src="/img/${g.video}.mp4" poster="/img/${g.video}.webp" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: ${esc(g.legenda)}"></video><span class="cap">${esc(g.legenda)}</span></div>`;
   const href = biggest(g.foto);
-  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', (g.pos || g.ar) ? `<img style="${g.pos ? `object-position:${esc(g.pos)};` : ''}${g.ar ? `aspect-ratio:${esc(g.ar)};` : ''}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
+  return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}"${g.destaque ? ' data-top' : ''} aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', (g.pos || g.ar) ? `<img style="${g.pos ? `object-position:${esc(g.pos)};` : ''}${g.ar ? `aspect-ratio:${esc(g.ar)};` : ''}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
 }).join('\n');
 const usados = new Set(D.galeria.map(g => g.grupo));
 const galeriaFiltros = D.galeriaFiltros.filter(f => f.id === 'todas' || usados.has(f.id)).map((f, i) =>
   `<button type="button" data-f="${esc(f.id)}" aria-pressed="${i === 0}">${esc(f.nome)}</button>`).join('');
 
 /* ---------- produtos (só com foto) ---------- */
+const LOJA = D.lojaConfig.ativa !== false; /* seção Produtos ligada/desligada em conteudo.js */
 const comFoto = D.produtos.filter(p => /^foto:/.test(p[4]));
 const semFoto = D.produtos.length - comFoto.length;
-if (semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
+if (LOJA && semFoto) warn(`${semFoto} produtos ainda sem foto: aparecem como cartão simples (nome, marca e preço). Adicione 'foto:' em conteudo.js quando tiver a foto.`);
 const porCat = {}; comFoto.forEach(p => (porCat[p[2]] = porCat[p[2]] || []).push(p));
 const variados = []; // uma foto por categoria de cada vez: os primeiros produtos mostrados têm variedade
 for (let i = 0; variados.length < comFoto.length; i++) Object.values(porCat).forEach(l => { if (l[i]) variados.push(l[i]); });
@@ -145,14 +163,16 @@ const produtos = ordenados.map(([nome, marca, cat, preco, foto, opcoes]) => {
 
 /* ---------- equipe ---------- */
 const equipe = D.equipe.map(m => {
-  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '112px' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
-  return `<li><div class="av">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
+  const foto = m.foto ? img(m.foto, { alt: `Foto de ${m.nome}`, sizes: '(min-width:900px) 190px, 45vw' }) : `<span class="mono" aria-hidden="true">${esc(m.nome[0])}</span>`;
+  return `<li><div class="av${m.foto ? '' : ' av-ph'}">${foto}</div><b>${esc(m.nome)}</b><span>${esc(m.funcao)}</span>` +
     (m.insta ? `<a href="https://www.instagram.com/${esc(m.insta)}/" target="_blank" rel="noopener" aria-label="@${esc(m.insta)} – Instagram de ${esc(m.nome)}">@${esc(m.insta)}</a>` : '') + '</li>';
 }).join('\n');
 
 /* ---------- avaliações ---------- */
-const nota = D.nota ? `<p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações</p>` : '';
-const notaHero = D.nota ? `<p class="rate rate-hero"><span class="stars" aria-hidden="true">★★★★★</span> <a href="#avaliacoes"><b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações</a></p>` : '';
+const estrelas = D.nota ? `<span class="stars" style="--nota:${Math.round(parseFloat(String(D.nota.valor).replace(',', '.')) / 5 * 100)}%" aria-hidden="true">★★★★★</span>` : '';
+const notaTxt = D.nota ? `<b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações` : '';
+const nota = D.nota ? `<p class="rate">${estrelas} ${notaTxt}</p>` : '';
+const notaHero = D.nota ? `<p class="rate rate-hero">${estrelas} <a href="#avaliacoes">${notaTxt}</a></p>` : '';
 const depoimentos = D.depoimentos.map(d =>
   `<figure class="q"><blockquote><p>“${esc(d.texto)}”</p></blockquote><figcaption><b>${esc(d.autor)}</b> · ${esc(d.fonte)}</figcaption></figure>`).join('\n');
 
@@ -184,12 +204,15 @@ const hh = n => String(Math.floor(n)).padStart(2, '0') + ':' + String(Math.round
 const abre = Object.entries(C.horarios);
 
 /* ---------- FAQ ---------- */
-const faq = D.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
+const faqItens = D.faq.filter(f => LOJA || !f.loja).map(f => (!LOJA && f.rSemLoja) ? { ...f, r: f.rSemLoja } : f).map(f => (pausa && f.rPausa) ? { ...f, r: f.rPausa } : f);
+const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n');
 
 /* ---------- navegação ---------- */
-const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ['produtos', 'Produtos'], ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
+const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
   .concat([['localizacao', 'Localização']])
-  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ');
+  .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">');
+/* páginas de serviço: links reais no rodapé (o menu do topo fica como está) */
+const paginasServico = (D.paginas || []);
 
 /* ---------- ícones (sprite) ---------- */
 const sym = (id, d) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`;
@@ -202,6 +225,7 @@ const icones = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   sym('folha', '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>'),
   sym('whatsapp', '<path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.200z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .7c-.9-.4-1.700-1.200-2.100-2.100l.7-1-1-2z"/>'),
   sym('instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".8"/>'),
+  sym('telefone', '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
   sym('pin', '<path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),
   sym('relogio', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   sym('calendario', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
@@ -238,15 +262,16 @@ const salao = {
   hasMap: urlMaps, areaServed: { '@type': 'City', name: C.cidade },
   foundingDate: '2025-12',
   openingHoursSpecification: abre.map(([d, [a, f]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dow[d], opens: hh(a), closes: hh(f) })),
-  sameAs: [C.instagram],
+  sameAs: [C.instagram, C.trinks].filter(Boolean),
+  specialOpeningHoursSpecification: Object.entries(C.excecoes || {}).map(([data, x]) => ({ '@type': 'OpeningHoursSpecification', validFrom: data, validThrough: data, opens: x ? hh(x[0]) : '00:00', closes: x ? hh(x[1]) : '00:00' })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Serviços',
     itemListElement: cats.map(c => ({ '@type': 'OfferCatalog', name: c, itemListElement: D.precos[c].map(offerOf) }))
   },
-  potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } }
+  ...(pausa ? {} : { potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: urlAgendar, actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] } } })
 };
-if (D.nota) salao.aggregateRating = { '@type': 'AggregateRating', ratingValue: D.nota.valor.replace(',', '.'), reviewCount: String(D.nota.total), bestRating: '5' };
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
+/* aggregateRating bewust niet in JSON-LD: Google staat zelf-gepubliceerde sterren voor een lokaal bedrijf niet toe. De score blijft zichtbaar op de pagina. */
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItens.map(f => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 /* ---------- página ---------- */
@@ -256,34 +281,43 @@ const cssRaw = rd(path.join(src, 'belive.css')) + themeFile('theme.css');
 const jsRaw = rd(path.join(src, 'app.js')) + themeFile('theme.js');
 const hero = D.hero;
 const heroV = manifest[hero.foto];
+const btnWhats = `<a class="btn btn-line" href="${esc(wa('Olá! Vim pelo site da Belivê.'))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>`;
 const ctx = {
   seoTitulo: esc(D.seo.titulo), seoDescricao: esc(D.seo.descricao), site, nome: esc(C.nome), razaoSocial: esc(C.razaoSocial), cnpj: esc(C.cnpj),
   bairro: esc(C.bairro), cidade: esc(C.cidade), uf: esc(C.uf), cep: esc(C.cep), endereco: esc(C.endereco),
   telefone: esc(C.telefone), instagram: esc(C.instagram), instagramUser: esc(C.instagramUser),
   horarioTexto: esc(C.horarioTexto), atendimento: esc(C.atendimento), pagamento: esc(C.pagamento), inauguracao: esc(C.inauguracao),
-  preloadHero: `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
+  preloadHero: hero.video ? `<link rel="preload" as="image" href="/img/${hero.video}.webp" fetchpriority="high">` : `<link rel="preload" as="image" href="/img/${hero.foto}-${heroV.find(([w]) => w >= 800)?.[0] || heroV[heroV.length - 1][0]}.webp" imagesrcset="${heroV.map(([w]) => `/img/${hero.foto}-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width:900px) 460px, 84vw" fetchpriority="high">`,
   robots: PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
-  jsonld: ld(salao) + '\n' + ld(faqLd),
-  icones, nav, urlAgendar: esc(urlAgendar), agendarAttrs: ' target="_blank" rel="noopener"',
-  urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
+  jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
+  icones, nav, urlAgendar: esc(urlAgendar), agendarTexto, avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
+  urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
-  notaHero, heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
-  heroImg: img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
-  heroImg2: img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }),
+  notaHero, footVagas: vagasAtivo ? '<a href="#vagas">Trabalhe conosco</a>' : '',
+  empresa: C.razaoSocial && C.razaoSocial !== C.nome ? `${esc(C.nome)} · ${esc(C.razaoSocial)}` : esc(C.nome),
+  agendarIcone: pausa ? 'whatsapp' : 'calendario',
+  heroBtn2: pausa ? '<a class="btn btn-line" href="#precos">Ver preços</a>' : btnWhats,
+  barraBtn2: pausa ? `<a class="btn btn-line" href="${esc(urlRota)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>` : btnWhats,
+  heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
+  heroImg: hero.video
+    ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de clientes no salão Belivê: cabelo, maquiagem e atendimento"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
+    : img(hero.foto, { alt: hero.fotoAlt, sizes: '(min-width:900px) 460px, 84vw', eager: true }),
+  heroExtra: hero.video ? '' : '<figure class="arch arch-b">' + img(hero.foto2, { alt: hero.foto2Alt, sizes: '220px' }) + '</figure>',
   servicosTexto: esc(D.servicosTexto), servicos, precoTabs, precoPaineis, precosNota: esc(D.precosNota),
   galeria, galeriaFiltros,
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
-  footVagas: vagasAtivo ? '<a href="#vagas">Trabalhe conosco</a>' : '', equipe, nota, depoimentos, vagas, horarios, faq,
-  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Padre Romualdo, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
-  logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
+  equipe, nota, depoimentos, vagas, horarios, faq,
+  mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
+  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
 // logo.webp is niet in het manifest: voeg toe als het ontbreekt
 function render(tpl) {
+  if (!LOJA) tpl = tpl.replace(/<!-- 4\. PRODUTOS -->[\s\S]*?<\/section>\s*/, '');
   const out = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in ctx)) throw new Error('Onbekende plek in template: ' + m);
     return ctx[k];
@@ -291,26 +325,123 @@ function render(tpl) {
   return out;
 }
 
+/* ---------- pagina /mechas (alles uit conteudo.js) ---------- */
+const mechas = D.precos['Cabelo'].filter(([n]) => /mecha|descolora|decapagem/i.test(n));
+const mechasMin = Math.min(...mechas.filter(([n]) => /^Mechas/.test(n)).map(([, v]) => precoParse(v).num));
+const mechasDesc = `Mechas a partir de R$ ${mechasMin} em ${C.cidade}. Veja fotos da Belivê, conheça o teste de mechas e ${pausa ? 'fale pelo WhatsApp' : 'agende online'}.`;
+const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|loiro/i.test(`${g.legenda} ${g.alt}`)).map(g =>
+  `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
+const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
+Object.assign(ctx, {
+  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Espaço Belivê`),
+  mechasDescricao: esc(mechasDesc),
+  mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+  mechasFotos,
+  mechasFaq: mechasFaq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n'),
+  mechasWhats: esc(wa('Olá! Vi a página de mechas no site e gostaria de agendar uma avaliação.')),
+  mechasJsonld: ld({ '@context': 'https://schema.org', '@type': 'Service', '@id': site + '/mechas#servico', name: 'Mechas', serviceType: 'Mechas e loiros', url: site + '/mechas',
+    provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Mechas', itemListElement: mechas.map(offerOf) } })
+});
+
 /* ---------- privacy-pagina ---------- */
 const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
+
+/* ---------- medição do Google Ads (só com config.medicao.googleAds) ---------- */
+const M = C.medicao || {};
+const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
+const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
+  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
+const privacidade = !M.googleAds ? priv : priv
+  .replace(/<li><b>Cookies e medição de acessos\.<\/b>[^\n]*<\/li>/, m => m.replace('Este site não usa cookies de análise nem de publicidade. ', '') +
+    '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' +
+    (M.analytics ? '\n<li><b>Estatísticas de visitas (Google Analytics).</b> Somente se você aceitar, o site usa cookies do Google para contar visitas, ver quais páginas e botões são usados e de onde vêm os visitantes. O Google recebe informações do aparelho, do navegador e da navegação no site. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' : ''))
+  .replace('Google (mapa)', M.analytics ? 'Google (mapa, medição de anúncios e estatísticas)' : 'Google (mapa e medição de anúncios)');
+if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Error('privacidade.html mudou: o texto sobre a medição não foi inserido.');
+
+
+/* ---------- páginas de serviço (D.paginas → /<slug>) ---------- */
+const svLinks = [['mechas', 'Mechas'], ...paginasServico.map(pg => [pg.slug, pg.nome])];
+ctx.linksServicos = svLinks.map(([s, n]) => `<li><a href="/${s}">${esc(n)}</a></li>`).join('');
+const servicoTpl = semBotaoRepetido(fs.readFileSync(path.join(src, 'servico.html'), 'utf8'), 'svWhats');
+const servicoPaginas = paginasServico.map(pg => {
+  const lista = (D.precos[pg.categoria] || []).filter(([n]) => !pg.excluir || !new RegExp(pg.excluir, 'i').test(n));
+  if (!lista.length) throw new Error(`Página /${pg.slug}: categoria "${pg.categoria}" sem serviços em conteudo.js`);
+  const mins = lista.map(([, v]) => precoParse(v).num).filter(n => n != null);
+  const url = `${site}/${pg.slug}`;
+  const faqPg = faqItens.filter(f => new RegExp(pg.faq, 'i').test(f.p));
+  const fotos = D.galeria.filter(g => g.foto && g.grupo === pg.grupoFotos && !(pg.excluir && new RegExp(pg.excluir, 'i').test(`${g.legenda} ${g.alt}`)));
+  const outras = svLinks.filter(([s]) => s !== pg.slug).map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
+  const vars = {
+    svNome: esc(pg.nome), svUrl: url, svH1: esc(`${pg.nome} em ${C.cidade}`), svIntro: esc(pg.intro),
+    svTitulo: esc(`${pg.nome} em ${C.cidade}: preços e fotos | Espaço Belivê`),
+    svDescricao: esc(`${pg.nome} em ${C.cidade}, no ${C.bairro}.${mins.length ? ` Valores a partir de R$ ${Math.min(...mins)}.` : ''} Veja os serviços, fotos e dúvidas. ${pausa ? 'Fale com a gente pelo WhatsApp.' : 'Agende online.'}`),
+    svPrecos: lista.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
+    svWhats: esc(wa(`Olá! Vi a página de ${pg.nome.toLowerCase()} no site e gostaria de agendar um horário.`)),
+    svFotos: fotos.length ? `<section class="sec sand"><div class="wrap"><header class="head"><h2>Fotos</h2></header><div class="gal">${fotos.map(g =>
+      `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n')}</div></div></section>` : '',
+    svFaq: faqPg.length ? `<div class="faq"><h2 class="h3">Dúvidas sobre ${esc(pg.nome.toLowerCase())}</h2>${faqPg.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n')}</div>` : '',
+    svOutras: `Outros serviços: ${outras}`,
+    svJsonld: ld({ '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', '@id': url + '#servico', name: pg.nome, url,
+        provider: { '@id': site + '/#salao', '@type': 'BeautySalon', name: C.nome, url: site + '/' }, areaServed: { '@type': 'City', name: C.cidade },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: pg.nome, itemListElement: lista.map(offerOf) } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site + '/' },
+        { '@type': 'ListItem', position: 2, name: pg.nome, item: url }] }
+    ] })
+  };
+  return { pg, html: comMedicao(render(servicoTpl.replace(/\{\{sv(\w+)\}\}/g, (m, k) => { const v = vars['sv' + k]; if (v === undefined) throw new Error('Plek onbekend: ' + m); return v; }))) };
+});
 
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), priv.replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
+fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(semBotaoRepetido(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'), 'mechasWhats'))));
+for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), html);
+fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
+/* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
+fs.writeFileSync(path.join(dist, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+`);
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
+if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.rmSync(path.join(dist, 'img', 'manifest.json'));
 for (const f of ['logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
 
-const hoje = new Date().toISOString().slice(0, 10);
+/* lastmod = data do último commit que mudou os arquivos-fonte da página (não a data do build). Sem git: sem lastmod. */
+const ultimaMudanca = arquivos => {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...arquivos], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return out || null;
+  } catch (e) { return null; }
+};
+const base = ['conteudo.js', 'scripts/build.js', 'src/belive.css', 'src/app.js'];
+const paginasSitemap = [
+  { loc: '/', fontes: [...base, 'src/index.html'] },
+  { loc: '/mechas', fontes: [...base, 'src/mechas.html'] },
+  ...paginasServico.map(pg => ({ loc: '/' + pg.slug, fontes: [...base, 'src/servico.html'] })),
+  { loc: '/privacidade', fontes: ['src/privacidade.html'] }
+];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  `  <url><loc>${site}/</loc><lastmod>${hoje}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
-  `  <url><loc>${site}/privacidade</loc><lastmod>${hoje}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n`);
+  paginasSitemap.map(({ loc, fontes }) => { const d = ultimaMudanca(fontes); return `  <url><loc>${site}${loc === '/' ? '/' : loc}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 
 /* llms.txt: resumo para buscadores com IA, gerado do mesmo conteúdo */
@@ -321,7 +452,7 @@ const llms = [
   `- Horário: ${C.horarioTexto}. ${C.atendimento}.`,
   `- WhatsApp: ${C.telefone} (${wa()})`,
   `- Instagram: ${C.instagram}`,
-  C.trinks ? `- Agendamento online (Trinks): ${C.trinks}` : null,
+  C.trinks ? (pausa ? `- Agendamento online (Trinks) pausado: ${pausa.texto || ''}` : `- Agendamento online (Trinks): ${C.trinks}`) : null,
   `- Site: ${site}/`, '',
   '## Serviços e preços', '',
   ...cats.map(c => `### ${c}\n` + D.precos[c].map(([n, v, d]) => `- ${n}: ${precoParse(v).de ? 'a partir de ' : ''}${precoParse(v).texto}${d ? ' (' + d + ')' : ''}`).join('\n') + '\n'),

@@ -6,7 +6,7 @@
 Creative Director (eindpoort) · Art Director · Frontend Engineer · Motion/3D Engineer · UX & Conversie (met Sofia en `copywriting-kit`) · Toegankelijkheid & Prestaties · Visual QA · SEO & Security/LGPD.
 
 ## Skills (`.claude/skills/`)
-premium-frontend-design · advanced-ui-ux-design · creative-art-direction · brand-identity · advanced-css-animation · responsive-design · interactive-3d-design · seo-local-seo · conversion-optimization · accessibility-wcag22 · performance-optimization · visual-quality-assurance · competitor-intelligence · security-privacy-lgpd
+premium-frontend-design · advanced-ui-ux-design · creative-art-direction · brand-identity · advanced-css-animation · responsive-design · interactive-3d-design · seo-local-seo · conversion-optimization · accessibility-wcag22 · performance-optimization · visual-quality-assurance · competitor-intelligence · security-privacy-lgpd · belive-website-quality-auditor
 
 Hergebruikt, niet gedupliceerd: `belive-brand-kit`, `belive-sofia-marketing`, `belive-website-onderhoud`, `seo-sea-content`, `seo-aeo-geo-ultimate`, `design:*`, `copywriting-kit`.
 
