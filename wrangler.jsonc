@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Exigido por "wrangler preview" (builds de branches que não são main).
+  "previews": {}
 }
