@@ -1,6 +1,6 @@
 # Belivê – website
 
-Site de uma página (mobile primeiro) do salão Belivê – Espaço de Beleza, Caucaia/CE. Hospedagem: Vercel.
+Site de uma página (mobile primeiro) do Espaço Belivê, Caucaia/CE. Hospedagem: Vercel.
 
 ## Como funciona
 

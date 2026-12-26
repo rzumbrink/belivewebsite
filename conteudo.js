@@ -13,7 +13,7 @@ window.BELIVE = {
   /* ---------- Dados gerais ---------- */
   config: {
     site: 'https://espacobelive.com.br',               // domínio próprio (sem barra no final)
-    nome: 'Belivê – Espaço de Beleza',
+    nome: 'Espaço Belivê',
     razaoSocial: 'Espaço Belivê',
     cnpj: '53.852.169/0001-36',
     whatsapp: '5585998184831',                       // DDI + DDD + número, só dígitos
@@ -32,7 +32,7 @@ window.BELIVE = {
 
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
-    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C' },
+    medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C', analytics: 'G-7J92W9STJN' },
 
     endereco: 'R. João Forte, 589',
     bairro: 'Itambé',
@@ -56,7 +56,7 @@ window.BELIVE = {
 
   /* ---------- Textos de busca (Google) e compartilhamento ---------- */
   seo: {
-    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Belivê',
+    titulo: 'Salão de beleza em Caucaia: mechas, unhas e make | Espaço Belivê',
     descricao: 'Mechas, corte, unhas, sobrancelhas e maquiagem em Caucaia. Seg a sáb, 9h às 19h. Veja os preços e agende online.'
   },
 
@@ -64,7 +64,7 @@ window.BELIVE = {
   hero: {
     video: 'hero-video-6',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
-    texto: 'Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação no Itambé, em Caucaia. Agende online ou venha direto.',
+    texto: 'Salão de beleza em Itambé, próximo ao Padre Romualdo, em Caucaia – CE. Mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação. Agende online ou venha direto.',
     foto: 'mechas-ondas',
     fotoAlt: 'Cliente sorrindo com cabelo loiro iluminado e ondulado, sentada no salão Belivê',
     foto2: 'cachos-luzes',
@@ -297,7 +297,7 @@ window.BELIVE = {
     texto: 'Procuramos cabeleireiro(a) especialista em mechas. Trabalho por comissão. Envie seu portfólio pelo WhatsApp.',
     botao: 'Quero me candidatar',
     mensagem: 'Olá! Tenho interesse na vaga da Belivê.',
-    imagem: 'vaga-cabeleireiro-equipe',
+    imagem: 'vaga-cabeleireiro-itambe',
     imagemAlt: 'Cartaz da vaga para cabeleireiro(a) na Belivê'
   },
 

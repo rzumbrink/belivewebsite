@@ -283,7 +283,7 @@ const ctx = {
   themeColor: themeMeta.themeColor || '#FBF9F6',
   themeHead: (themeMeta.preload || []).map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n'),
   cssHash: hash(cssRaw), jsHash: hash(jsRaw),
-  jsonld: ld(salao) + '\n' + ld(faqLd),
+  jsonld: ld([{ '@context': 'https://schema.org', '@type': 'WebSite', name: C.nome, alternateName: 'Belivê', url: site + '/' }, salao]) + '\n' + ld(faqLd),
   icones, nav, urlAgendar: esc(urlAgendar), agendarTexto, avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
@@ -297,7 +297,7 @@ const ctx = {
   lojaMensagem: esc(D.lojaConfig.mensagem), lojaAviso: esc(D.lojaConfig.aviso), produtoFiltros, produtos, produtosTotal: ordenados.length,
   equipe, nota, depoimentos, vagas, horarios, faq,
   mapaImg: img('mapa', { alt: 'Mapa da região da Belivê no Itambé, Caucaia', sizes: '(min-width:900px) 560px, 92vw' }),
-  logoImg: img('logo', { alt: 'Belivê – Espaço de Beleza', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
+  logoImg: img('logo', { alt: 'Espaço Belivê', sizes: '220px' }).replace('loading="lazy"', 'loading="lazy"'),
   ano: new Date().getFullYear(),
   cfgJson: JSON.stringify({ horarios: C.horarios, excecoes: C.excecoes, tz: 'America/Fortaleza' }).replace(/</g, '\\u003c')
 };
@@ -319,7 +319,7 @@ const mechasFotos = D.galeria.filter(g => g.grupo === 'cabelo' && /mechas|luzes|
   `<a class="ph" href="${biggest(g.foto)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' })}<span class="cap">${esc(g.legenda)}</span></a>`).join('\n');
 const mechasFaq = faqItens.filter(f => /mecha|a partir de/i.test(f.p));
 Object.assign(ctx, {
-  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Belivê`),
+  mechasTitulo: esc(`Mechas e loiros em ${C.cidade}: preços e fotos | Espaço Belivê`),
   mechasDescricao: esc(mechasDesc),
   mechasPrecos: mechas.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
   mechasFotos,
@@ -337,11 +337,12 @@ const priv = fs.readFileSync(path.join(src, 'privacidade.html'), 'utf8');
 const M = C.medicao || {};
 const medJs = M.googleAds ? rd(path.join(src, 'medicao.js')) : '';
 const comMedicao = html => !M.googleAds ? html : html.replace('</body>',
-  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}" defer></script>\n</body>`);
+  `<script src="/medicao.js?v=${hash(medJs)}" data-ads="${esc(M.googleAds)}" data-whatsapp="${esc(M.whatsapp || '')}" data-agendamento="${esc(M.agendamento || '')}"${M.analytics ? ` data-analytics="${esc(M.analytics)}"` : ''} defer></script>\n</body>`);
 const privacidade = !M.googleAds ? priv : priv
   .replace(/<li><b>Cookies e medição de acessos\.<\/b>[^\n]*<\/li>/, m => m.replace('Este site não usa cookies de análise nem de publicidade. ', '') +
-    '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>')
-  .replace('Google (mapa)', 'Google (mapa e medição de anúncios)');
+    '\n<li><b>Medição de anúncios (Google Ads).</b> Somente se você aceitar, o site usa cookies do Google para saber se quem chegou por um anúncio clicou para falar no WhatsApp ou agendar. O Google recebe o seu endereço IP, informações do aparelho e esse clique; o conteúdo das suas mensagens não é enviado. Não usamos esses dados para anúncios personalizados. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' +
+    (M.analytics ? '\n<li><b>Estatísticas de visitas (Google Analytics).</b> Somente se você aceitar, o site usa cookies do Google para contar visitas, ver quais páginas e botões são usados e de onde vêm os visitantes. O Google recebe informações do aparelho, do navegador e da navegação no site. Você pode <a href="#" data-rever-cookies>mudar a sua escolha</a> quando quiser.</li>' : ''))
+  .replace('Google (mapa)', M.analytics ? 'Google (mapa, medição de anúncios e estatísticas)' : 'Google (mapa e medição de anúncios)');
 if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Error('privacidade.html mudou: o texto sobre a medição não foi inserido.');
 
 
@@ -359,7 +360,7 @@ const servicoPaginas = paginasServico.map(pg => {
   const outras = svLinks.filter(([s]) => s !== pg.slug).map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
   const vars = {
     svNome: esc(pg.nome), svUrl: url, svH1: esc(`${pg.nome} em ${C.cidade}`), svIntro: esc(pg.intro),
-    svTitulo: esc(`${pg.nome} em ${C.cidade}: preços e fotos | Belivê`),
+    svTitulo: esc(`${pg.nome} em ${C.cidade}: preços e fotos | Espaço Belivê`),
     svDescricao: esc(`${pg.nome} em ${C.cidade}, no ${C.bairro}.${mins.length ? ` Valores a partir de R$ ${Math.min(...mins)}.` : ''} Veja os serviços, fotos e dúvidas. ${pausa ? 'Fale com a gente pelo WhatsApp.' : 'Agende online.'}`),
     svPrecos: lista.map(([n, v, dur]) => `<li><span class="pn">${esc(n)}${dur ? ` <em>${esc(dur)}</em>` : ''}</span><span class="pv">${precoHtml(v)}</span></li>`).join(''),
     svWhats: esc(wa(`Olá! Vi a página de ${pg.nome.toLowerCase()} no site e gostaria de agendar um horário.`)),
