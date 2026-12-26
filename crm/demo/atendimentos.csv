@@ -1,0 +1,1406 @@
+cliente,telefone,data,servico,profissional,valor,optin
+Karen Lima,85900000000,2025-05-31,Mechas,Regi,604.5,nao
+Karen Lima,85900000000,2025-08-18,Mechas,Regi,423.09,nao
+Karen Lima,85900000000,2025-11-01,Mechas,Regi,586.6,nao
+Karen Lima,85900000000,2026-01-16,Mechas,Regi,543.53,nao
+Karen Lima,85900000000,2026-05-02,Mechas,Regi,493.68,nao
+Karen Lima,85900000000,2026-08-17,Escova,Regi,470.56,nao
+Karen Lima,85900000000,2026-11-02,Coloração,Regi,529.02,nao
+Daniela Barros,85900000001,2025-05-25,Manicure,Naty,45.14,sim
+Daniela Barros,85900000001,2025-06-23,Manicure,Naty,47.99,sim
+Daniela Barros,85900000001,2025-07-21,Manicure,Naty,40.51,sim
+Daniela Barros,85900000001,2025-08-10,Escova,Naty,35.47,sim
+Daniela Barros,85900000001,2025-09-01,Manicure,Naty,40.18,sim
+Daniela Barros,85900000001,2025-09-28,Manicure,Naty,35.32,sim
+Daniela Barros,85900000001,2025-10-27,Coloração,Naty,36.74,sim
+Daniela Barros,85900000001,2025-11-25,Hidratação,Naty,35.4,sim
+Daniela Barros,85900000001,2025-12-26,Manicure,Naty,48.73,sim
+Daniela Barros,85900000001,2026-01-19,Manicure,Naty,42.94,sim
+Daniela Barros,85900000001,2026-02-27,Corte feminino,Naty,51.0,sim
+Daniela Barros,85900000001,2026-03-27,Manicure,Naty,35.09,sim
+Daniela Barros,85900000001,2026-05-02,Manicure,Naty,51.88,sim
+Daniela Barros,85900000001,2026-06-11,Manicure,Naty,40.94,sim
+Daniela Barros,85900000001,2026-07-16,Mechas,Naty,40.4,sim
+Daniela Barros,85900000001,2026-08-18,Manicure,Naty,37.93,sim
+Daniela Barros,85900000001,2026-09-09,Manicure,Naty,41.16,sim
+Daniela Barros,85900000001,2026-10-22,Manicure,Naty,36.99,sim
+Daniela Barros,85900000001,2026-11-17,Manicure,Naty,36.46,sim
+Daniela Barros,85900000001,2026-12-14,Manicure,Naty,46.72,sim
+Mariana Costa,85900000002,2025-11-03,Manicure,Regi,55.92,sim
+Mariana Costa,85900000002,2025-11-30,Manicure,Regi,60.97,sim
+Mariana Costa,85900000002,2025-12-30,Escova,Regi,69.64,sim
+Mariana Costa,85900000002,2026-01-29,Escova,Regi,69.26,sim
+Mariana Costa,85900000002,2026-02-22,Escova,Regi,72.06,sim
+Mariana Costa,85900000002,2026-03-28,Escova,Regi,61.59,sim
+Mariana Costa,85900000002,2026-04-25,Hidratação,Regi,61.81,sim
+Mariana Costa,85900000002,2026-05-21,Escova,Regi,62.9,sim
+Mariana Costa,85900000002,2026-06-15,Escova,Regi,53.76,sim
+Mariana Costa,85900000002,2026-07-15,Escova,Regi,76.62,sim
+Mariana Costa,85900000002,2026-08-15,Escova,Regi,67.58,sim
+Mariana Costa,85900000002,2026-09-09,Escova,Regi,60.38,sim
+Mariana Costa,85900000002,2026-10-07,Mechas,Regi,77.81,sim
+Mariana Costa,85900000002,2026-11-05,Escova,Regi,53.32,sim
+Mariana Costa,85900000002,2026-11-30,Escova,Regi,58.15,sim
+Fernanda Moura,85900000003,2026-11-18,Corte feminino,Naty,100.91,sim
+Juliana Souza,85900000004,2025-12-06,Hidratação,Camila,98.43,sim
+Juliana Souza,85900000004,2026-01-17,Hidratação,Camila,101.34,sim
+Juliana Souza,85900000004,2026-03-13,Hidratação,Camila,84.4,sim
+Juliana Souza,85900000004,2026-04-11,Hidratação,Camila,109.03,sim
+Juliana Souza,85900000004,2026-05-08,Hidratação,Camila,106.11,sim
+Juliana Souza,85900000004,2026-07-12,Hidratação,Camila,95.63,sim
+Juliana Souza,85900000004,2026-08-08,Hidratação,Camila,90.44,sim
+Juliana Souza,85900000004,2026-10-03,Hidratação,Camila,90.66,sim
+Juliana Souza,85900000004,2026-12-06,Corte feminino,Camila,85.69,sim
+Gabriela Rocha,85900000005,2025-04-01,Manicure,Regi,49.02,sim
+Gabriela Rocha,85900000005,2025-04-17,Manicure,Regi,46.81,sim
+Gabriela Rocha,85900000005,2025-05-06,Manicure,Regi,41.81,sim
+Gabriela Rocha,85900000005,2025-06-08,Hidratação,Regi,41.13,sim
+Gabriela Rocha,85900000005,2025-07-04,Manicure,Regi,47.05,sim
+Gabriela Rocha,85900000005,2025-07-22,Escova,Regi,44.63,sim
+Gabriela Rocha,85900000005,2025-08-19,Manicure,Regi,45.01,sim
+Gabriela Rocha,85900000005,2025-09-20,Manicure,Regi,50.87,sim
+Gabriela Rocha,85900000005,2025-10-07,Manicure,Regi,34.39,sim
+Gabriela Rocha,85900000005,2025-11-15,Manicure,Regi,35.85,sim
+Gabriela Rocha,85900000005,2025-12-22,Escova,Regi,48.87,sim
+Gabriela Rocha,85900000005,2026-01-10,Manicure,Regi,39.27,sim
+Gabriela Rocha,85900000005,2026-01-30,Manicure,Regi,38.67,sim
+Gabriela Rocha,85900000005,2026-02-25,Hidratação,Regi,40.37,sim
+Gabriela Rocha,85900000005,2026-03-24,Manicure,Regi,50.28,sim
+Gabriela Rocha,85900000005,2026-04-19,Manicure,Regi,43.03,sim
+Gabriela Rocha,85900000005,2026-05-19,Manicure,Regi,34.34,sim
+Gabriela Rocha,85900000005,2026-06-15,Corte feminino,Regi,47.97,sim
+Gabriela Rocha,85900000005,2026-07-02,Manicure,Regi,47.05,sim
+Gabriela Rocha,85900000005,2026-08-02,Manicure,Regi,43.33,sim
+Gabriela Rocha,85900000005,2026-09-02,Manicure,Regi,35.91,sim
+Gabriela Rocha,85900000005,2026-10-03,Manicure,Regi,38.98,sim
+Gabriela Rocha,85900000005,2026-11-10,Manicure,Regi,44.11,sim
+Gabriela Rocha,85900000005,2026-12-18,Manicure,Regi,41.98,sim
+Sabrina Barros,85900000006,2025-07-13,Manicure,Naty,38.46,sim
+Sabrina Barros,85900000006,2025-08-03,Manicure,Naty,50.7,sim
+Sabrina Barros,85900000006,2025-08-27,Manicure,Naty,37.65,sim
+Sabrina Barros,85900000006,2025-09-16,Manicure,Naty,41.06,sim
+Sabrina Barros,85900000006,2025-10-05,Manicure,Naty,41.71,sim
+Sabrina Barros,85900000006,2025-10-23,Manicure,Naty,36.2,sim
+Sabrina Barros,85900000006,2025-11-15,Manicure,Naty,45.58,sim
+Sabrina Barros,85900000006,2025-12-04,Manicure,Naty,36.47,sim
+Sabrina Barros,85900000006,2025-12-24,Manicure,Naty,35.69,sim
+Sabrina Barros,85900000006,2026-01-17,Hidratação,Naty,48.98,sim
+Sabrina Barros,85900000006,2026-02-04,Manicure,Naty,43.28,sim
+Sabrina Barros,85900000006,2026-02-23,Coloração,Naty,35.66,sim
+Sabrina Barros,85900000006,2026-03-14,Manicure,Naty,42.26,sim
+Sabrina Barros,85900000006,2026-04-05,Manicure,Naty,43.31,sim
+Sabrina Barros,85900000006,2026-04-24,Manicure,Naty,36.03,sim
+Sabrina Barros,85900000006,2026-05-18,Manicure,Naty,49.78,sim
+Sabrina Barros,85900000006,2026-06-04,Manicure,Naty,50.31,sim
+Eduarda Alves,85900000007,2025-05-31,Hidratação,Camila,104.87,sim
+Eduarda Alves,85900000007,2025-06-22,Hidratação,Camila,83.93,sim
+Eduarda Alves,85900000007,2025-08-21,Hidratação,Camila,77.18,sim
+Eduarda Alves,85900000007,2025-09-12,Hidratação,Camila,101.13,sim
+Eduarda Alves,85900000007,2025-10-10,Hidratação,Camila,81.43,sim
+Eduarda Alves,85900000007,2025-10-28,Hidratação,Camila,93.42,sim
+Eduarda Alves,85900000007,2025-12-28,Hidratação,Camila,78.25,sim
+Eduarda Alves,85900000007,2026-02-18,Hidratação,Camila,115.75,sim
+Eduarda Alves,85900000007,2026-03-20,Coloração,Camila,101.96,sim
+Eduarda Alves,85900000007,2026-05-02,Hidratação,Camila,94.55,sim
+Eduarda Alves,85900000007,2026-06-21,Hidratação,Camila,109.05,sim
+Eduarda Alves,85900000007,2026-08-25,Corte feminino,Camila,106.19,sim
+Eduarda Alves,85900000007,2026-10-08,Mechas,Camila,86.45,sim
+Eduarda Alves,85900000007,2026-11-16,Hidratação,Camila,102.83,sim
+Tatiana Alves,85900000008,2025-11-04,Manicure,Camila,40.26,sim
+Tatiana Alves,85900000008,2025-11-21,Corte feminino,Camila,45.26,sim
+Tatiana Alves,85900000008,2025-12-15,Manicure,Camila,35.0,sim
+Tatiana Alves,85900000008,2026-01-06,Manicure,Camila,43.11,sim
+Tatiana Alves,85900000008,2026-01-30,Manicure,Camila,46.47,sim
+Tatiana Alves,85900000008,2026-02-16,Coloração,Camila,42.02,sim
+Tatiana Alves,85900000008,2026-03-07,Manicure,Camila,51.51,sim
+Tatiana Alves,85900000008,2026-03-28,Manicure,Camila,51.38,sim
+Larissa Lima,85900000009,2025-07-01,Corte feminino,Camila,76.93,sim
+Larissa Lima,85900000009,2025-09-21,Corte feminino,Camila,73.18,sim
+Larissa Lima,85900000009,2025-11-29,Corte feminino,Camila,78.79,sim
+Larissa Lima,85900000009,2026-02-09,Manicure,Camila,98.72,sim
+Larissa Lima,85900000009,2026-03-19,Corte feminino,Camila,96.23,sim
+Larissa Lima,85900000009,2026-05-27,Corte feminino,Camila,93.94,sim
+Larissa Lima,85900000009,2026-07-28,Corte feminino,Camila,90.27,sim
+Larissa Lima,85900000009,2026-09-03,Corte feminino,Camila,93.74,sim
+Larissa Lima,85900000009,2026-11-05,Corte feminino,Camila,93.24,sim
+Sabrina Moura,85900000010,2025-05-06,Corte feminino,Regi,36.4,sim
+Sabrina Moura,85900000010,2025-05-25,Mechas,Regi,44.05,sim
+Sabrina Moura,85900000010,2025-06-16,Manicure,Regi,46.25,sim
+Sabrina Moura,85900000010,2025-07-06,Corte feminino,Regi,47.47,sim
+Sabrina Moura,85900000010,2025-07-27,Manicure,Regi,45.87,sim
+Sabrina Moura,85900000010,2025-08-13,Manicure,Regi,38.54,sim
+Sabrina Moura,85900000010,2025-08-30,Manicure,Regi,47.13,sim
+Sabrina Moura,85900000010,2025-09-17,Manicure,Regi,51.56,sim
+Sabrina Moura,85900000010,2025-10-07,Manicure,Regi,42.62,sim
+Sabrina Moura,85900000010,2025-10-29,Manicure,Regi,45.11,sim
+Sabrina Moura,85900000010,2025-11-20,Escova,Regi,39.97,sim
+Juliana Barros,85900000011,2026-01-29,Manicure,Naty,35.79,sim
+Juliana Barros,85900000011,2026-02-16,Manicure,Naty,46.76,sim
+Juliana Barros,85900000011,2026-03-07,Manicure,Naty,47.81,sim
+Juliana Barros,85900000011,2026-04-01,Manicure,Naty,39.61,sim
+Juliana Barros,85900000011,2026-04-18,Manicure,Naty,39.21,sim
+Juliana Barros,85900000011,2026-05-05,Manicure,Naty,51.9,sim
+Juliana Barros,85900000011,2026-05-30,Manicure,Naty,50.5,sim
+Juliana Barros,85900000011,2026-06-23,Corte feminino,Naty,36.55,sim
+Juliana Barros,85900000011,2026-07-14,Manicure,Naty,36.39,sim
+Juliana Barros,85900000011,2026-08-06,Manicure,Naty,49.96,sim
+Juliana Barros,85900000011,2026-08-28,Manicure,Naty,50.16,sim
+Juliana Barros,85900000011,2026-09-17,Corte feminino,Naty,51.1,sim
+Juliana Barros,85900000011,2026-10-09,Manicure,Naty,47.09,sim
+Juliana Barros,85900000011,2026-10-29,Manicure,Naty,36.18,sim
+Juliana Barros,85900000011,2026-11-17,Manicure,Naty,40.09,sim
+Juliana Barros,85900000011,2026-12-07,Manicure,Naty,37.52,sim
+Juliana Barros,85900000011,2026-12-23,Manicure,Naty,38.56,sim
+Mariana Barros,85900000012,2026-12-04,Corte feminino,Camila,69.86,sim
+Eduarda Costa,85900000013,2025-11-24,Coloração,Jana,229.35,sim
+Eduarda Costa,85900000013,2026-01-01,Coloração,Jana,226.6,sim
+Eduarda Costa,85900000013,2026-05-01,Coloração,Jana,207.14,sim
+Eduarda Costa,85900000013,2026-06-13,Coloração,Jana,227.68,sim
+Eduarda Costa,85900000013,2026-09-16,Coloração,Jana,235.07,sim
+Tatiana Lima,85900000014,2025-10-08,Escova,Jana,77.36,sim
+Tatiana Lima,85900000014,2025-11-07,Escova,Jana,59.12,sim
+Tatiana Lima,85900000014,2025-12-21,Escova,Jana,55.52,sim
+Tatiana Lima,85900000014,2026-01-15,Escova,Jana,75.46,sim
+Tatiana Lima,85900000014,2026-02-25,Escova,Jana,75.47,sim
+Tatiana Lima,85900000014,2026-05-01,Escova,Jana,54.77,sim
+Tatiana Lima,85900000014,2026-05-28,Coloração,Jana,66.01,sim
+Tatiana Lima,85900000014,2026-06-30,Escova,Jana,72.85,sim
+Tatiana Lima,85900000014,2026-07-27,Mechas,Jana,61.34,sim
+Tatiana Lima,85900000014,2026-09-18,Escova,Jana,58.3,sim
+Tatiana Lima,85900000014,2026-11-11,Escova,Jana,66.51,sim
+Tatiana Lima,85900000014,2026-12-16,Escova,Jana,65.29,sim
+Gabriela Souza,85900000015,2025-04-05,Coloração,Naty,271.02,sim
+Gabriela Souza,85900000015,2025-08-02,Corte feminino,Naty,229.09,sim
+Gabriela Souza,85900000015,2025-11-19,Coloração,Naty,282.86,sim
+Gabriela Souza,85900000015,2026-02-10,Manicure,Naty,271.69,sim
+Gabriela Souza,85900000015,2026-06-19,Coloração,Naty,197.8,sim
+Gabriela Souza,85900000015,2026-08-08,Coloração,Naty,254.53,sim
+Gabriela Souza,85900000015,2026-12-12,Coloração,Naty,251.09,sim
+Paula Souza,85900000016,2025-12-27,Manicure,Regi,45.62,sim
+Paula Souza,85900000016,2026-01-15,Coloração,Regi,43.51,sim
+Paula Souza,85900000016,2026-02-04,Manicure,Regi,35.79,sim
+Paula Souza,85900000016,2026-02-23,Manicure,Regi,37.45,sim
+Paula Souza,85900000016,2026-03-13,Manicure,Regi,34.02,sim
+Paula Souza,85900000016,2026-04-03,Manicure,Regi,39.01,sim
+Paula Souza,85900000016,2026-04-22,Manicure,Regi,38.36,sim
+Paula Souza,85900000016,2026-05-13,Manicure,Regi,34.53,sim
+Paula Souza,85900000016,2026-06-02,Manicure,Regi,35.0,sim
+Paula Souza,85900000016,2026-06-20,Manicure,Regi,45.65,sim
+Paula Souza,85900000016,2026-07-07,Manicure,Regi,41.64,sim
+Paula Souza,85900000016,2026-07-26,Manicure,Regi,46.52,sim
+Paula Souza,85900000016,2026-08-17,Manicure,Regi,41.13,sim
+Paula Souza,85900000016,2026-09-02,Manicure,Regi,49.21,sim
+Paula Souza,85900000016,2026-09-19,Manicure,Regi,37.61,sim
+Paula Souza,85900000016,2026-10-12,Mechas,Regi,37.99,sim
+Paula Souza,85900000016,2026-11-04,Manicure,Regi,51.13,sim
+Paula Souza,85900000016,2026-11-24,Escova,Regi,42.73,sim
+Paula Souza,85900000016,2026-12-18,Manicure,Regi,36.63,sim
+Gabriela Silva,85900000017,2025-03-03,Manicure,Naty,50.17,nao
+Gabriela Silva,85900000017,2025-04-14,Manicure,Naty,51.96,nao
+Gabriela Silva,85900000017,2025-05-27,Manicure,Naty,37.34,nao
+Gabriela Silva,85900000017,2025-07-10,Manicure,Naty,34.57,nao
+Gabriela Silva,85900000017,2025-08-13,Manicure,Naty,40.73,nao
+Gabriela Silva,85900000017,2025-09-05,Corte feminino,Naty,35.41,nao
+Gabriela Silva,85900000017,2025-09-20,Manicure,Naty,49.93,nao
+Gabriela Silva,85900000017,2025-10-21,Manicure,Naty,40.84,nao
+Gabriela Silva,85900000017,2025-11-28,Manicure,Naty,48.47,nao
+Gabriela Silva,85900000017,2025-12-13,Manicure,Naty,37.52,nao
+Gabriela Silva,85900000017,2026-01-12,Manicure,Naty,39.82,nao
+Gabriela Silva,85900000017,2026-02-18,Manicure,Naty,45.37,nao
+Gabriela Silva,85900000017,2026-03-10,Manicure,Naty,41.29,nao
+Gabriela Silva,85900000017,2026-04-04,Manicure,Naty,48.46,nao
+Gabriela Silva,85900000017,2026-04-18,Corte feminino,Naty,50.17,nao
+Gabriela Silva,85900000017,2026-05-11,Manicure,Naty,51.24,nao
+Gabriela Silva,85900000017,2026-06-13,Manicure,Naty,46.9,nao
+Gabriela Silva,85900000017,2026-07-06,Manicure,Naty,34.07,nao
+Gabriela Silva,85900000017,2026-08-12,Manicure,Naty,45.41,nao
+Gabriela Silva,85900000017,2026-09-25,Escova,Naty,35.93,nao
+Gabriela Silva,85900000017,2026-10-31,Manicure,Naty,47.97,nao
+Gabriela Silva,85900000017,2026-12-09,Manicure,Naty,48.67,nao
+Gabriela Silva,85900000017,2026-12-26,Manicure,Naty,34.16,nao
+Juliana Lima,85900000018,2025-09-19,Manicure,Naty,44.72,sim
+Juliana Lima,85900000018,2025-10-10,Manicure,Naty,36.88,sim
+Juliana Lima,85900000018,2025-10-30,Manicure,Naty,42.67,sim
+Juliana Lima,85900000018,2025-11-20,Mechas,Naty,49.9,sim
+Juliana Lima,85900000018,2025-12-15,Manicure,Naty,35.51,sim
+Juliana Lima,85900000018,2026-01-01,Manicure,Naty,46.78,sim
+Juliana Lima,85900000018,2026-01-21,Manicure,Naty,41.5,sim
+Juliana Lima,85900000018,2026-02-12,Manicure,Naty,47.46,sim
+Juliana Lima,85900000018,2026-03-07,Manicure,Naty,36.18,sim
+Juliana Lima,85900000018,2026-03-30,Manicure,Naty,44.2,sim
+Juliana Lima,85900000018,2026-04-18,Manicure,Naty,37.59,sim
+Juliana Lima,85900000018,2026-05-06,Manicure,Naty,36.76,sim
+Juliana Lima,85900000018,2026-05-30,Manicure,Naty,39.87,sim
+Juliana Lima,85900000018,2026-06-19,Manicure,Naty,43.13,sim
+Juliana Lima,85900000018,2026-07-07,Manicure,Naty,45.76,sim
+Juliana Lima,85900000018,2026-08-01,Mechas,Naty,49.89,sim
+Juliana Lima,85900000018,2026-08-19,Manicure,Naty,40.73,sim
+Juliana Lima,85900000018,2026-09-12,Manicure,Naty,34.91,sim
+Juliana Lima,85900000018,2026-10-03,Manicure,Naty,37.49,sim
+Juliana Lima,85900000018,2026-10-20,Manicure,Naty,37.2,sim
+Juliana Lima,85900000018,2026-11-10,Manicure,Naty,45.97,sim
+Juliana Lima,85900000018,2026-11-26,Manicure,Naty,46.77,sim
+Juliana Lima,85900000018,2026-12-15,Coloração,Naty,36.54,sim
+Isabela Silva,85900000019,2025-09-15,Coloração,Naty,35.4,sim
+Isabela Silva,85900000019,2025-10-02,Manicure,Naty,42.7,sim
+Isabela Silva,85900000019,2025-10-22,Manicure,Naty,45.95,sim
+Isabela Silva,85900000019,2025-11-09,Manicure,Naty,45.76,sim
+Isabela Silva,85900000019,2025-11-29,Manicure,Naty,51.79,sim
+Isabela Silva,85900000019,2025-12-21,Manicure,Naty,34.92,sim
+Isabela Silva,85900000019,2026-01-13,Manicure,Naty,41.45,sim
+Isabela Silva,85900000019,2026-01-29,Manicure,Naty,48.44,sim
+Isabela Silva,85900000019,2026-02-20,Manicure,Naty,41.29,sim
+Isabela Silva,85900000019,2026-03-16,Manicure,Naty,36.82,sim
+Isabela Silva,85900000019,2026-04-02,Manicure,Naty,49.89,sim
+Isabela Silva,85900000019,2026-04-22,Corte feminino,Naty,34.93,sim
+Isabela Silva,85900000019,2026-05-09,Manicure,Naty,41.14,sim
+Isabela Silva,85900000019,2026-05-30,Manicure,Naty,47.27,sim
+Isabela Silva,85900000019,2026-06-17,Manicure,Naty,36.91,sim
+Carla Souza,85900000020,2025-11-20,Mechas,Jana,512.27,sim
+Carla Souza,85900000020,2026-02-01,Mechas,Jana,491.79,sim
+Yasmin Lima,85900000021,2025-04-21,Escova,Naty,78.19,sim
+Yasmin Lima,85900000021,2025-05-26,Coloração,Naty,81.48,sim
+Yasmin Lima,85900000021,2025-06-21,Hidratação,Naty,112.84,sim
+Yasmin Lima,85900000021,2025-07-15,Hidratação,Naty,107.18,sim
+Yasmin Lima,85900000021,2025-08-08,Hidratação,Naty,81.27,sim
+Yasmin Lima,85900000021,2025-09-08,Hidratação,Naty,101.9,sim
+Yasmin Lima,85900000021,2025-10-05,Hidratação,Naty,100.1,sim
+Yasmin Lima,85900000021,2025-11-03,Hidratação,Naty,94.59,sim
+Yasmin Lima,85900000021,2025-12-02,Manicure,Naty,116.44,sim
+Yasmin Lima,85900000021,2025-12-31,Hidratação,Naty,101.55,sim
+Yasmin Lima,85900000021,2026-02-02,Hidratação,Naty,109.33,sim
+Yasmin Lima,85900000021,2026-03-02,Coloração,Naty,93.94,sim
+Paula Moura,85900000022,2025-12-25,Manicure,Regi,48.0,nao
+Paula Moura,85900000022,2026-01-15,Manicure,Regi,50.11,nao
+Paula Moura,85900000022,2026-02-06,Manicure,Regi,34.47,nao
+Paula Moura,85900000022,2026-02-23,Manicure,Regi,46.47,nao
+Paula Moura,85900000022,2026-03-12,Mechas,Regi,39.18,nao
+Paula Moura,85900000022,2026-04-04,Manicure,Regi,46.35,nao
+Paula Moura,85900000022,2026-04-26,Manicure,Regi,48.99,nao
+Paula Moura,85900000022,2026-05-17,Manicure,Regi,39.83,nao
+Paula Moura,85900000022,2026-06-07,Manicure,Regi,42.22,nao
+Paula Moura,85900000022,2026-06-25,Manicure,Regi,42.64,nao
+Paula Moura,85900000022,2026-07-16,Manicure,Regi,38.27,nao
+Paula Moura,85900000022,2026-08-04,Mechas,Regi,36.9,nao
+Paula Moura,85900000022,2026-08-28,Manicure,Regi,50.12,nao
+Paula Moura,85900000022,2026-09-15,Manicure,Regi,36.07,nao
+Paula Moura,85900000022,2026-10-06,Manicure,Regi,40.48,nao
+Paula Moura,85900000022,2026-10-30,Manicure,Regi,44.44,nao
+Paula Moura,85900000022,2026-11-23,Manicure,Regi,45.34,nao
+Paula Moura,85900000022,2026-12-13,Manicure,Regi,38.77,nao
+Vanessa Lima,85900000023,2025-07-18,Coloração,Camila,238.09,sim
+Vanessa Lima,85900000023,2025-09-11,Coloração,Camila,273.16,sim
+Karen Silva,85900000024,2025-10-04,Hidratação,Regi,97.26,sim
+Karen Silva,85900000024,2025-11-07,Escova,Regi,101.31,sim
+Karen Silva,85900000024,2025-12-01,Manicure,Regi,90.88,sim
+Karen Silva,85900000024,2025-12-26,Hidratação,Regi,85.58,sim
+Karen Silva,85900000024,2026-01-26,Hidratação,Regi,84.77,sim
+Karen Silva,85900000024,2026-02-26,Hidratação,Regi,81.96,sim
+Karen Silva,85900000024,2026-04-02,Hidratação,Regi,82.55,sim
+Karen Silva,85900000024,2026-04-27,Hidratação,Regi,111.79,sim
+Karen Silva,85900000024,2026-05-30,Hidratação,Regi,87.2,sim
+Karen Silva,85900000024,2026-06-23,Hidratação,Regi,99.27,sim
+Karen Silva,85900000024,2026-07-21,Hidratação,Regi,94.47,sim
+Karen Silva,85900000024,2026-08-25,Hidratação,Regi,86.56,sim
+Karen Silva,85900000024,2026-09-28,Manicure,Regi,77.52,sim
+Karen Silva,85900000024,2026-10-24,Corte feminino,Regi,77.0,sim
+Karen Silva,85900000024,2026-11-23,Hidratação,Regi,82.26,sim
+Karen Silva,85900000024,2026-12-19,Hidratação,Regi,97.03,sim
+Yasmin Lima,85900000025,2025-04-15,Manicure,Camila,48.09,nao
+Yasmin Lima,85900000025,2025-05-07,Mechas,Camila,47.41,nao
+Yasmin Lima,85900000025,2025-05-27,Manicure,Camila,42.14,nao
+Yasmin Lima,85900000025,2025-06-14,Escova,Camila,45.59,nao
+Yasmin Lima,85900000025,2025-07-01,Manicure,Camila,50.65,nao
+Yasmin Lima,85900000025,2025-07-25,Manicure,Camila,34.95,nao
+Yasmin Lima,85900000025,2025-08-16,Manicure,Camila,46.34,nao
+Yasmin Lima,85900000025,2025-09-09,Manicure,Camila,39.32,nao
+Yasmin Lima,85900000025,2025-10-03,Manicure,Camila,35.54,nao
+Yasmin Lima,85900000025,2025-10-24,Escova,Camila,49.15,nao
+Yasmin Lima,85900000025,2025-11-11,Coloração,Camila,37.45,nao
+Yasmin Lima,85900000025,2025-12-01,Manicure,Camila,40.83,nao
+Yasmin Lima,85900000025,2025-12-24,Manicure,Camila,51.67,nao
+Yasmin Lima,85900000025,2026-01-16,Manicure,Camila,42.5,nao
+Yasmin Lima,85900000025,2026-02-06,Corte feminino,Camila,41.87,nao
+Yasmin Lima,85900000025,2026-02-28,Manicure,Camila,39.54,nao
+Yasmin Lima,85900000025,2026-03-18,Manicure,Camila,35.4,nao
+Yasmin Lima,85900000025,2026-04-11,Corte feminino,Camila,36.01,nao
+Yasmin Lima,85900000025,2026-05-03,Escova,Camila,46.61,nao
+Yasmin Lima,85900000025,2026-05-20,Hidratação,Camila,45.41,nao
+Yasmin Lima,85900000025,2026-06-11,Manicure,Camila,35.18,nao
+Yasmin Lima,85900000025,2026-07-02,Manicure,Camila,48.72,nao
+Yasmin Lima,85900000025,2026-07-25,Manicure,Camila,35.19,nao
+Yasmin Lima,85900000025,2026-08-18,Manicure,Camila,51.0,nao
+Yasmin Lima,85900000025,2026-09-04,Manicure,Camila,36.02,nao
+Yasmin Lima,85900000025,2026-09-21,Manicure,Camila,48.62,nao
+Yasmin Lima,85900000025,2026-10-13,Manicure,Camila,45.37,nao
+Yasmin Lima,85900000025,2026-11-01,Corte feminino,Camila,48.26,nao
+Yasmin Lima,85900000025,2026-11-23,Manicure,Camila,40.06,nao
+Yasmin Lima,85900000025,2026-12-11,Manicure,Camila,50.74,nao
+Larissa Pereira,85900000026,2026-12-20,Manicure,Jana,47.91,sim
+Beatriz Moura,85900000027,2026-01-14,Corte feminino,Naty,43.42,sim
+Beatriz Moura,85900000027,2026-02-02,Manicure,Naty,34.97,sim
+Beatriz Moura,85900000027,2026-02-21,Hidratação,Naty,48.34,sim
+Beatriz Moura,85900000027,2026-03-11,Manicure,Naty,40.25,sim
+Beatriz Moura,85900000027,2026-04-03,Manicure,Naty,50.99,sim
+Beatriz Moura,85900000027,2026-04-22,Manicure,Naty,46.59,sim
+Beatriz Moura,85900000027,2026-05-12,Hidratação,Naty,47.8,sim
+Beatriz Moura,85900000027,2026-06-01,Manicure,Naty,44.1,sim
+Beatriz Moura,85900000027,2026-06-18,Manicure,Naty,35.71,sim
+Beatriz Moura,85900000027,2026-07-12,Manicure,Naty,47.41,sim
+Beatriz Moura,85900000027,2026-08-01,Manicure,Naty,40.7,sim
+Beatriz Moura,85900000027,2026-08-20,Manicure,Naty,43.81,sim
+Beatriz Moura,85900000027,2026-09-07,Manicure,Naty,45.35,sim
+Eduarda Moura,85900000028,2025-09-15,Manicure,Regi,42.11,sim
+Eduarda Moura,85900000028,2025-10-16,Manicure,Regi,42.34,sim
+Eduarda Moura,85900000028,2025-11-20,Manicure,Regi,38.16,sim
+Eduarda Moura,85900000028,2025-12-13,Manicure,Regi,46.54,sim
+Eduarda Moura,85900000028,2026-01-11,Manicure,Regi,47.59,sim
+Eduarda Moura,85900000028,2026-02-20,Manicure,Regi,47.02,sim
+Eduarda Moura,85900000028,2026-04-06,Manicure,Regi,44.85,sim
+Eduarda Moura,85900000028,2026-04-30,Manicure,Regi,51.2,sim
+Eduarda Moura,85900000028,2026-05-21,Manicure,Regi,51.91,sim
+Eduarda Moura,85900000028,2026-06-08,Manicure,Regi,37.52,sim
+Eduarda Moura,85900000028,2026-06-25,Coloração,Regi,47.2,sim
+Eduarda Moura,85900000028,2026-07-22,Hidratação,Regi,50.41,sim
+Eduarda Moura,85900000028,2026-08-13,Manicure,Regi,42.35,sim
+Eduarda Moura,85900000028,2026-08-26,Manicure,Regi,41.86,sim
+Eduarda Moura,85900000028,2026-09-15,Manicure,Regi,39.33,sim
+Eduarda Moura,85900000028,2026-09-28,Manicure,Regi,47.29,sim
+Eduarda Moura,85900000028,2026-10-10,Manicure,Regi,49.35,sim
+Eduarda Moura,85900000028,2026-11-15,Manicure,Regi,45.65,sim
+Eduarda Moura,85900000028,2026-12-26,Manicure,Regi,45.74,sim
+Vanessa Costa,85900000029,2025-07-12,Hidratação,Naty,80.46,sim
+Vanessa Costa,85900000029,2025-08-10,Hidratação,Naty,105.38,sim
+Vanessa Costa,85900000029,2025-09-10,Hidratação,Naty,93.65,sim
+Vanessa Costa,85900000029,2025-10-09,Hidratação,Naty,93.08,sim
+Vanessa Costa,85900000029,2025-11-10,Hidratação,Naty,83.91,sim
+Vanessa Costa,85900000029,2025-12-11,Hidratação,Naty,92.24,sim
+Vanessa Costa,85900000029,2026-01-09,Hidratação,Naty,78.04,sim
+Vanessa Costa,85900000029,2026-02-08,Escova,Naty,97.53,sim
+Vanessa Rocha,85900000030,2025-06-12,Manicure,Naty,41.39,nao
+Vanessa Rocha,85900000030,2025-07-06,Manicure,Naty,46.32,nao
+Vanessa Rocha,85900000030,2025-07-26,Manicure,Naty,36.2,nao
+Vanessa Rocha,85900000030,2025-08-20,Manicure,Naty,35.02,nao
+Vanessa Rocha,85900000030,2025-09-08,Manicure,Naty,34.24,nao
+Vanessa Rocha,85900000030,2025-09-28,Manicure,Naty,46.57,nao
+Vanessa Rocha,85900000030,2025-10-17,Manicure,Naty,38.04,nao
+Vanessa Rocha,85900000030,2025-11-09,Manicure,Naty,43.49,nao
+Vanessa Rocha,85900000030,2025-11-27,Manicure,Naty,41.06,nao
+Vanessa Rocha,85900000030,2025-12-15,Corte feminino,Naty,48.57,nao
+Vanessa Rocha,85900000030,2026-01-06,Manicure,Naty,44.12,nao
+Vanessa Rocha,85900000030,2026-01-24,Manicure,Naty,40.36,nao
+Vanessa Rocha,85900000030,2026-02-15,Manicure,Naty,48.69,nao
+Vanessa Rocha,85900000030,2026-03-07,Manicure,Naty,43.87,nao
+Rafaela Pereira,85900000031,2025-03-15,Escova,Camila,64.0,sim
+Rafaela Pereira,85900000031,2025-04-17,Escova,Camila,60.67,sim
+Rafaela Pereira,85900000031,2025-05-18,Escova,Camila,64.09,sim
+Rafaela Pereira,85900000031,2025-06-18,Coloração,Camila,55.12,sim
+Rafaela Pereira,85900000031,2025-07-15,Escova,Camila,53.3,sim
+Rafaela Pereira,85900000031,2025-08-14,Escova,Camila,76.45,sim
+Rafaela Pereira,85900000031,2025-09-13,Escova,Camila,66.73,sim
+Rafaela Pereira,85900000031,2025-10-14,Escova,Camila,52.94,sim
+Rafaela Pereira,85900000031,2025-11-10,Escova,Camila,66.62,sim
+Rafaela Pereira,85900000031,2025-12-14,Mechas,Camila,60.35,sim
+Rafaela Pereira,85900000031,2026-01-08,Escova,Camila,72.38,sim
+Yasmin Souza,85900000032,2025-03-12,Mechas,Camila,103.68,sim
+Yasmin Souza,85900000032,2025-04-06,Mechas,Camila,85.98,sim
+Yasmin Souza,85900000032,2025-05-01,Hidratação,Camila,78.87,sim
+Yasmin Souza,85900000032,2025-05-30,Mechas,Camila,86.49,sim
+Yasmin Souza,85900000032,2025-06-24,Hidratação,Camila,106.25,sim
+Yasmin Souza,85900000032,2025-07-19,Hidratação,Camila,104.68,sim
+Yasmin Souza,85900000032,2025-08-17,Hidratação,Camila,95.36,sim
+Yasmin Souza,85900000032,2025-09-15,Hidratação,Camila,103.88,sim
+Yasmin Souza,85900000032,2025-10-11,Hidratação,Camila,102.68,sim
+Yasmin Souza,85900000032,2025-11-04,Hidratação,Camila,114.23,sim
+Yasmin Souza,85900000032,2025-12-01,Hidratação,Camila,97.18,sim
+Yasmin Souza,85900000032,2025-12-30,Hidratação,Camila,77.87,sim
+Yasmin Souza,85900000032,2026-01-31,Hidratação,Camila,90.21,sim
+Yasmin Souza,85900000032,2026-03-06,Hidratação,Camila,95.72,sim
+Yasmin Souza,85900000032,2026-04-05,Hidratação,Camila,85.03,sim
+Yasmin Souza,85900000032,2026-05-04,Hidratação,Camila,98.94,sim
+Yasmin Souza,85900000032,2026-06-06,Hidratação,Camila,110.02,sim
+Yasmin Souza,85900000032,2026-07-04,Hidratação,Camila,87.5,sim
+Yasmin Souza,85900000032,2026-08-03,Hidratação,Camila,103.01,sim
+Yasmin Souza,85900000032,2026-09-05,Hidratação,Camila,89.34,sim
+Yasmin Souza,85900000032,2026-10-02,Hidratação,Camila,102.21,sim
+Yasmin Souza,85900000032,2026-11-04,Hidratação,Camila,98.95,sim
+Yasmin Souza,85900000032,2026-12-02,Hidratação,Camila,92.64,sim
+Beatriz Costa,85900000033,2025-05-27,Mechas,Regi,558.42,sim
+Beatriz Costa,85900000033,2025-08-28,Mechas,Regi,453.9,sim
+Paula Lima,85900000034,2026-11-25,Corte feminino,Naty,91.61,sim
+Eduarda Oliveira,85900000035,2026-12-10,Manicure,Camila,41.75,sim
+Beatriz Rocha,85900000036,2025-01-29,Manicure,Regi,41.28,sim
+Beatriz Rocha,85900000036,2025-02-15,Manicure,Regi,44.69,sim
+Beatriz Rocha,85900000036,2025-03-12,Manicure,Regi,36.8,sim
+Beatriz Rocha,85900000036,2025-04-04,Manicure,Regi,35.49,sim
+Beatriz Rocha,85900000036,2025-04-24,Manicure,Regi,45.28,sim
+Beatriz Rocha,85900000036,2025-05-14,Hidratação,Regi,36.19,sim
+Beatriz Rocha,85900000036,2025-06-07,Corte feminino,Regi,36.32,sim
+Beatriz Rocha,85900000036,2025-06-23,Manicure,Regi,38.36,sim
+Beatriz Rocha,85900000036,2025-07-15,Corte feminino,Regi,40.59,sim
+Beatriz Rocha,85900000036,2025-08-07,Manicure,Regi,36.61,sim
+Beatriz Rocha,85900000036,2025-08-30,Manicure,Regi,44.03,sim
+Beatriz Rocha,85900000036,2025-09-19,Manicure,Regi,50.02,sim
+Beatriz Rocha,85900000036,2025-10-13,Corte feminino,Regi,34.21,sim
+Beatriz Rocha,85900000036,2025-10-29,Manicure,Regi,48.71,sim
+Beatriz Rocha,85900000036,2025-11-15,Manicure,Regi,47.13,sim
+Beatriz Rocha,85900000036,2025-12-03,Manicure,Regi,42.75,sim
+Beatriz Rocha,85900000036,2025-12-20,Manicure,Regi,44.35,sim
+Beatriz Rocha,85900000036,2026-01-09,Manicure,Regi,36.61,sim
+Beatriz Rocha,85900000036,2026-02-01,Manicure,Regi,45.61,sim
+Natalia Rocha,85900000037,2026-11-30,Hidratação,Jana,559.91,sim
+Karen Barros,85900000038,2025-04-28,Hidratação,Regi,112.47,sim
+Karen Barros,85900000038,2025-05-26,Hidratação,Regi,100.87,sim
+Karen Barros,85900000038,2025-06-29,Hidratação,Regi,87.97,sim
+Karen Barros,85900000038,2025-07-23,Hidratação,Regi,93.61,sim
+Karen Barros,85900000038,2025-08-23,Hidratação,Regi,112.44,sim
+Karen Barros,85900000038,2025-09-16,Hidratação,Regi,109.38,sim
+Karen Barros,85900000038,2025-10-20,Hidratação,Regi,87.59,sim
+Karen Barros,85900000038,2025-11-23,Hidratação,Regi,104.23,sim
+Karen Barros,85900000038,2025-12-27,Hidratação,Regi,79.95,sim
+Karen Barros,85900000038,2026-01-26,Hidratação,Regi,84.62,sim
+Karen Barros,85900000038,2026-02-28,Hidratação,Regi,85.98,sim
+Karen Barros,85900000038,2026-03-31,Hidratação,Regi,95.35,sim
+Karen Barros,85900000038,2026-04-26,Hidratação,Regi,106.92,sim
+Paula Moura,85900000039,2025-11-02,Corte feminino,Camila,99.86,sim
+Paula Moura,85900000039,2025-12-17,Corte feminino,Camila,89.22,sim
+Paula Moura,85900000039,2026-01-25,Escova,Camila,97.01,sim
+Paula Moura,85900000039,2026-03-07,Corte feminino,Camila,80.92,sim
+Paula Moura,85900000039,2026-04-26,Corte feminino,Camila,76.87,sim
+Paula Moura,85900000039,2026-06-17,Corte feminino,Camila,99.19,sim
+Paula Moura,85900000039,2026-07-29,Corte feminino,Camila,70.94,sim
+Paula Moura,85900000039,2026-09-08,Coloração,Camila,86.7,sim
+Paula Moura,85900000039,2026-10-14,Manicure,Camila,85.51,sim
+Isabela Oliveira,85900000040,2026-12-13,Escova,Regi,622.84,sim
+Ana Silva,85900000041,2026-11-22,Corte feminino,Camila,100.21,sim
+Mariana Souza,85900000042,2025-05-16,Hidratação,Regi,97.01,sim
+Mariana Souza,85900000042,2025-06-11,Hidratação,Regi,91.52,sim
+Mariana Souza,85900000042,2025-07-07,Hidratação,Regi,83.47,sim
+Mariana Souza,85900000042,2025-08-11,Hidratação,Regi,78.9,sim
+Mariana Souza,85900000042,2025-09-10,Corte feminino,Regi,86.95,sim
+Mariana Souza,85900000042,2025-10-10,Hidratação,Regi,107.35,sim
+Mariana Souza,85900000042,2025-11-08,Coloração,Regi,107.08,sim
+Mariana Souza,85900000042,2025-12-13,Hidratação,Regi,88.6,sim
+Mariana Souza,85900000042,2026-01-13,Hidratação,Regi,80.77,sim
+Mariana Souza,85900000042,2026-02-09,Hidratação,Regi,81.53,sim
+Mariana Souza,85900000042,2026-03-10,Escova,Regi,109.21,sim
+Mariana Souza,85900000042,2026-04-13,Hidratação,Regi,95.45,sim
+Mariana Souza,85900000042,2026-05-17,Hidratação,Regi,82.86,sim
+Mariana Souza,85900000042,2026-06-19,Manicure,Regi,111.6,sim
+Mariana Souza,85900000042,2026-07-23,Mechas,Regi,115.3,sim
+Mariana Souza,85900000042,2026-08-27,Hidratação,Regi,77.38,sim
+Mariana Souza,85900000042,2026-09-20,Hidratação,Regi,89.56,sim
+Mariana Souza,85900000042,2026-10-16,Coloração,Regi,82.28,sim
+Mariana Souza,85900000042,2026-11-11,Hidratação,Regi,94.78,sim
+Mariana Souza,85900000042,2026-12-15,Hidratação,Regi,82.55,sim
+Helena Lima,85900000043,2025-10-01,Mechas,Camila,71.93,sim
+Helena Lima,85900000043,2025-11-29,Corte feminino,Camila,73.52,sim
+Helena Lima,85900000043,2026-01-31,Corte feminino,Camila,96.35,sim
+Helena Lima,85900000043,2026-05-04,Corte feminino,Camila,98.07,sim
+Helena Lima,85900000043,2026-06-08,Corte feminino,Camila,102.95,sim
+Helena Lima,85900000043,2026-08-05,Corte feminino,Camila,76.59,sim
+Helena Lima,85900000043,2026-09-18,Corte feminino,Camila,82.96,sim
+Helena Lima,85900000043,2026-10-26,Corte feminino,Camila,103.23,sim
+Helena Lima,85900000043,2026-12-02,Corte feminino,Camila,83.92,sim
+Sabrina Lima,85900000044,2025-06-05,Mechas,Regi,604.99,sim
+Sabrina Lima,85900000044,2025-08-23,Mechas,Regi,437.82,sim
+Sabrina Lima,85900000044,2025-11-09,Mechas,Regi,561.71,sim
+Sabrina Lima,85900000044,2026-01-27,Corte feminino,Regi,600.09,sim
+Isabela Lima,85900000045,2025-03-04,Escova,Naty,56.46,sim
+Isabela Lima,85900000045,2025-03-28,Escova,Naty,62.02,sim
+Isabela Lima,85900000045,2025-04-29,Coloração,Naty,60.05,sim
+Isabela Lima,85900000045,2025-06-02,Escova,Naty,64.31,sim
+Isabela Lima,85900000045,2025-06-26,Escova,Naty,63.87,sim
+Isabela Lima,85900000045,2025-07-30,Escova,Naty,56.02,sim
+Isabela Lima,85900000045,2025-09-01,Escova,Naty,55.41,sim
+Yasmin Silva,85900000046,2026-12-17,Coloração,Jana,267.84,sim
+Karen Alves,85900000047,2026-01-05,Manicure,Regi,43.24,sim
+Karen Alves,85900000047,2026-01-26,Manicure,Regi,34.37,sim
+Karen Alves,85900000047,2026-02-19,Manicure,Regi,37.28,sim
+Karen Alves,85900000047,2026-03-08,Manicure,Regi,48.71,sim
+Karen Alves,85900000047,2026-03-25,Hidratação,Regi,47.3,sim
+Karen Alves,85900000047,2026-04-12,Manicure,Regi,45.46,sim
+Karen Alves,85900000047,2026-05-02,Manicure,Regi,42.0,sim
+Karen Alves,85900000047,2026-05-21,Escova,Regi,34.81,sim
+Karen Alves,85900000047,2026-06-07,Manicure,Regi,43.01,sim
+Karen Alves,85900000047,2026-06-26,Mechas,Regi,49.92,sim
+Karen Alves,85900000047,2026-07-17,Manicure,Regi,38.09,sim
+Karen Alves,85900000047,2026-08-08,Manicure,Regi,41.14,sim
+Karen Alves,85900000047,2026-09-01,Hidratação,Regi,41.0,sim
+Karen Alves,85900000047,2026-09-21,Manicure,Regi,43.46,sim
+Karen Alves,85900000047,2026-10-11,Manicure,Regi,47.98,sim
+Karen Alves,85900000047,2026-10-30,Manicure,Regi,40.03,sim
+Karen Alves,85900000047,2026-11-19,Manicure,Regi,48.48,sim
+Karen Alves,85900000047,2026-12-13,Manicure,Regi,49.26,sim
+Sabrina Lima,85900000048,2025-07-28,Corte feminino,Camila,98.0,sim
+Sabrina Lima,85900000048,2025-08-21,Hidratação,Camila,96.94,sim
+Sabrina Lima,85900000048,2025-09-14,Mechas,Camila,107.95,sim
+Sabrina Lima,85900000048,2025-10-19,Hidratação,Camila,109.28,sim
+Sabrina Lima,85900000048,2025-11-22,Hidratação,Camila,77.89,sim
+Sabrina Lima,85900000048,2025-12-23,Hidratação,Camila,103.98,sim
+Sabrina Lima,85900000048,2026-01-19,Hidratação,Camila,113.94,sim
+Sabrina Lima,85900000048,2026-02-19,Hidratação,Camila,97.57,sim
+Sabrina Lima,85900000048,2026-03-20,Hidratação,Camila,88.14,sim
+Sabrina Lima,85900000048,2026-04-16,Hidratação,Camila,81.38,sim
+Sabrina Lima,85900000048,2026-05-17,Hidratação,Camila,97.31,sim
+Sabrina Lima,85900000048,2026-06-13,Hidratação,Camila,98.12,sim
+Sabrina Lima,85900000048,2026-07-08,Escova,Camila,112.35,sim
+Sabrina Lima,85900000048,2026-08-11,Hidratação,Camila,87.6,sim
+Sabrina Lima,85900000048,2026-09-12,Hidratação,Camila,88.13,sim
+Sabrina Lima,85900000048,2026-10-11,Hidratação,Camila,85.48,sim
+Sabrina Lima,85900000048,2026-11-08,Hidratação,Camila,91.36,sim
+Sabrina Lima,85900000048,2026-12-12,Hidratação,Camila,95.85,sim
+Ana Costa,85900000049,2025-05-26,Coloração,Naty,188.18,sim
+Ana Costa,85900000049,2025-07-21,Coloração,Naty,210.62,sim
+Ana Costa,85900000049,2025-09-20,Coloração,Naty,215.2,sim
+Ana Costa,85900000049,2025-11-30,Coloração,Naty,263.44,sim
+Ana Costa,85900000049,2026-01-20,Coloração,Naty,230.56,sim
+Ana Costa,85900000049,2026-03-10,Coloração,Naty,230.55,sim
+Ana Costa,85900000049,2026-05-14,Escova,Naty,284.94,sim
+Ana Costa,85900000049,2026-07-17,Coloração,Naty,228.26,sim
+Ana Costa,85900000049,2026-09-19,Escova,Naty,248.01,sim
+Ana Costa,85900000049,2026-11-26,Coloração,Naty,238.26,sim
+Rafaela Oliveira,85900000050,2026-01-08,Hidratação,Naty,100.23,nao
+Rafaela Oliveira,85900000050,2026-02-18,Hidratação,Naty,99.66,nao
+Rafaela Oliveira,85900000050,2026-03-28,Hidratação,Naty,111.85,nao
+Rafaela Oliveira,85900000050,2026-05-14,Hidratação,Naty,94.82,nao
+Rafaela Oliveira,85900000050,2026-06-22,Hidratação,Naty,88.36,nao
+Rafaela Oliveira,85900000050,2026-07-28,Hidratação,Naty,92.07,nao
+Rafaela Oliveira,85900000050,2026-08-30,Hidratação,Naty,110.91,nao
+Rafaela Oliveira,85900000050,2026-10-10,Hidratação,Naty,83.96,nao
+Rafaela Oliveira,85900000050,2026-11-11,Manicure,Naty,91.77,nao
+Rafaela Oliveira,85900000050,2026-12-10,Hidratação,Naty,89.87,nao
+Yasmin Costa,85900000051,2026-12-21,Coloração,Naty,275.69,nao
+Tatiana Oliveira,85900000052,2025-06-10,Manicure,Jana,42.36,sim
+Tatiana Oliveira,85900000052,2025-06-23,Manicure,Jana,42.16,sim
+Tatiana Oliveira,85900000052,2025-07-05,Escova,Jana,35.78,sim
+Tatiana Oliveira,85900000052,2025-07-30,Manicure,Jana,44.1,sim
+Tatiana Oliveira,85900000052,2025-08-30,Manicure,Jana,51.36,sim
+Tatiana Oliveira,85900000052,2025-09-27,Manicure,Jana,45.24,sim
+Tatiana Oliveira,85900000052,2025-11-12,Manicure,Jana,43.54,sim
+Tatiana Oliveira,85900000052,2025-12-22,Coloração,Jana,40.6,sim
+Tatiana Oliveira,85900000052,2026-01-06,Manicure,Jana,37.16,sim
+Tatiana Oliveira,85900000052,2026-02-09,Manicure,Jana,40.18,sim
+Tatiana Oliveira,85900000052,2026-03-25,Manicure,Jana,51.48,sim
+Tatiana Oliveira,85900000052,2026-04-27,Manicure,Jana,48.69,sim
+Tatiana Oliveira,85900000052,2026-05-16,Manicure,Jana,41.42,sim
+Tatiana Oliveira,85900000052,2026-05-30,Manicure,Jana,35.92,sim
+Tatiana Oliveira,85900000052,2026-06-30,Manicure,Jana,47.01,sim
+Tatiana Oliveira,85900000052,2026-08-04,Corte feminino,Jana,39.52,sim
+Tatiana Oliveira,85900000052,2026-09-08,Coloração,Jana,41.16,sim
+Tatiana Oliveira,85900000052,2026-09-23,Corte feminino,Jana,37.54,sim
+Tatiana Oliveira,85900000052,2026-10-22,Manicure,Jana,38.79,sim
+Tatiana Oliveira,85900000052,2026-11-25,Manicure,Jana,51.95,sim
+Tatiana Oliveira,85900000052,2026-12-26,Manicure,Jana,36.19,sim
+Sabrina Souza,85900000053,2025-06-07,Corte feminino,Regi,83.5,sim
+Sabrina Souza,85900000053,2025-07-27,Corte feminino,Regi,92.64,sim
+Sabrina Souza,85900000053,2025-09-11,Escova,Regi,80.74,sim
+Sabrina Souza,85900000053,2025-10-20,Corte feminino,Regi,71.58,sim
+Sabrina Souza,85900000053,2025-12-11,Corte feminino,Regi,80.56,sim
+Sabrina Souza,85900000053,2026-01-24,Corte feminino,Regi,69.97,sim
+Sabrina Souza,85900000053,2026-03-17,Corte feminino,Regi,102.55,sim
+Sabrina Souza,85900000053,2026-04-29,Corte feminino,Regi,76.98,sim
+Sabrina Souza,85900000053,2026-06-04,Corte feminino,Regi,98.77,sim
+Sabrina Souza,85900000053,2026-07-15,Corte feminino,Regi,97.37,sim
+Sabrina Souza,85900000053,2026-08-25,Corte feminino,Regi,102.56,sim
+Sabrina Souza,85900000053,2026-10-08,Corte feminino,Regi,76.75,sim
+Sabrina Souza,85900000053,2026-11-20,Corte feminino,Regi,75.97,sim
+Rafaela Silva,85900000054,2025-08-30,Coloração,Regi,61.69,sim
+Rafaela Silva,85900000054,2025-09-27,Escova,Regi,74.53,sim
+Rafaela Silva,85900000054,2025-10-25,Escova,Regi,76.95,sim
+Rafaela Silva,85900000054,2025-11-23,Escova,Regi,65.95,sim
+Rafaela Silva,85900000054,2025-12-21,Escova,Regi,60.3,sim
+Rafaela Silva,85900000054,2026-01-19,Escova,Regi,51.68,sim
+Rafaela Silva,85900000054,2026-02-21,Escova,Regi,54.51,sim
+Rafaela Silva,85900000054,2026-03-19,Escova,Regi,72.26,sim
+Rafaela Silva,85900000054,2026-04-18,Escova,Regi,72.46,sim
+Rafaela Silva,85900000054,2026-05-14,Escova,Regi,56.84,sim
+Rafaela Silva,85900000054,2026-06-11,Escova,Regi,66.68,sim
+Rafaela Silva,85900000054,2026-07-08,Escova,Regi,56.52,sim
+Rafaela Silva,85900000054,2026-08-11,Escova,Regi,76.44,sim
+Rafaela Silva,85900000054,2026-09-15,Escova,Regi,62.89,sim
+Rafaela Silva,85900000054,2026-10-20,Escova,Regi,61.91,sim
+Rafaela Silva,85900000054,2026-11-19,Corte feminino,Regi,69.3,sim
+Rafaela Silva,85900000054,2026-12-14,Escova,Regi,70.87,sim
+Ana Barros,85900000055,2025-03-03,Escova,Camila,59.67,nao
+Ana Barros,85900000055,2025-04-03,Manicure,Camila,75.67,nao
+Ana Barros,85900000055,2025-05-06,Escova,Camila,56.21,nao
+Ana Barros,85900000055,2025-06-07,Coloração,Camila,54.41,nao
+Ana Barros,85900000055,2025-07-09,Escova,Camila,61.89,nao
+Ana Barros,85900000055,2025-08-12,Escova,Camila,74.83,nao
+Ana Barros,85900000055,2025-09-15,Coloração,Camila,55.76,nao
+Ana Barros,85900000055,2025-10-13,Escova,Camila,69.66,nao
+Ana Barros,85900000055,2025-11-16,Hidratação,Camila,69.88,nao
+Ana Barros,85900000055,2025-12-12,Escova,Camila,60.51,nao
+Ana Barros,85900000055,2026-01-12,Corte feminino,Camila,58.31,nao
+Ana Barros,85900000055,2026-02-12,Escova,Camila,69.29,nao
+Ana Barros,85900000055,2026-03-12,Escova,Camila,62.63,nao
+Ana Barros,85900000055,2026-04-14,Hidratação,Camila,52.06,nao
+Ana Barros,85900000055,2026-05-11,Escova,Camila,55.85,nao
+Ana Barros,85900000055,2026-06-14,Escova,Camila,70.35,nao
+Ana Barros,85900000055,2026-07-11,Escova,Camila,69.48,nao
+Ana Barros,85900000055,2026-08-08,Hidratação,Camila,58.73,nao
+Ana Barros,85900000055,2026-09-01,Escova,Camila,67.4,nao
+Ana Barros,85900000055,2026-09-25,Escova,Camila,54.0,nao
+Ana Barros,85900000055,2026-10-28,Escova,Camila,75.69,nao
+Ana Barros,85900000055,2026-11-29,Hidratação,Camila,71.09,nao
+Yasmin Costa,85900000056,2025-07-27,Coloração,Regi,236.8,sim
+Yasmin Costa,85900000056,2025-11-06,Coloração,Regi,248.97,sim
+Yasmin Costa,85900000056,2026-01-29,Coloração,Regi,207.39,sim
+Yasmin Costa,85900000056,2026-05-09,Coloração,Regi,264.05,sim
+Yasmin Costa,85900000056,2026-07-30,Hidratação,Regi,268.69,sim
+Yasmin Costa,85900000056,2026-10-27,Escova,Regi,282.97,sim
+Tatiana Oliveira,85900000057,2025-09-05,Escova,Regi,59.38,sim
+Tatiana Oliveira,85900000057,2025-09-30,Escova,Regi,69.1,sim
+Tatiana Oliveira,85900000057,2025-10-26,Escova,Regi,64.92,sim
+Tatiana Oliveira,85900000057,2025-11-24,Escova,Regi,60.49,sim
+Tatiana Oliveira,85900000057,2025-12-21,Escova,Regi,54.83,sim
+Tatiana Oliveira,85900000057,2026-01-20,Escova,Regi,73.02,sim
+Tatiana Oliveira,85900000057,2026-02-19,Escova,Regi,55.57,sim
+Tatiana Oliveira,85900000057,2026-03-22,Escova,Regi,63.45,sim
+Tatiana Oliveira,85900000057,2026-04-24,Escova,Regi,54.09,sim
+Tatiana Oliveira,85900000057,2026-05-21,Escova,Regi,56.57,sim
+Tatiana Oliveira,85900000057,2026-06-14,Escova,Regi,56.32,sim
+Tatiana Oliveira,85900000057,2026-07-16,Escova,Regi,54.05,sim
+Tatiana Oliveira,85900000057,2026-08-12,Escova,Regi,60.8,sim
+Tatiana Oliveira,85900000057,2026-09-07,Corte feminino,Regi,63.65,sim
+Tatiana Oliveira,85900000057,2026-10-12,Escova,Regi,71.18,sim
+Tatiana Oliveira,85900000057,2026-11-08,Escova,Regi,58.14,sim
+Tatiana Oliveira,85900000057,2026-12-09,Escova,Regi,64.19,sim
+Karen Silva,85900000058,2025-04-14,Coloração,Regi,194.74,sim
+Karen Silva,85900000058,2025-06-18,Mechas,Regi,270.12,sim
+Karen Silva,85900000058,2025-08-12,Hidratação,Regi,239.02,sim
+Karen Silva,85900000058,2025-10-20,Coloração,Regi,197.12,sim
+Juliana Barros,85900000059,2025-08-31,Coloração,Jana,241.56,sim
+Juliana Barros,85900000059,2025-10-26,Coloração,Jana,210.7,sim
+Juliana Barros,85900000059,2025-12-13,Coloração,Jana,249.19,sim
+Juliana Barros,85900000059,2026-02-18,Coloração,Jana,276.61,sim
+Juliana Barros,85900000059,2026-04-29,Coloração,Jana,236.45,sim
+Juliana Barros,85900000059,2026-06-19,Coloração,Jana,244.53,sim
+Juliana Barros,85900000059,2026-08-07,Coloração,Jana,203.2,sim
+Juliana Barros,85900000059,2026-10-04,Coloração,Jana,195.88,sim
+Juliana Barros,85900000059,2026-11-21,Coloração,Jana,205.89,sim
+Ana Silva,85900000060,2026-01-24,Manicure,Jana,41.58,sim
+Ana Silva,85900000060,2026-02-12,Manicure,Jana,45.99,sim
+Ana Silva,85900000060,2026-03-07,Manicure,Jana,36.96,sim
+Ana Silva,85900000060,2026-03-26,Manicure,Jana,44.14,sim
+Ana Silva,85900000060,2026-04-14,Corte feminino,Jana,43.77,sim
+Ana Silva,85900000060,2026-05-05,Manicure,Jana,43.62,sim
+Ana Silva,85900000060,2026-05-27,Mechas,Jana,51.31,sim
+Ana Silva,85900000060,2026-06-18,Manicure,Jana,35.08,sim
+Ana Silva,85900000060,2026-07-10,Manicure,Jana,39.35,sim
+Ana Silva,85900000060,2026-07-31,Manicure,Jana,42.65,sim
+Ana Silva,85900000060,2026-08-22,Manicure,Jana,40.18,sim
+Ana Silva,85900000060,2026-09-15,Escova,Jana,38.0,sim
+Ana Silva,85900000060,2026-10-08,Manicure,Jana,36.64,sim
+Ana Silva,85900000060,2026-10-29,Manicure,Jana,50.98,sim
+Ana Silva,85900000060,2026-11-17,Manicure,Jana,41.94,sim
+Ana Silva,85900000060,2026-12-05,Manicure,Jana,51.43,sim
+Ana Silva,85900000060,2026-12-23,Manicure,Jana,37.98,sim
+Daniela Costa,85900000061,2025-11-05,Manicure,Camila,46.54,sim
+Daniela Costa,85900000061,2025-11-27,Manicure,Camila,44.2,sim
+Daniela Costa,85900000061,2025-12-20,Manicure,Camila,48.41,sim
+Daniela Costa,85900000061,2026-01-06,Manicure,Camila,43.13,sim
+Daniela Costa,85900000061,2026-01-29,Manicure,Camila,45.28,sim
+Daniela Costa,85900000061,2026-02-22,Manicure,Camila,42.28,sim
+Daniela Costa,85900000061,2026-03-16,Manicure,Camila,51.42,sim
+Daniela Costa,85900000061,2026-04-03,Manicure,Camila,35.68,sim
+Daniela Costa,85900000061,2026-04-22,Manicure,Camila,41.28,sim
+Daniela Costa,85900000061,2026-05-09,Hidratação,Camila,44.7,sim
+Daniela Costa,85900000061,2026-05-27,Manicure,Camila,46.73,sim
+Carla Barros,85900000062,2026-11-29,Escova,Regi,60.22,sim
+Ana Oliveira,85900000063,2025-02-17,Corte feminino,Naty,85.6,sim
+Ana Oliveira,85900000063,2025-05-13,Corte feminino,Naty,80.81,sim
+Ana Oliveira,85900000063,2025-07-02,Corte feminino,Naty,69.23,sim
+Ana Oliveira,85900000063,2025-10-02,Corte feminino,Naty,80.76,sim
+Ana Oliveira,85900000063,2025-12-17,Manicure,Naty,83.84,sim
+Ana Oliveira,85900000063,2026-03-10,Corte feminino,Naty,70.66,sim
+Ana Oliveira,85900000063,2026-04-24,Coloração,Naty,99.45,sim
+Ana Oliveira,85900000063,2026-07-08,Corte feminino,Naty,89.18,sim
+Ana Oliveira,85900000063,2026-08-22,Corte feminino,Naty,95.41,sim
+Ana Oliveira,85900000063,2026-10-07,Corte feminino,Naty,68.89,sim
+Rafaela Moura,85900000064,2026-02-11,Mechas,Regi,510.76,nao
+Rafaela Moura,85900000064,2026-04-29,Mechas,Regi,492.98,nao
+Rafaela Moura,85900000064,2026-08-10,Mechas,Regi,424.39,nao
+Rafaela Moura,85900000064,2026-11-01,Mechas,Regi,601.1,nao
+Beatriz Costa,85900000065,2025-09-13,Escova,Camila,59.49,sim
+Beatriz Costa,85900000065,2025-10-11,Escova,Camila,57.12,sim
+Beatriz Costa,85900000065,2025-11-06,Escova,Camila,67.43,sim
+Beatriz Costa,85900000065,2025-12-07,Escova,Camila,54.88,sim
+Beatriz Costa,85900000065,2026-01-04,Coloração,Camila,60.63,sim
+Beatriz Costa,85900000065,2026-02-03,Escova,Camila,54.76,sim
+Beatriz Costa,85900000065,2026-03-07,Escova,Camila,75.37,sim
+Beatriz Costa,85900000065,2026-04-01,Mechas,Camila,68.09,sim
+Beatriz Costa,85900000065,2026-05-02,Escova,Camila,58.6,sim
+Beatriz Costa,85900000065,2026-06-04,Escova,Camila,76.34,sim
+Juliana Pereira,85900000066,2025-04-10,Hidratação,Camila,105.49,sim
+Juliana Pereira,85900000066,2025-05-14,Hidratação,Camila,103.71,sim
+Juliana Pereira,85900000066,2025-07-13,Hidratação,Camila,96.9,sim
+Juliana Pereira,85900000066,2025-09-11,Hidratação,Camila,116.86,sim
+Juliana Pereira,85900000066,2025-10-06,Hidratação,Camila,112.49,sim
+Juliana Pereira,85900000066,2025-11-25,Hidratação,Camila,92.54,sim
+Juliana Pereira,85900000066,2026-01-19,Hidratação,Camila,100.27,sim
+Juliana Pereira,85900000066,2026-02-12,Hidratação,Camila,86.71,sim
+Juliana Pereira,85900000066,2026-03-29,Hidratação,Camila,115.62,sim
+Juliana Pereira,85900000066,2026-04-19,Corte feminino,Camila,100.19,sim
+Juliana Pereira,85900000066,2026-05-21,Hidratação,Camila,95.45,sim
+Juliana Pereira,85900000066,2026-07-24,Hidratação,Camila,105.71,sim
+Juliana Pereira,85900000066,2026-09-24,Hidratação,Camila,89.43,sim
+Juliana Pereira,85900000066,2026-10-20,Hidratação,Camila,98.63,sim
+Juliana Pereira,85900000066,2026-12-13,Hidratação,Camila,86.09,sim
+Beatriz Alves,85900000067,2026-12-03,Mechas,Naty,450.49,sim
+Eduarda Barros,85900000068,2025-05-11,Escova,Regi,77.74,sim
+Eduarda Barros,85900000068,2025-06-27,Coloração,Regi,101.22,sim
+Eduarda Barros,85900000068,2025-08-05,Corte feminino,Regi,94.98,sim
+Eduarda Barros,85900000068,2025-09-21,Corte feminino,Regi,92.44,sim
+Eduarda Barros,85900000068,2025-11-02,Mechas,Regi,96.67,sim
+Eduarda Barros,85900000068,2025-12-09,Corte feminino,Regi,95.93,sim
+Eduarda Barros,85900000068,2026-01-31,Corte feminino,Regi,101.85,sim
+Eduarda Barros,85900000068,2026-03-23,Coloração,Regi,88.31,sim
+Eduarda Barros,85900000068,2026-05-15,Manicure,Regi,93.57,sim
+Eduarda Barros,85900000068,2026-07-05,Corte feminino,Regi,73.62,sim
+Eduarda Barros,85900000068,2026-08-12,Corte feminino,Regi,71.24,sim
+Eduarda Barros,85900000068,2026-10-01,Corte feminino,Regi,87.39,sim
+Eduarda Barros,85900000068,2026-11-16,Corte feminino,Regi,91.66,sim
+Karen Costa,85900000069,2025-06-30,Hidratação,Camila,98.75,sim
+Karen Costa,85900000069,2025-08-01,Hidratação,Camila,91.13,sim
+Karen Costa,85900000069,2025-08-31,Hidratação,Camila,86.74,sim
+Karen Costa,85900000069,2025-09-30,Coloração,Camila,82.6,sim
+Karen Costa,85900000069,2025-10-31,Hidratação,Camila,116.15,sim
+Karen Costa,85900000069,2025-12-05,Hidratação,Camila,81.45,sim
+Karen Costa,85900000069,2026-01-04,Hidratação,Camila,107.98,sim
+Karen Costa,85900000069,2026-01-31,Hidratação,Camila,106.37,sim
+Fernanda Moura,85900000070,2025-10-28,Corte feminino,Camila,100.84,sim
+Fernanda Moura,85900000070,2025-12-19,Corte feminino,Camila,75.64,sim
+Fernanda Moura,85900000070,2026-02-07,Hidratação,Camila,94.4,sim
+Fernanda Moura,85900000070,2026-03-16,Corte feminino,Camila,82.47,sim
+Fernanda Moura,85900000070,2026-05-06,Manicure,Camila,81.54,sim
+Fernanda Moura,85900000070,2026-06-27,Corte feminino,Camila,91.65,sim
+Fernanda Moura,85900000070,2026-08-17,Corte feminino,Camila,77.44,sim
+Fernanda Moura,85900000070,2026-09-29,Corte feminino,Camila,75.32,sim
+Isabela Oliveira,85900000071,2026-12-11,Mechas,Naty,574.15,sim
+Eduarda Oliveira,85900000072,2025-06-26,Coloração,Regi,218.66,sim
+Eduarda Oliveira,85900000072,2025-08-27,Coloração,Regi,207.99,sim
+Eduarda Oliveira,85900000072,2025-10-15,Coloração,Regi,271.28,sim
+Eduarda Oliveira,85900000072,2025-12-19,Mechas,Regi,205.05,sim
+Eduarda Oliveira,85900000072,2026-02-25,Coloração,Regi,216.46,sim
+Eduarda Oliveira,85900000072,2026-04-14,Corte feminino,Regi,200.21,sim
+Eduarda Oliveira,85900000072,2026-06-08,Coloração,Regi,221.82,sim
+Eduarda Oliveira,85900000072,2026-08-13,Coloração,Regi,226.32,sim
+Eduarda Oliveira,85900000072,2026-10-09,Coloração,Regi,252.87,sim
+Eduarda Oliveira,85900000072,2026-12-05,Coloração,Regi,275.6,sim
+Gabriela Silva,85900000073,2025-11-03,Corte feminino,Naty,94.23,sim
+Gabriela Silva,85900000073,2025-12-03,Corte feminino,Naty,70.32,sim
+Gabriela Silva,85900000073,2026-01-06,Corte feminino,Naty,102.94,sim
+Gabriela Silva,85900000073,2026-03-11,Escova,Naty,92.67,sim
+Gabriela Silva,85900000073,2026-04-17,Corte feminino,Naty,86.03,sim
+Gabriela Silva,85900000073,2026-05-22,Corte feminino,Naty,85.87,sim
+Gabriela Silva,85900000073,2026-08-23,Corte feminino,Naty,75.74,sim
+Gabriela Silva,85900000073,2026-11-27,Corte feminino,Naty,94.33,sim
+Fernanda Silva,85900000074,2026-02-07,Manicure,Camila,281.24,sim
+Fernanda Silva,85900000074,2026-04-02,Coloração,Camila,191.1,sim
+Fernanda Silva,85900000074,2026-05-30,Coloração,Camila,219.74,sim
+Fernanda Silva,85900000074,2026-07-26,Coloração,Camila,260.78,sim
+Fernanda Silva,85900000074,2026-09-18,Coloração,Camila,240.46,sim
+Fernanda Silva,85900000074,2026-11-14,Mechas,Camila,274.29,sim
+Ana Costa,85900000075,2025-02-21,Manicure,Camila,45.94,sim
+Ana Costa,85900000075,2025-03-10,Manicure,Camila,34.61,sim
+Ana Costa,85900000075,2025-04-01,Manicure,Camila,44.05,sim
+Ana Costa,85900000075,2025-04-23,Manicure,Camila,46.02,sim
+Ana Costa,85900000075,2025-05-13,Manicure,Camila,42.52,sim
+Ana Costa,85900000075,2025-06-04,Manicure,Camila,40.16,sim
+Ana Costa,85900000075,2025-06-25,Manicure,Camila,48.85,sim
+Ana Costa,85900000075,2025-07-18,Manicure,Camila,40.39,sim
+Ana Costa,85900000075,2025-08-04,Manicure,Camila,38.8,sim
+Ana Costa,85900000075,2025-08-26,Manicure,Camila,35.3,sim
+Ana Costa,85900000075,2025-09-18,Manicure,Camila,50.63,sim
+Isabela Rocha,85900000076,2025-06-30,Hidratação,Camila,79.17,sim
+Isabela Rocha,85900000076,2025-08-23,Hidratação,Camila,84.8,sim
+Isabela Rocha,85900000076,2025-09-18,Hidratação,Camila,103.78,sim
+Isabela Rocha,85900000076,2025-10-13,Hidratação,Camila,83.7,sim
+Isabela Rocha,85900000076,2025-12-15,Hidratação,Camila,102.91,sim
+Isabela Rocha,85900000076,2026-02-14,Hidratação,Camila,91.15,sim
+Isabela Rocha,85900000076,2026-04-14,Hidratação,Camila,93.11,sim
+Isabela Rocha,85900000076,2026-06-04,Hidratação,Camila,91.27,sim
+Isabela Rocha,85900000076,2026-07-23,Hidratação,Camila,88.75,sim
+Isabela Rocha,85900000076,2026-09-10,Hidratação,Camila,88.27,sim
+Isabela Rocha,85900000076,2026-10-19,Hidratação,Camila,95.87,sim
+Isabela Rocha,85900000076,2026-12-14,Hidratação,Camila,82.57,sim
+Larissa Rocha,85900000077,2025-06-07,Manicure,Naty,44.01,sim
+Larissa Rocha,85900000077,2025-06-23,Manicure,Naty,44.63,sim
+Larissa Rocha,85900000077,2025-07-12,Manicure,Naty,50.5,sim
+Larissa Rocha,85900000077,2025-07-30,Manicure,Naty,41.89,sim
+Larissa Rocha,85900000077,2025-08-20,Manicure,Naty,35.6,sim
+Larissa Rocha,85900000077,2025-09-06,Manicure,Naty,39.23,sim
+Larissa Rocha,85900000077,2025-09-29,Manicure,Naty,46.91,sim
+Larissa Rocha,85900000077,2025-10-18,Coloração,Naty,51.46,sim
+Larissa Rocha,85900000077,2025-11-07,Manicure,Naty,38.62,sim
+Larissa Rocha,85900000077,2025-11-25,Manicure,Naty,36.33,sim
+Larissa Rocha,85900000077,2025-12-16,Manicure,Naty,49.33,sim
+Larissa Rocha,85900000077,2026-01-06,Escova,Naty,39.93,sim
+Larissa Rocha,85900000077,2026-01-23,Manicure,Naty,40.83,sim
+Larissa Rocha,85900000077,2026-02-13,Manicure,Naty,50.22,sim
+Larissa Rocha,85900000077,2026-03-08,Manicure,Naty,44.14,sim
+Natalia Alves,85900000078,2026-11-23,Corte feminino,Naty,552.8,sim
+Mariana Moura,85900000079,2025-02-01,Corte feminino,Camila,71.24,sim
+Mariana Moura,85900000079,2025-04-30,Corte feminino,Camila,68.56,sim
+Mariana Moura,85900000079,2025-07-01,Corte feminino,Camila,75.76,sim
+Mariana Moura,85900000079,2025-08-29,Corte feminino,Camila,75.19,sim
+Mariana Moura,85900000079,2025-10-19,Corte feminino,Camila,87.81,sim
+Mariana Moura,85900000079,2026-01-07,Corte feminino,Camila,73.05,sim
+Mariana Moura,85900000079,2026-03-04,Hidratação,Camila,73.24,sim
+Mariana Moura,85900000079,2026-04-24,Corte feminino,Camila,68.22,sim
+Mariana Moura,85900000079,2026-07-31,Corte feminino,Camila,77.44,sim
+Mariana Moura,85900000079,2026-09-18,Corte feminino,Camila,98.92,sim
+Mariana Moura,85900000079,2026-11-24,Corte feminino,Camila,83.13,sim
+Mariana Moura,85900000079,2026-12-24,Corte feminino,Camila,99.2,sim
+Tatiana Oliveira,85900000080,2025-11-15,Coloração,Naty,232.96,sim
+Tatiana Oliveira,85900000080,2026-01-13,Coloração,Naty,223.21,sim
+Tatiana Oliveira,85900000080,2026-03-21,Coloração,Naty,278.02,sim
+Tatiana Oliveira,85900000080,2026-05-21,Coloração,Naty,187.84,sim
+Tatiana Oliveira,85900000080,2026-07-09,Coloração,Naty,268.52,sim
+Tatiana Oliveira,85900000080,2026-08-26,Coloração,Naty,230.47,sim
+Tatiana Oliveira,85900000080,2026-10-17,Coloração,Naty,283.34,sim
+Tatiana Oliveira,85900000080,2026-12-18,Coloração,Naty,259.05,sim
+Gabriela Silva,85900000081,2026-12-14,Escova,Jana,52.94,nao
+Fernanda Silva,85900000082,2025-03-21,Hidratação,Naty,108.98,sim
+Fernanda Silva,85900000082,2025-05-03,Hidratação,Naty,84.88,sim
+Fernanda Silva,85900000082,2025-05-25,Corte feminino,Naty,115.01,sim
+Fernanda Silva,85900000082,2025-07-01,Hidratação,Naty,86.93,sim
+Fernanda Silva,85900000082,2025-08-31,Hidratação,Naty,82.77,sim
+Fernanda Silva,85900000082,2025-09-20,Hidratação,Naty,78.19,sim
+Fernanda Silva,85900000082,2025-11-17,Hidratação,Naty,85.92,sim
+Fernanda Silva,85900000082,2026-01-01,Hidratação,Naty,99.2,sim
+Fernanda Silva,85900000082,2026-01-26,Hidratação,Naty,89.64,sim
+Fernanda Silva,85900000082,2026-03-25,Hidratação,Naty,116.19,sim
+Fernanda Silva,85900000082,2026-04-30,Mechas,Naty,82.82,sim
+Fernanda Silva,85900000082,2026-05-31,Hidratação,Naty,104.61,sim
+Fernanda Silva,85900000082,2026-06-27,Escova,Naty,93.91,sim
+Fernanda Silva,85900000082,2026-08-16,Coloração,Naty,81.45,sim
+Fernanda Silva,85900000082,2026-10-17,Hidratação,Naty,114.55,sim
+Fernanda Silva,85900000082,2026-11-29,Hidratação,Naty,90.59,sim
+Rafaela Souza,85900000083,2025-09-27,Escova,Jana,53.39,sim
+Rafaela Souza,85900000083,2025-10-22,Escova,Jana,75.11,sim
+Rafaela Souza,85900000083,2025-11-25,Escova,Jana,75.96,sim
+Rafaela Souza,85900000083,2025-12-19,Escova,Jana,77.12,sim
+Rafaela Souza,85900000083,2026-01-16,Escova,Jana,68.73,sim
+Rafaela Souza,85900000083,2026-02-09,Escova,Jana,63.14,sim
+Rafaela Souza,85900000083,2026-03-07,Escova,Jana,55.83,sim
+Rafaela Souza,85900000083,2026-04-09,Escova,Jana,52.87,sim
+Rafaela Souza,85900000083,2026-05-09,Manicure,Jana,54.05,sim
+Rafaela Souza,85900000083,2026-06-03,Escova,Jana,51.97,sim
+Rafaela Souza,85900000083,2026-06-27,Escova,Jana,62.15,sim
+Rafaela Souza,85900000083,2026-07-29,Escova,Jana,73.6,sim
+Rafaela Souza,85900000083,2026-08-22,Escova,Jana,70.82,sim
+Rafaela Souza,85900000083,2026-09-19,Escova,Jana,53.43,sim
+Rafaela Souza,85900000083,2026-10-13,Escova,Jana,73.59,sim
+Rafaela Souza,85900000083,2026-11-09,Escova,Jana,53.88,sim
+Rafaela Souza,85900000083,2026-12-05,Coloração,Jana,65.47,sim
+Paula Costa,85900000084,2025-08-26,Escova,Regi,65.99,sim
+Paula Costa,85900000084,2025-10-30,Escova,Regi,70.62,sim
+Paula Costa,85900000084,2025-12-12,Escova,Regi,53.56,sim
+Paula Costa,85900000084,2026-01-04,Hidratação,Regi,66.4,sim
+Paula Costa,85900000084,2026-02-24,Escova,Regi,71.25,sim
+Paula Costa,85900000084,2026-03-21,Escova,Regi,51.83,sim
+Paula Costa,85900000084,2026-04-26,Escova,Regi,58.88,sim
+Paula Costa,85900000084,2026-06-25,Manicure,Regi,56.88,sim
+Paula Costa,85900000084,2026-07-24,Escova,Regi,64.85,sim
+Paula Costa,85900000084,2026-09-19,Escova,Regi,52.97,sim
+Paula Costa,85900000084,2026-10-23,Escova,Regi,67.69,sim
+Paula Costa,85900000084,2026-12-13,Escova,Regi,60.24,sim
+Paula Barros,85900000085,2025-08-03,Escova,Regi,55.0,sim
+Paula Barros,85900000085,2025-09-02,Coloração,Regi,71.79,sim
+Paula Barros,85900000085,2025-09-28,Escova,Regi,69.52,sim
+Paula Barros,85900000085,2025-10-30,Corte feminino,Regi,72.37,sim
+Paula Barros,85900000085,2025-11-28,Escova,Regi,72.04,sim
+Paula Barros,85900000085,2026-01-01,Escova,Regi,68.18,sim
+Paula Barros,85900000085,2026-01-27,Escova,Regi,73.83,sim
+Paula Barros,85900000085,2026-03-01,Hidratação,Regi,77.23,sim
+Paula Barros,85900000085,2026-03-31,Escova,Regi,64.3,sim
+Paula Barros,85900000085,2026-05-03,Escova,Regi,58.0,sim
+Paula Barros,85900000085,2026-06-04,Escova,Regi,52.42,sim
+Paula Barros,85900000085,2026-07-03,Escova,Regi,69.36,sim
+Paula Barros,85900000085,2026-07-28,Escova,Regi,68.27,sim
+Paula Barros,85900000085,2026-09-01,Escova,Regi,71.2,sim
+Paula Barros,85900000085,2026-10-02,Escova,Regi,68.08,sim
+Paula Barros,85900000085,2026-10-26,Escova,Regi,72.66,sim
+Paula Barros,85900000085,2026-11-28,Escova,Regi,57.48,sim
+Tatiana Costa,85900000086,2025-08-11,Mechas,Regi,611.41,sim
+Tatiana Costa,85900000086,2026-01-30,Mechas,Regi,426.81,sim
+Tatiana Costa,85900000086,2026-06-26,Mechas,Regi,481.35,sim
+Tatiana Costa,85900000086,2026-11-12,Mechas,Regi,579.28,sim
+Rafaela Barros,85900000087,2026-11-21,Corte feminino,Regi,84.47,sim
+Gabriela Souza,85900000088,2026-12-19,Coloração,Jana,205.54,sim
+Natalia Moura,85900000089,2025-04-14,Escova,Regi,55.97,nao
+Natalia Moura,85900000089,2025-05-11,Escova,Regi,60.78,nao
+Natalia Moura,85900000089,2025-06-06,Escova,Regi,67.48,nao
+Natalia Moura,85900000089,2025-07-10,Escova,Regi,64.49,nao
+Natalia Moura,85900000089,2025-08-14,Escova,Regi,77.69,nao
+Natalia Moura,85900000089,2025-09-09,Escova,Regi,55.38,nao
+Natalia Moura,85900000089,2025-10-09,Escova,Regi,53.8,nao
+Natalia Moura,85900000089,2025-11-04,Escova,Regi,68.74,nao
+Natalia Moura,85900000089,2025-12-06,Escova,Regi,77.58,nao
+Natalia Moura,85900000089,2026-01-07,Escova,Regi,68.98,nao
+Natalia Moura,85900000089,2026-02-01,Escova,Regi,57.84,nao
+Natalia Moura,85900000089,2026-03-01,Escova,Regi,59.94,nao
+Natalia Moura,85900000089,2026-03-28,Escova,Regi,59.24,nao
+Natalia Moura,85900000089,2026-04-29,Escova,Regi,76.32,nao
+Natalia Moura,85900000089,2026-06-01,Hidratação,Regi,64.45,nao
+Natalia Moura,85900000089,2026-06-29,Escova,Regi,52.54,nao
+Natalia Moura,85900000089,2026-08-02,Escova,Regi,66.05,nao
+Natalia Moura,85900000089,2026-08-31,Escova,Regi,75.06,nao
+Natalia Moura,85900000089,2026-10-02,Escova,Regi,51.95,nao
+Natalia Moura,85900000089,2026-10-29,Coloração,Regi,54.9,nao
+Natalia Moura,85900000089,2026-11-29,Escova,Regi,52.26,nao
+Vanessa Oliveira,85900000090,2025-05-27,Hidratação,Naty,93.01,nao
+Vanessa Oliveira,85900000090,2025-06-21,Hidratação,Naty,102.4,nao
+Vanessa Oliveira,85900000090,2025-07-20,Hidratação,Naty,91.09,nao
+Vanessa Oliveira,85900000090,2025-08-23,Hidratação,Naty,110.26,nao
+Vanessa Oliveira,85900000090,2025-09-21,Manicure,Naty,90.56,nao
+Vanessa Oliveira,85900000090,2025-10-16,Hidratação,Naty,112.03,nao
+Vanessa Oliveira,85900000090,2025-11-10,Hidratação,Naty,83.41,nao
+Vanessa Oliveira,85900000090,2025-12-07,Coloração,Naty,115.84,nao
+Vanessa Oliveira,85900000090,2026-01-09,Hidratação,Naty,104.59,nao
+Vanessa Oliveira,85900000090,2026-02-05,Hidratação,Naty,95.73,nao
+Vanessa Oliveira,85900000090,2026-03-08,Hidratação,Naty,92.82,nao
+Vanessa Oliveira,85900000090,2026-04-09,Hidratação,Naty,89.44,nao
+Vanessa Oliveira,85900000090,2026-05-12,Hidratação,Naty,81.05,nao
+Vanessa Oliveira,85900000090,2026-06-16,Hidratação,Naty,96.8,nao
+Vanessa Oliveira,85900000090,2026-07-14,Coloração,Naty,78.28,nao
+Vanessa Oliveira,85900000090,2026-08-10,Hidratação,Naty,103.29,nao
+Vanessa Oliveira,85900000090,2026-09-13,Hidratação,Naty,79.6,nao
+Vanessa Oliveira,85900000090,2026-10-11,Hidratação,Naty,92.52,nao
+Vanessa Oliveira,85900000090,2026-11-13,Hidratação,Naty,81.4,nao
+Vanessa Oliveira,85900000090,2026-12-12,Manicure,Naty,109.98,nao
+Larissa Barros,85900000091,2026-12-17,Manicure,Camila,254.13,sim
+Daniela Oliveira,85900000092,2026-12-14,Escova,Naty,76.39,sim
+Karen Alves,85900000093,2025-09-03,Mechas,Jana,520.58,sim
+Karen Alves,85900000093,2025-12-08,Mechas,Jana,436.85,sim
+Carla Alves,85900000094,2026-12-06,Corte feminino,Regi,88.65,sim
+Eduarda Lima,85900000095,2025-10-08,Escova,Naty,73.17,sim
+Eduarda Lima,85900000095,2025-11-26,Escova,Naty,54.54,sim
+Eduarda Lima,85900000095,2026-01-16,Escova,Naty,67.53,sim
+Eduarda Lima,85900000095,2026-02-16,Manicure,Naty,67.33,sim
+Eduarda Lima,85900000095,2026-03-30,Escova,Naty,75.4,sim
+Eduarda Lima,85900000095,2026-05-01,Escova,Naty,66.36,sim
+Eduarda Lima,85900000095,2026-06-30,Corte feminino,Naty,69.88,sim
+Eduarda Lima,85900000095,2026-07-21,Escova,Naty,59.78,sim
+Eduarda Lima,85900000095,2026-08-08,Escova,Naty,54.75,sim
+Eduarda Lima,85900000095,2026-09-08,Mechas,Naty,66.94,sim
+Eduarda Lima,85900000095,2026-10-24,Manicure,Naty,73.34,sim
+Eduarda Lima,85900000095,2026-11-16,Escova,Naty,68.0,sim
+Eduarda Lima,85900000095,2026-12-20,Escova,Naty,66.35,sim
+Gabriela Oliveira,85900000096,2025-12-03,Manicure,Regi,41.63,nao
+Gabriela Oliveira,85900000096,2025-12-20,Manicure,Regi,47.04,nao
+Gabriela Oliveira,85900000096,2026-01-10,Manicure,Regi,43.22,nao
+Gabriela Oliveira,85900000096,2026-01-31,Manicure,Regi,49.62,nao
+Gabriela Oliveira,85900000096,2026-02-25,Manicure,Regi,51.3,nao
+Gabriela Oliveira,85900000096,2026-03-16,Manicure,Regi,35.28,nao
+Gabriela Oliveira,85900000096,2026-04-05,Mechas,Regi,51.45,nao
+Gabriela Oliveira,85900000096,2026-04-29,Manicure,Regi,37.43,nao
+Gabriela Oliveira,85900000096,2026-05-20,Escova,Regi,39.09,nao
+Gabriela Oliveira,85900000096,2026-06-07,Manicure,Regi,43.29,nao
+Gabriela Oliveira,85900000096,2026-06-27,Hidratação,Regi,47.38,nao
+Gabriela Oliveira,85900000096,2026-07-20,Manicure,Regi,47.6,nao
+Gabriela Oliveira,85900000096,2026-08-12,Manicure,Regi,48.15,nao
+Gabriela Oliveira,85900000096,2026-08-28,Manicure,Regi,45.04,nao
+Gabriela Oliveira,85900000096,2026-09-13,Manicure,Regi,41.52,nao
+Gabriela Oliveira,85900000096,2026-10-06,Manicure,Regi,47.45,nao
+Gabriela Oliveira,85900000096,2026-10-27,Manicure,Regi,45.3,nao
+Gabriela Oliveira,85900000096,2026-11-17,Manicure,Regi,40.38,nao
+Gabriela Oliveira,85900000096,2026-12-04,Manicure,Regi,46.44,nao
+Gabriela Oliveira,85900000096,2026-12-24,Hidratação,Regi,42.19,nao
+Daniela Lima,85900000097,2026-01-18,Coloração,Jana,234.15,sim
+Daniela Lima,85900000097,2026-05-12,Corte feminino,Jana,239.3,sim
+Daniela Lima,85900000097,2026-07-11,Coloração,Jana,222.03,sim
+Daniela Lima,85900000097,2026-10-18,Coloração,Jana,206.12,sim
+Daniela Lima,85900000097,2026-12-19,Coloração,Jana,238.38,sim
+Mariana Lima,85900000098,2026-01-04,Mechas,Naty,489.84,sim
+Mariana Lima,85900000098,2026-03-17,Mechas,Naty,577.79,sim
+Mariana Lima,85900000098,2026-06-13,Manicure,Naty,523.38,sim
+Mariana Lima,85900000098,2026-08-26,Mechas,Naty,542.91,sim
+Mariana Lima,85900000098,2026-12-07,Mechas,Naty,546.12,sim
+Helena Costa,85900000099,2026-12-15,Escova,Jana,230.56,sim
+Paula Souza,85900000100,2026-12-11,Manicure,Regi,46.85,sim
+Rafaela Rocha,85900000101,2025-06-20,Escova,Naty,48.4,sim
+Rafaela Rocha,85900000101,2025-07-14,Manicure,Naty,48.18,sim
+Rafaela Rocha,85900000101,2025-08-06,Manicure,Naty,47.35,sim
+Rafaela Rocha,85900000101,2025-08-23,Escova,Naty,48.45,sim
+Rafaela Rocha,85900000101,2025-09-09,Escova,Naty,50.94,sim
+Rafaela Rocha,85900000101,2025-10-03,Manicure,Naty,34.8,sim
+Rafaela Rocha,85900000101,2025-10-24,Manicure,Naty,41.45,sim
+Rafaela Rocha,85900000101,2025-11-10,Manicure,Naty,42.62,sim
+Rafaela Rocha,85900000101,2025-12-04,Manicure,Naty,49.88,sim
+Rafaela Rocha,85900000101,2025-12-21,Manicure,Naty,36.93,sim
+Rafaela Rocha,85900000101,2026-01-11,Mechas,Naty,50.49,sim
+Rafaela Rocha,85900000101,2026-01-27,Manicure,Naty,44.01,sim
+Rafaela Rocha,85900000101,2026-02-19,Manicure,Naty,45.16,sim
+Rafaela Rocha,85900000101,2026-03-12,Manicure,Naty,35.4,sim
+Rafaela Rocha,85900000101,2026-03-29,Manicure,Naty,39.24,sim
+Rafaela Rocha,85900000101,2026-04-18,Hidratação,Naty,37.75,sim
+Rafaela Rocha,85900000101,2026-05-06,Manicure,Naty,49.07,sim
+Rafaela Rocha,85900000101,2026-05-24,Manicure,Naty,47.24,sim
+Rafaela Rocha,85900000101,2026-06-15,Manicure,Naty,45.03,sim
+Rafaela Rocha,85900000101,2026-07-02,Manicure,Naty,46.2,sim
+Rafaela Rocha,85900000101,2026-07-19,Manicure,Naty,49.86,sim
+Rafaela Rocha,85900000101,2026-08-13,Coloração,Naty,39.45,sim
+Rafaela Rocha,85900000101,2026-09-05,Manicure,Naty,44.37,sim
+Rafaela Rocha,85900000101,2026-09-24,Corte feminino,Naty,35.35,sim
+Rafaela Rocha,85900000101,2026-10-11,Manicure,Naty,44.78,sim
+Rafaela Rocha,85900000101,2026-11-01,Manicure,Naty,41.33,sim
+Rafaela Rocha,85900000101,2026-11-22,Manicure,Naty,50.5,sim
+Rafaela Rocha,85900000101,2026-12-14,Manicure,Naty,50.43,sim
+Ana Lima,85900000102,2025-10-02,Mechas,Regi,462.57,sim
+Ana Lima,85900000102,2025-12-23,Mechas,Regi,478.07,sim
+Ana Lima,85900000102,2026-03-08,Mechas,Regi,619.87,sim
+Ana Lima,85900000102,2026-06-11,Mechas,Regi,572.66,sim
+Ana Lima,85900000102,2026-09-21,Mechas,Regi,570.58,sim
+Ana Lima,85900000102,2026-12-11,Mechas,Regi,497.08,sim
+Helena Moura,85900000103,2025-01-31,Coloração,Camila,265.67,sim
+Helena Moura,85900000103,2025-04-01,Coloração,Camila,229.08,sim
+Helena Moura,85900000103,2025-05-27,Corte feminino,Camila,282.6,sim
+Helena Moura,85900000103,2025-07-17,Coloração,Camila,251.34,sim
+Helena Moura,85900000103,2025-09-15,Coloração,Camila,227.34,sim
+Helena Moura,85900000103,2025-11-23,Coloração,Camila,282.78,sim
+Helena Moura,85900000103,2026-01-12,Coloração,Camila,215.45,sim
+Helena Moura,85900000103,2026-03-22,Coloração,Camila,229.71,sim
+Helena Moura,85900000103,2026-05-11,Coloração,Camila,247.45,sim
+Helena Moura,85900000103,2026-07-12,Hidratação,Camila,215.15,sim
+Helena Moura,85900000103,2026-09-07,Coloração,Camila,282.1,sim
+Helena Moura,85900000103,2026-10-27,Coloração,Camila,250.47,sim
+Vanessa Lima,85900000104,2025-03-11,Corte feminino,Regi,98.19,sim
+Vanessa Lima,85900000104,2025-04-04,Manicure,Regi,81.07,sim
+Vanessa Lima,85900000104,2025-05-03,Hidratação,Regi,104.35,sim
+Vanessa Lima,85900000104,2025-05-30,Hidratação,Regi,83.7,sim
+Vanessa Lima,85900000104,2025-06-24,Hidratação,Regi,93.06,sim
+Paula Souza,85900000105,2025-11-16,Mechas,Camila,456.87,nao
+Paula Souza,85900000105,2026-02-26,Mechas,Camila,552.88,nao
+Paula Souza,85900000105,2026-05-18,Escova,Camila,423.69,nao
+Paula Souza,85900000105,2026-08-01,Mechas,Camila,550.92,nao
+Paula Souza,85900000105,2026-10-23,Mechas,Camila,417.86,nao
+Beatriz Alves,85900000106,2025-11-07,Coloração,Regi,213.56,nao
+Beatriz Alves,85900000106,2026-03-12,Coloração,Regi,222.18,nao
+Beatriz Alves,85900000106,2026-06-08,Coloração,Regi,265.01,nao
+Beatriz Alves,85900000106,2026-08-07,Coloração,Regi,238.78,nao
+Beatriz Alves,85900000106,2026-09-22,Coloração,Regi,265.8,nao
+Beatriz Alves,85900000106,2026-11-24,Coloração,Regi,262.71,nao
+Gabriela Costa,85900000107,2025-07-03,Corte feminino,Camila,551.35,sim
+Gabriela Costa,85900000107,2025-10-13,Mechas,Camila,414.35,sim
+Gabriela Costa,85900000107,2026-01-08,Mechas,Camila,527.94,sim
+Gabriela Costa,85900000107,2026-04-07,Mechas,Camila,512.75,sim
+Gabriela Costa,85900000107,2026-07-21,Mechas,Camila,499.98,sim
+Gabriela Costa,85900000107,2026-10-03,Coloração,Camila,486.01,sim
+Karen Moura,85900000108,2025-06-27,Corte feminino,Regi,99.33,sim
+Karen Moura,85900000108,2025-10-01,Corte feminino,Regi,71.96,sim
+Karen Moura,85900000108,2026-01-03,Corte feminino,Regi,76.63,sim
+Karen Moura,85900000108,2026-02-11,Corte feminino,Regi,75.65,sim
+Karen Moura,85900000108,2026-03-15,Corte feminino,Regi,101.27,sim
+Karen Moura,85900000108,2026-05-14,Corte feminino,Regi,70.68,sim
+Karen Moura,85900000108,2026-07-12,Corte feminino,Regi,75.39,sim
+Karen Moura,85900000108,2026-09-24,Corte feminino,Regi,72.31,sim
+Rafaela Oliveira,85900000109,2025-06-11,Escova,Regi,51.87,sim
+Rafaela Oliveira,85900000109,2025-07-12,Escova,Regi,68.94,sim
+Rafaela Oliveira,85900000109,2025-08-06,Escova,Regi,61.46,sim
+Rafaela Oliveira,85900000109,2025-09-09,Escova,Regi,52.13,sim
+Rafaela Oliveira,85900000109,2025-10-13,Escova,Regi,68.57,sim
+Rafaela Oliveira,85900000109,2025-11-14,Mechas,Regi,75.34,sim
+Rafaela Oliveira,85900000109,2025-12-08,Escova,Regi,51.97,sim
+Rafaela Oliveira,85900000109,2026-01-06,Escova,Regi,59.22,sim
+Rafaela Oliveira,85900000109,2026-02-02,Corte feminino,Regi,61.85,sim
+Rafaela Oliveira,85900000109,2026-03-06,Mechas,Regi,57.29,sim
+Rafaela Oliveira,85900000109,2026-04-04,Escova,Regi,76.6,sim
+Rafaela Oliveira,85900000109,2026-05-03,Escova,Regi,67.77,sim
+Rafaela Costa,85900000110,2025-02-08,Coloração,Jana,220.97,sim
+Rafaela Costa,85900000110,2025-04-13,Coloração,Jana,263.23,sim
+Rafaela Costa,85900000110,2025-06-05,Coloração,Jana,202.33,sim
+Rafaela Costa,85900000110,2025-08-11,Coloração,Jana,234.03,sim
+Rafaela Costa,85900000110,2025-10-11,Coloração,Jana,212.85,sim
+Rafaela Costa,85900000110,2025-12-11,Coloração,Jana,228.19,sim
+Rafaela Costa,85900000110,2026-02-18,Coloração,Jana,200.39,sim
+Rafaela Costa,85900000110,2026-04-14,Coloração,Jana,203.61,sim
+Rafaela Costa,85900000110,2026-06-11,Mechas,Jana,265.21,sim
+Rafaela Costa,85900000110,2026-08-04,Coloração,Jana,209.07,sim
+Rafaela Costa,85900000110,2026-09-24,Coloração,Jana,282.81,sim
+Rafaela Costa,85900000110,2026-11-28,Mechas,Jana,277.56,sim
+Ana Oliveira,85900000111,2025-12-02,Mechas,Camila,98.56,sim
+Ana Oliveira,85900000111,2026-01-21,Corte feminino,Camila,86.46,sim
+Ana Oliveira,85900000111,2026-02-28,Corte feminino,Camila,91.69,sim
+Ana Oliveira,85900000111,2026-04-15,Corte feminino,Camila,100.36,sim
+Ana Oliveira,85900000111,2026-06-07,Corte feminino,Camila,89.32,sim
+Ana Oliveira,85900000111,2026-07-17,Corte feminino,Camila,98.94,sim
+Ana Oliveira,85900000111,2026-09-08,Corte feminino,Camila,82.83,sim
+Isabela Souza,85900000112,2025-07-03,Hidratação,Regi,76.89,sim
+Isabela Souza,85900000112,2025-08-01,Hidratação,Regi,105.22,sim
+Isabela Souza,85900000112,2025-09-01,Coloração,Regi,108.32,sim
+Isabela Souza,85900000112,2025-09-27,Hidratação,Regi,115.3,sim
+Isabela Souza,85900000112,2025-10-23,Hidratação,Regi,115.44,sim
+Isabela Souza,85900000112,2025-11-26,Hidratação,Regi,106.28,sim
+Isabela Souza,85900000112,2025-12-24,Hidratação,Regi,107.56,sim
+Isabela Souza,85900000112,2026-01-18,Hidratação,Regi,85.21,sim
+Isabela Souza,85900000112,2026-02-14,Escova,Regi,112.32,sim
+Isabela Souza,85900000112,2026-03-17,Hidratação,Regi,95.52,sim
+Karen Barros,85900000113,2025-02-06,Mechas,Camila,46.48,sim
+Karen Barros,85900000113,2025-03-13,Manicure,Camila,41.09,sim
+Karen Barros,85900000113,2025-03-29,Manicure,Camila,39.26,sim
+Karen Barros,85900000113,2025-04-29,Manicure,Camila,38.47,sim
+Karen Barros,85900000113,2025-05-31,Manicure,Camila,40.65,sim
+Karen Barros,85900000113,2025-07-11,Manicure,Camila,36.94,sim
+Karen Barros,85900000113,2025-07-25,Manicure,Camila,45.99,sim
+Karen Barros,85900000113,2025-09-01,Corte feminino,Camila,44.72,sim
+Karen Barros,85900000113,2025-09-27,Manicure,Camila,34.52,sim
+Karen Barros,85900000113,2025-11-05,Manicure,Camila,35.54,sim
+Karen Barros,85900000113,2025-11-25,Escova,Camila,38.77,sim
+Karen Barros,85900000113,2025-12-31,Manicure,Camila,34.35,sim
+Karen Barros,85900000113,2026-01-16,Manicure,Camila,51.46,sim
+Karen Barros,85900000113,2026-02-02,Manicure,Camila,43.4,sim
+Karen Barros,85900000113,2026-02-25,Manicure,Camila,42.62,sim
+Karen Barros,85900000113,2026-03-18,Corte feminino,Camila,38.75,sim
+Karen Barros,85900000113,2026-04-08,Corte feminino,Camila,46.54,sim
+Karen Barros,85900000113,2026-04-29,Manicure,Camila,47.12,sim
+Karen Barros,85900000113,2026-05-23,Manicure,Camila,37.39,sim
+Karen Barros,85900000113,2026-07-05,Manicure,Camila,34.92,sim
+Karen Barros,85900000113,2026-07-22,Manicure,Camila,40.93,sim
+Karen Barros,85900000113,2026-08-27,Manicure,Camila,48.35,sim
+Karen Barros,85900000113,2026-10-05,Manicure,Camila,36.74,sim
+Karen Barros,85900000113,2026-11-13,Manicure,Camila,42.43,sim
+Karen Barros,85900000113,2026-12-22,Manicure,Camila,48.85,sim
+Natalia Lima,85900000114,2026-12-08,Corte feminino,Naty,76.67,sim
+Natalia Moura,85900000115,2026-02-14,Manicure,Camila,39.23,sim
+Natalia Moura,85900000115,2026-03-08,Manicure,Camila,45.06,sim
+Natalia Moura,85900000115,2026-04-01,Manicure,Camila,39.6,sim
+Natalia Moura,85900000115,2026-04-23,Manicure,Camila,36.83,sim
+Natalia Moura,85900000115,2026-05-11,Manicure,Camila,48.89,sim
+Juliana Alves,85900000116,2025-04-24,Coloração,Camila,219.18,sim
+Juliana Alves,85900000116,2025-06-16,Hidratação,Camila,273.85,sim
+Juliana Alves,85900000116,2025-08-14,Corte feminino,Camila,264.72,sim
+Juliana Alves,85900000116,2025-10-18,Coloração,Camila,254.89,sim
+Juliana Alves,85900000116,2025-12-16,Coloração,Camila,194.42,sim
+Juliana Alves,85900000116,2026-02-17,Coloração,Camila,230.29,sim
+Juliana Alves,85900000116,2026-04-07,Coloração,Camila,237.84,sim
+Juliana Alves,85900000116,2026-06-04,Coloração,Camila,279.87,sim
+Juliana Alves,85900000116,2026-08-01,Coloração,Camila,239.96,sim
+Juliana Alves,85900000116,2026-10-06,Coloração,Camila,218.15,sim
+Juliana Alves,85900000116,2026-11-24,Coloração,Camila,195.7,sim
+Eduarda Silva,85900000117,2025-03-16,Manicure,Naty,35.23,sim
+Eduarda Silva,85900000117,2025-04-08,Manicure,Naty,41.87,sim
+Eduarda Silva,85900000117,2025-04-25,Manicure,Naty,35.69,sim
+Eduarda Silva,85900000117,2025-05-19,Coloração,Naty,50.38,sim
+Eduarda Silva,85900000117,2025-06-10,Manicure,Naty,46.6,sim
+Eduarda Silva,85900000117,2025-06-29,Manicure,Naty,44.87,sim
+Eduarda Silva,85900000117,2025-07-19,Manicure,Naty,40.96,sim
+Eduarda Silva,85900000117,2025-08-11,Manicure,Naty,40.52,sim
+Eduarda Silva,85900000117,2025-09-04,Manicure,Naty,43.93,sim
+Eduarda Silva,85900000117,2025-09-21,Manicure,Naty,50.92,sim
+Eduarda Silva,85900000117,2025-10-13,Manicure,Naty,38.08,sim
+Eduarda Silva,85900000117,2025-10-31,Manicure,Naty,47.66,sim
+Eduarda Silva,85900000117,2025-11-20,Manicure,Naty,48.17,sim
+Eduarda Silva,85900000117,2025-12-13,Manicure,Naty,42.84,sim
+Eduarda Silva,85900000117,2026-01-06,Manicure,Naty,48.44,sim
+Eduarda Silva,85900000117,2026-01-23,Manicure,Naty,48.65,sim
+Eduarda Silva,85900000117,2026-02-14,Manicure,Naty,45.08,sim
+Eduarda Silva,85900000117,2026-03-05,Manicure,Naty,49.28,sim
+Eduarda Silva,85900000117,2026-03-27,Manicure,Naty,35.01,sim
+Eduarda Silva,85900000117,2026-04-12,Manicure,Naty,40.19,sim
+Eduarda Silva,85900000117,2026-05-05,Manicure,Naty,34.71,sim
+Eduarda Silva,85900000117,2026-05-22,Manicure,Naty,38.1,sim
+Eduarda Silva,85900000117,2026-06-10,Manicure,Naty,51.09,sim
+Eduarda Silva,85900000117,2026-06-29,Manicure,Naty,41.1,sim
+Eduarda Silva,85900000117,2026-07-18,Manicure,Naty,34.23,sim
+Eduarda Silva,85900000117,2026-08-09,Manicure,Naty,47.86,sim
+Eduarda Silva,85900000117,2026-08-30,Manicure,Naty,48.71,sim
+Eduarda Silva,85900000117,2026-09-21,Hidratação,Naty,37.09,sim
+Eduarda Silva,85900000117,2026-10-09,Manicure,Naty,43.08,sim
+Eduarda Silva,85900000117,2026-10-28,Manicure,Naty,39.53,sim
+Eduarda Silva,85900000117,2026-11-15,Manicure,Naty,46.08,sim
+Eduarda Silva,85900000117,2026-12-02,Manicure,Naty,37.11,sim
+Eduarda Silva,85900000117,2026-12-21,Manicure,Naty,49.43,sim
+Tatiana Silva,85900000118,2026-11-21,Manicure,Jana,49.66,sim
+Karen Pereira,85900000119,2025-09-15,Escova,Regi,51.69,sim
+Karen Pereira,85900000119,2025-10-13,Escova,Regi,64.44,sim
+Karen Pereira,85900000119,2025-11-06,Escova,Regi,68.28,sim
+Karen Pereira,85900000119,2025-12-03,Escova,Regi,61.21,sim
+Karen Pereira,85900000119,2026-01-03,Escova,Regi,66.57,sim
+Karen Pereira,85900000119,2026-01-30,Escova,Regi,73.65,sim
+Karen Pereira,85900000119,2026-03-03,Escova,Regi,75.69,sim
+Karen Pereira,85900000119,2026-04-03,Escova,Regi,75.19,sim
+Karen Pereira,85900000119,2026-04-27,Escova,Regi,51.32,sim
+Karen Pereira,85900000119,2026-06-01,Escova,Regi,56.63,sim
+Karen Pereira,85900000119,2026-07-01,Escova,Regi,68.79,sim
+Karen Pereira,85900000119,2026-08-04,Escova,Regi,66.35,sim
+Karen Pereira,85900000119,2026-09-02,Escova,Regi,51.64,sim
+Karen Pereira,85900000119,2026-09-27,Escova,Regi,55.96,sim
+Karen Pereira,85900000119,2026-10-24,Escova,Regi,71.11,sim
+Karen Pereira,85900000119,2026-11-18,Escova,Regi,67.3,sim
+Karen Pereira,85900000119,2026-12-12,Escova,Regi,76.44,sim
+Fernanda Alves,85900000120,2026-12-09,Hidratação,Regi,97.38,sim
+Rafaela Moura,85900000121,2025-12-18,Manicure,Regi,44.1,sim
+Rafaela Moura,85900000121,2026-01-10,Hidratação,Regi,43.93,sim
+Rafaela Moura,85900000121,2026-02-02,Manicure,Regi,40.51,sim
+Rafaela Moura,85900000121,2026-02-26,Manicure,Regi,34.42,sim
+Rafaela Moura,85900000121,2026-03-19,Manicure,Regi,50.21,sim
+Rafaela Moura,85900000121,2026-04-12,Manicure,Regi,50.79,sim
+Rafaela Moura,85900000121,2026-05-03,Hidratação,Regi,41.89,sim
+Rafaela Moura,85900000121,2026-05-20,Hidratação,Regi,38.66,sim
+Rafaela Moura,85900000121,2026-06-08,Manicure,Regi,43.24,sim
+Rafaela Moura,85900000121,2026-06-28,Corte feminino,Regi,48.45,sim
+Rafaela Moura,85900000121,2026-07-22,Escova,Regi,43.69,sim
+Rafaela Moura,85900000121,2026-08-09,Manicure,Regi,38.18,sim
+Rafaela Moura,85900000121,2026-08-27,Manicure,Regi,51.57,sim
+Rafaela Moura,85900000121,2026-09-18,Mechas,Regi,46.82,sim
+Isabela Alves,85900000122,2026-03-01,Corte feminino,Regi,50.16,sim
+Isabela Alves,85900000122,2026-04-01,Manicure,Regi,39.76,sim
+Isabela Alves,85900000122,2026-04-19,Manicure,Regi,43.77,sim
+Isabela Alves,85900000122,2026-05-15,Manicure,Regi,51.94,sim
+Isabela Alves,85900000122,2026-06-04,Manicure,Regi,40.42,sim
+Isabela Alves,85900000122,2026-07-01,Manicure,Regi,45.43,sim
+Isabela Alves,85900000122,2026-07-28,Manicure,Regi,39.68,sim
+Isabela Alves,85900000122,2026-08-26,Mechas,Regi,49.12,sim
+Isabela Alves,85900000122,2026-10-03,Manicure,Regi,42.52,sim
+Isabela Alves,85900000122,2026-10-24,Manicure,Regi,42.49,sim
+Isabela Alves,85900000122,2026-11-22,Manicure,Regi,38.19,sim
+Isabela Alves,85900000122,2026-12-16,Manicure,Regi,35.25,sim
+Natalia Pereira,85900000123,2025-07-06,Coloração,Jana,191.12,sim
+Natalia Pereira,85900000123,2025-09-10,Coloração,Jana,237.38,sim
+Natalia Pereira,85900000123,2025-11-14,Coloração,Jana,281.25,sim
+Natalia Pereira,85900000123,2026-01-15,Hidratação,Jana,252.61,sim
+Natalia Pereira,85900000123,2026-03-21,Coloração,Jana,201.39,sim
+Natalia Pereira,85900000123,2026-05-16,Coloração,Jana,265.31,sim
+Natalia Pereira,85900000123,2026-07-17,Coloração,Jana,220.67,sim
+Tatiana Moura,85900000124,2025-12-22,Mechas,Naty,413.78,sim
+Tatiana Moura,85900000124,2026-03-15,Mechas,Naty,515.07,sim
+Tatiana Moura,85900000124,2026-06-08,Mechas,Naty,483.57,sim
+Tatiana Moura,85900000124,2026-09-07,Mechas,Naty,546.06,sim
+Tatiana Moura,85900000124,2026-12-05,Mechas,Naty,491.62,sim
+Isabela Silva,85900000125,2025-04-14,Coloração,Jana,219.9,sim
+Isabela Silva,85900000125,2025-06-20,Hidratação,Jana,224.35,sim
+Isabela Silva,85900000125,2025-08-08,Coloração,Jana,259.94,sim
+Isabela Silva,85900000125,2025-09-28,Coloração,Jana,208.71,sim
+Isabela Silva,85900000125,2025-11-25,Hidratação,Jana,276.79,sim
+Isabela Silva,85900000125,2026-01-14,Manicure,Jana,278.27,sim
+Isabela Silva,85900000125,2026-03-05,Coloração,Jana,229.97,sim
+Isabela Silva,85900000125,2026-04-26,Coloração,Jana,272.0,sim
+Isabela Silva,85900000125,2026-06-22,Hidratação,Jana,261.6,sim
+Isabela Silva,85900000125,2026-08-23,Coloração,Jana,190.77,sim
+Isabela Silva,85900000125,2026-10-11,Corte feminino,Jana,219.45,sim
+Isabela Silva,85900000125,2026-12-14,Mechas,Jana,203.04,sim
+Yasmin Pereira,85900000126,2025-07-22,Hidratação,Naty,94.57,sim
+Yasmin Pereira,85900000126,2025-09-01,Hidratação,Naty,105.09,sim
+Yasmin Pereira,85900000126,2025-09-27,Escova,Naty,108.64,sim
+Yasmin Pereira,85900000126,2025-11-14,Hidratação,Naty,94.54,sim
+Yasmin Pereira,85900000126,2025-12-31,Hidratação,Naty,108.22,sim
+Yasmin Pereira,85900000126,2026-02-13,Hidratação,Naty,77.06,sim
+Yasmin Pereira,85900000126,2026-03-24,Hidratação,Naty,90.15,sim
+Yasmin Pereira,85900000126,2026-04-30,Hidratação,Naty,111.31,sim
+Yasmin Pereira,85900000126,2026-06-30,Hidratação,Naty,82.27,sim
+Yasmin Pereira,85900000126,2026-07-26,Hidratação,Naty,104.47,sim
+Yasmin Pereira,85900000126,2026-08-13,Hidratação,Naty,108.33,sim
+Yasmin Pereira,85900000126,2026-09-24,Coloração,Naty,93.27,sim
+Yasmin Pereira,85900000126,2026-11-13,Hidratação,Naty,106.0,sim
+Yasmin Pereira,85900000126,2026-12-20,Hidratação,Naty,115.2,sim
+Yasmin Lima,85900000127,2025-11-13,Coloração,Jana,268.3,sim
+Yasmin Lima,85900000127,2026-01-23,Coloração,Jana,218.51,sim
+Yasmin Lima,85900000127,2026-03-30,Coloração,Jana,247.48,sim
+Yasmin Lima,85900000127,2026-05-20,Coloração,Jana,235.39,sim
+Yasmin Lima,85900000127,2026-07-13,Coloração,Jana,195.21,sim
+Yasmin Lima,85900000127,2026-09-21,Coloração,Jana,201.76,sim
+Yasmin Lima,85900000127,2026-11-26,Coloração,Jana,276.81,sim
+Natalia Silva,85900000128,2025-10-11,Corte feminino,Naty,83.67,sim
+Natalia Silva,85900000128,2025-12-01,Corte feminino,Naty,70.93,sim
+Natalia Silva,85900000128,2026-01-14,Corte feminino,Naty,69.28,sim
+Natalia Silva,85900000128,2026-03-06,Corte feminino,Naty,70.34,sim
+Natalia Silva,85900000128,2026-04-15,Corte feminino,Naty,75.4,sim
+Natalia Silva,85900000128,2026-05-30,Corte feminino,Naty,86.97,sim
+Natalia Silva,85900000128,2026-07-18,Corte feminino,Naty,91.31,sim
+Natalia Silva,85900000128,2026-08-27,Corte feminino,Naty,79.44,sim
+Natalia Silva,85900000128,2026-10-14,Corte feminino,Naty,102.5,sim
+Natalia Silva,85900000128,2026-11-19,Corte feminino,Naty,97.21,sim
+Yasmin Moura,85900000129,2025-08-21,Hidratação,Naty,97.01,sim
+Yasmin Moura,85900000129,2025-09-29,Corte feminino,Naty,110.98,sim
+Yasmin Moura,85900000129,2025-11-28,Mechas,Naty,100.83,sim
+Yasmin Moura,85900000129,2026-01-27,Coloração,Naty,90.4,sim
+Yasmin Moura,85900000129,2026-03-30,Escova,Naty,102.63,sim
+Yasmin Moura,85900000129,2026-05-23,Hidratação,Naty,110.45,sim
+Yasmin Moura,85900000129,2026-06-22,Escova,Naty,95.69,sim
+Yasmin Moura,85900000129,2026-08-16,Hidratação,Naty,113.46,sim
+Yasmin Moura,85900000129,2026-09-13,Hidratação,Naty,101.32,sim
+Yasmin Moura,85900000129,2026-11-16,Hidratação,Naty,102.05,sim
+Paula Costa,85900000130,2026-12-01,Corte feminino,Jana,76.35,sim
+Sabrina Costa,85900000131,2025-12-30,Coloração,Naty,203.61,sim
+Sabrina Costa,85900000131,2026-02-17,Coloração,Naty,235.82,sim
+Sabrina Costa,85900000131,2026-04-19,Coloração,Naty,241.85,sim
+Sabrina Costa,85900000131,2026-08-06,Coloração,Naty,203.05,sim
+Sabrina Costa,85900000131,2026-12-05,Coloração,Naty,282.02,sim
+Eduarda Rocha,85900000132,2026-11-27,Corte feminino,Camila,39.72,sim
+Juliana Rocha,85900000133,2025-03-16,Hidratação,Camila,114.15,sim
+Juliana Rocha,85900000133,2025-04-12,Hidratação,Camila,103.43,sim
+Juliana Rocha,85900000133,2025-05-08,Escova,Camila,88.66,sim
+Juliana Rocha,85900000133,2025-07-11,Hidratação,Camila,115.9,sim
+Juliana Rocha,85900000133,2025-08-01,Manicure,Camila,79.37,sim
+Juliana Rocha,85900000133,2025-09-12,Hidratação,Camila,107.0,sim
+Juliana Rocha,85900000133,2025-10-11,Coloração,Camila,114.03,sim
+Juliana Rocha,85900000133,2025-12-15,Hidratação,Camila,105.38,sim
+Juliana Rocha,85900000133,2026-01-02,Mechas,Camila,80.05,sim
+Juliana Rocha,85900000133,2026-02-02,Hidratação,Camila,104.57,sim
+Juliana Rocha,85900000133,2026-03-16,Hidratação,Camila,105.26,sim
+Juliana Rocha,85900000133,2026-04-28,Manicure,Camila,84.71,sim
+Juliana Rocha,85900000133,2026-05-24,Hidratação,Camila,80.62,sim
+Juliana Rocha,85900000133,2026-07-25,Hidratação,Camila,112.16,sim
+Juliana Rocha,85900000133,2026-09-05,Hidratação,Camila,115.64,sim
+Juliana Rocha,85900000133,2026-10-12,Hidratação,Camila,79.22,sim
+Juliana Rocha,85900000133,2026-12-08,Hidratação,Camila,80.98,sim
+Isabela Moura,85900000134,2025-03-28,Corte feminino,Jana,77.83,nao
+Isabela Moura,85900000134,2025-05-14,Escova,Jana,55.35,nao
+Isabela Moura,85900000134,2025-07-05,Escova,Jana,60.69,nao
+Isabela Moura,85900000134,2025-09-04,Escova,Jana,54.82,nao
+Isabela Moura,85900000134,2025-09-29,Manicure,Jana,72.52,nao
+Isabela Moura,85900000134,2025-10-22,Escova,Jana,66.31,nao
+Isabela Moura,85900000134,2025-11-13,Escova,Jana,63.51,nao
+Isabela Moura,85900000134,2026-01-06,Escova,Jana,57.38,nao
+Isabela Moura,85900000134,2026-01-30,Escova,Jana,51.16,nao
+Isabela Moura,85900000134,2026-03-31,Escova,Jana,71.89,nao
+Isabela Moura,85900000134,2026-05-28,Escova,Jana,62.59,nao
+Isabela Moura,85900000134,2026-07-07,Hidratação,Jana,77.8,nao
+Isabela Moura,85900000134,2026-07-27,Escova,Jana,57.45,nao
+Isabela Moura,85900000134,2026-08-15,Escova,Jana,56.35,nao
+Isabela Moura,85900000134,2026-09-14,Escova,Jana,71.37,nao
+Isabela Moura,85900000134,2026-10-18,Coloração,Jana,53.0,nao
+Isabela Moura,85900000134,2026-12-12,Escova,Jana,69.53,nao
+Natalia Pereira,85900000135,2026-12-19,Corte feminino,Jana,94.46,sim
+Beatriz Oliveira,85900000136,2026-01-08,Manicure,Regi,37.44,sim
+Beatriz Oliveira,85900000136,2026-02-03,Manicure,Regi,37.77,sim
+Beatriz Oliveira,85900000136,2026-02-24,Manicure,Regi,38.32,sim
+Beatriz Oliveira,85900000136,2026-03-24,Manicure,Regi,45.91,sim
+Beatriz Oliveira,85900000136,2026-04-08,Manicure,Regi,43.65,sim
+Beatriz Oliveira,85900000136,2026-04-30,Manicure,Regi,38.47,sim
+Beatriz Oliveira,85900000136,2026-06-03,Manicure,Regi,34.68,sim
+Beatriz Oliveira,85900000136,2026-06-29,Manicure,Regi,35.24,sim
+Beatriz Oliveira,85900000136,2026-07-14,Escova,Regi,51.83,sim
+Beatriz Oliveira,85900000136,2026-08-26,Manicure,Regi,46.25,sim
+Beatriz Oliveira,85900000136,2026-09-16,Mechas,Regi,44.13,sim
+Beatriz Oliveira,85900000136,2026-10-13,Manicure,Regi,48.66,sim
+Beatriz Oliveira,85900000136,2026-11-10,Mechas,Regi,41.87,sim
+Beatriz Oliveira,85900000136,2026-12-14,Escova,Regi,44.41,sim
+Beatriz Souza,85900000137,2025-11-08,Corte feminino,Camila,80.53,sim
+Beatriz Souza,85900000137,2025-12-26,Corte feminino,Camila,93.64,sim
+Beatriz Souza,85900000137,2026-02-04,Corte feminino,Camila,83.77,sim
+Beatriz Souza,85900000137,2026-03-12,Hidratação,Camila,83.5,sim
+Beatriz Souza,85900000137,2026-04-21,Corte feminino,Camila,91.73,sim
+Beatriz Souza,85900000137,2026-05-31,Mechas,Camila,71.31,sim
+Beatriz Souza,85900000137,2026-07-09,Coloração,Camila,71.03,sim
+Beatriz Souza,85900000137,2026-08-19,Corte feminino,Camila,98.48,sim
+Beatriz Souza,85900000137,2026-10-07,Corte feminino,Camila,101.64,sim
+Beatriz Souza,85900000137,2026-11-19,Corte feminino,Camila,96.26,sim
+Tatiana Costa,85900000138,2025-09-10,Coloração,Naty,242.35,sim
+Tatiana Costa,85900000138,2026-01-19,Coloração,Naty,252.29,sim
+Tatiana Costa,85900000138,2026-03-08,Mechas,Naty,252.75,sim
+Tatiana Costa,85900000138,2026-04-30,Coloração,Naty,214.3,sim
+Tatiana Costa,85900000138,2026-08-17,Coloração,Naty,264.32,sim
+Tatiana Costa,85900000138,2026-11-10,Coloração,Naty,278.63,sim
+Mariana Moura,85900000139,2025-03-04,Coloração,Camila,218.75,nao
+Mariana Moura,85900000139,2025-06-13,Coloração,Camila,272.35,nao
+Mariana Moura,85900000139,2025-09-25,Coloração,Camila,195.53,nao
+Mariana Moura,85900000139,2025-12-04,Coloração,Camila,268.78,nao
+Mariana Moura,85900000139,2026-04-13,Coloração,Camila,259.77,nao
+Mariana Moura,85900000139,2026-06-12,Coloração,Camila,188.66,nao
+Mariana Moura,85900000139,2026-09-08,Coloração,Camila,227.55,nao
+Mariana Moura,85900000139,2026-11-24,Coloração,Camila,275.11,nao
