@@ -25,6 +25,11 @@ window.BELIVE = {
        Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
+    /* Pausa temporária do agendamento online. null = normal (nada muda).
+       Exemplo: pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp.' }
+       Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
+    pausaAgenda: null,
+
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
     medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C' },
@@ -305,6 +310,20 @@ window.BELIVE = {
     { texto: 'O serviço oferecido é impecável, profissionais muito capacitados, uma experiência incrível!', autor: 'Monica S.', fonte: 'Google' }
   ],
   nota: { valor: '4,6', total: 22, fonte: 'Google' },
+
+  /* ---------- Páginas de serviço (uma URL por serviço; preços e textos vêm daqui, nada é inventado) ----------
+     categoria = chave de "precos"; excluir = regex dos serviços que ficam de fora (já têm página própria);
+     faq = regex das perguntas da seção de dúvidas; grupoFotos = grupo da galeria. */
+  paginas: [
+    { slug: 'manicure-pedicure', nome: 'Manicure e pedicure', categoria: 'Mãos e pés', faq: 'manicure|alongamento de unhas', grupoFotos: 'unhas',
+      intro: 'Mão, pé, esmaltação em gel, alongamento e spa dos pés na Belivê, no Itambé, em Caucaia.' },
+    { slug: 'cabeleireiro', nome: 'Cabeleireiro', categoria: 'Cabelo', excluir: 'mecha|descolora|decapagem', faq: 'corte e escova', grupoFotos: 'cabelo',
+      intro: 'Corte, escova, coloração e tratamentos para o cabelo na Belivê, no Itambé, em Caucaia. Mechas têm página própria.' },
+    { slug: 'sobrancelhas', nome: 'Design de sobrancelhas', categoria: 'Sobrancelha & cílios', faq: 'sobrancelha', grupoFotos: 'sobrancelhas',
+      intro: 'Design, henna, brow lamination, lash lifting e nanoblading na Belivê, no Itambé, em Caucaia.' },
+    { slug: 'maquiagem', nome: 'Maquiagem', categoria: 'Maquiagem', faq: 'maquiagem|noivas', grupoFotos: 'maquiagem',
+      intro: 'Maquiagem social, artística e de noiva civil, no salão ou a domicílio, em Caucaia.' }
+  ],
 
   /* ---------- Perguntas frequentes ---------- */
   faq: [

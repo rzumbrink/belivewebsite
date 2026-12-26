@@ -46,7 +46,7 @@
     <nav id="menu" aria-label="Principal">
       {{nav}}
     </nav>
-    <a class="btn btn-solid btn-sm bar-cta" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>Agende online</a>
+    <a class="btn btn-solid btn-sm bar-cta" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{agendarTexto}}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
       <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
@@ -62,6 +62,7 @@
       <p class="kicker">{{bairro}} · {{cidade}}, {{uf}}</p>
       <h1 id="h-hero">{{heroTitulo}}</h1>
       <p class="lead">{{heroTexto}}</p>
+      {{avisoPausa}}
       <div class="cta">
         <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar meu horário</a>
         <a class="btn btn-line" href="{{urlWhats}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -91,7 +92,7 @@
       <div class="chips" role="tablist" aria-label="Categorias de preços">{{precoTabs}}</div>
       {{precoPaineis}}
       <p class="note">{{precosNota}}</p>
-      <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>Agende online</a></p>
+      <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{agendarTexto}}</a></p>
     </div>
   </div>
 </section>
@@ -193,6 +194,10 @@
       <p class="foot-ic"><a href="{{urlWhats}}" target="_blank" rel="noopener" aria-label="WhatsApp {{telefone}}" title="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a><a href="{{urlTel}}" aria-label="Ligar {{telefone}}" title="Ligar"><svg class="ic" aria-hidden="true"><use href="#i-telefone"/></svg></a><a href="{{instagram}}" target="_blank" rel="noopener" aria-label="Instagram {{instagramUser}}" title="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></p>
     </div>
     <div>
+      <p class="foot-h">Serviços</p>
+      <p class="foot-links">{{linksServicos}}</p>
+    </div>
+    <div>
       <p class="foot-h">Horário</p>
       <p>{{horarioTexto}}<br>{{atendimento}}</p>
     </div>
@@ -201,7 +206,7 @@
 </footer>
 
 <div class="mbar" aria-label="Contato rápido">
-  <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>Agende online</a>
+  <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{agendarTexto}}</a>
   <a class="btn btn-line" href="{{urlWhats}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
 </div>
 

@@ -24,16 +24,17 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="{{nome}} – início"><span class="brand-n">Belivê</span><span class="brand-s">Espaço de beleza</span></a>
-    <a class="btn btn-solid btn-sm" href="{{urlAgendar}}"{{agendarAttrs}}>Agende online</a>
+    <a class="btn btn-solid btn-sm" href="{{urlAgendar}}"{{agendarAttrs}}>{{agendarTexto}}</a>
   </div>
 </header>
 <main id="conteudo">
 <section class="sec">
   <div class="wrap">
     <header class="head"><p class="kicker">{{bairro}} · {{cidade}}, {{uf}}</p><h1>Mechas e loiros em {{cidade}}</h1><p>Valores das mechas na Belivê, fotos e perguntas frequentes.</p></header>
+    {{avisoPausa}}
     <ul class="plist">{{mechasPrecos}}</ul>
     <p class="note">{{precosNota}}</p>
-    <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>Agende online</a> <a class="btn btn-line" href="{{mechasWhats}}" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>{{agendarTexto}}</a> <a class="btn btn-line" href="{{mechasWhats}}" target="_blank" rel="noopener">WhatsApp</a></p>
   </div>
 </section>
 <section class="sec sand">
