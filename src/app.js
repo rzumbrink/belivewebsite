@@ -122,7 +122,7 @@
   var lb = $('#lb');
   if (lb && typeof lb.showModal === 'function') {
     var lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCount = $('.lb-c', lb), atual = 0, lista = [];
-    var fotos = $$('#galeria .ph');
+    var fotos = $$('#galeria a.ph');
     var mostrar = function (i) {
       atual = (i + lista.length) % lista.length;
       var a = lista[atual], im = $('img', a);

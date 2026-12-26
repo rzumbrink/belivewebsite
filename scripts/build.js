@@ -122,6 +122,7 @@ const precoPaineis = cats.map((c, i) => {
 
 /* ---------- galeria ---------- */
 const galeria = D.galeria.map((g, i) => {
+  if (g.video) return `<div class="ph" data-g="${esc(g.grupo)}"><video src="/img/${g.video}.mp4" poster="/img/${g.video}.webp" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: ${esc(g.legenda)}"></video><span class="cap">${esc(g.legenda)}</span></div>`;
   const href = biggest(g.foto);
   return `<a class="ph" href="${href}" data-g="${esc(g.grupo)}" data-i="${i}"${g.destaque ? ' data-top' : ''} aria-label="Ampliar foto: ${esc(g.legenda)}">${img(g.foto, { alt: g.alt, sizes: '(min-width:900px) 280px, 46vw' }).replace('<img ', (g.pos || g.ar) ? `<img style="${g.pos ? `object-position:${esc(g.pos)};` : ''}${g.ar ? `aspect-ratio:${esc(g.ar)};` : ''}" ` : '<img ')}<span class="cap">${esc(g.legenda)}</span></a>`;
 }).join('\n');
@@ -356,7 +357,7 @@ const servicoPaginas = paginasServico.map(pg => {
   const mins = lista.map(([, v]) => precoParse(v).num).filter(n => n != null);
   const url = `${site}/${pg.slug}`;
   const faqPg = faqItens.filter(f => new RegExp(pg.faq, 'i').test(f.p));
-  const fotos = D.galeria.filter(g => g.grupo === pg.grupoFotos && !(pg.excluir && new RegExp(pg.excluir, 'i').test(`${g.legenda} ${g.alt}`)));
+  const fotos = D.galeria.filter(g => g.foto && g.grupo === pg.grupoFotos && !(pg.excluir && new RegExp(pg.excluir, 'i').test(`${g.legenda} ${g.alt}`)));
   const outras = svLinks.filter(([s]) => s !== pg.slug).map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
   const vars = {
     svNome: esc(pg.nome), svUrl: url, svH1: esc(`${pg.nome} em ${C.cidade}`), svIntro: esc(pg.intro),

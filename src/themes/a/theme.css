@@ -268,3 +268,5 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 }
 .av-ph::after{content:'';position:absolute;inset:7px;border-radius:999px 999px 0 0;border:1px solid rgba(168,116,47,.25);pointer-events:none}
 .av-ph .mono{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(64px,13vw,92px);line-height:1;color:#775737;margin-top:14%;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+.ph video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0}
