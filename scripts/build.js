@@ -395,11 +395,12 @@ fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).re
 fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
 for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), html);
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
-/* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */
+/* O domínio é servido pela Cloudflare, que lê dist/_headers (não o vercel.json).
+   Os cabeçalhos de segurança vêm do vercel.json, para haver uma única fonte. */
+const seguranca = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
+  .headers.find(h => h.source === '/(.*)').headers.map(h => `  ${h.key}: ${h.value}`).join('\n');
 fs.writeFileSync(path.join(dist, '_headers'), `/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+${seguranca}
 
 /img/*
   Cache-Control: public, max-age=31536000, immutable
