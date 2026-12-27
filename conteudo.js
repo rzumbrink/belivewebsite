@@ -22,12 +22,12 @@ window.BELIVE = {
     instagramUser: '@eb_espacobelive',
 
     /* Agendamento online (Trinks). PREENCHER: cole aqui o link da Belivê no Trinks.
-       Enquanto estiver vazio, o botão "Agende online" abre o WhatsApp com uma mensagem de agendamento. */
+       Enquanto estiver vazio, o botão "Agendar horário" abre o WhatsApp com uma mensagem de agendamento. */
     trinks: 'https://www.trinks.com/belive',
 
     /* Pausa temporária do agendamento online. null = normal (nada muda).
        Exemplo: pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp.' }
-       Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
+       Com a pausa ligada, os botões "Agendar horário" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
     pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp para combinar o seu horário.' },
 
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).

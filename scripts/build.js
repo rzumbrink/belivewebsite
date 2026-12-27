@@ -61,7 +61,11 @@ const enderecoCompleto = `${C.endereco}, ${C.bairro}, ${C.cidade} - ${C.uf}, ${C
 const pausa = C.pausaAgenda || null; /* conteudo.js: pausaAgenda → botões de agenda online viram WhatsApp */
 const urlAgendar = (!pausa && C.trinks) || wa(pausa ? 'Olá! Vim pelo site da Belivê e gostaria de saber os horários disponíveis.' : 'Olá! Vim pelo site da Belivê e gostaria de agendar um horário.');
 const onlineAtivo = !pausa && !!C.trinks;
-const agendarTexto = onlineAtivo ? 'Agende online' : 'Fale pelo WhatsApp';
+const agendarTexto = onlineAtivo ? 'Agendar horário' : 'Fale pelo WhatsApp';
+/* Na pausa o botão principal já abre o WhatsApp: o segundo botão leva então aos preços (nunca dois botões iguais). */
+const semBotaoRepetido = (html, whats) => onlineAtivo ? html : html.replace(
+  `<a class="btn btn-solid" href="{{urlAgendar}}"{{agendarAttrs}}>{{agendarTexto}}</a> <a class="btn btn-line" href="{{${whats}}}" target="_blank" rel="noopener">WhatsApp</a>`,
+  `<a class="btn btn-solid" href="{{${whats}}}" target="_blank" rel="noopener">{{agendarTexto}}</a> <a class="btn btn-line" href="/#precos">Todos os preços</a>`);
 /* Durante a pausa nenhum texto público promete agenda online (descrição, hero, serviços, mechas, FAQ). */
 const semAgenda = t => pausa ? String(t).replace(/agende online/g, 'fale pelo WhatsApp').replace(/Agende online/g, 'Fale pelo WhatsApp') : t;
 if (pausa) { D.seo.descricao = semAgenda(D.seo.descricao); D.hero.texto = semAgenda(D.hero.texto); D.servicosTexto = semAgenda(D.servicosTexto); }
@@ -72,7 +76,7 @@ const urlEmbed = `https://maps.google.com/maps?q=${enc('Espaço Belivê, ' + C.e
 const urlGoogleReviews = `https://search.google.com/local/reviews?placeid=${C.placeId}`;
 const urlGoogleWrite = `https://search.google.com/local/writereview?placeid=${C.placeId}`;
 
-if (!C.trinks) warn('config.trinks está vazio: o botão "Agende online" abre o WhatsApp. Cole o link do Trinks em conteudo.js.');
+if (!C.trinks) warn('config.trinks está vazio: o botão "Agendar horário" abre o WhatsApp. Cole o link do Trinks em conteudo.js.');
 if (/vercel\.app/.test(C.site)) warn('config.site ainda é o endereço de teste (vercel.app). Troque pelo domínio próprio quando tiver (canonical, sitemap, Open Graph).');
 
 /* ---------- serviços e preços ---------- */
@@ -166,7 +170,10 @@ const equipe = D.equipe.map(m => {
 }).join('\n');
 
 /* ---------- avaliações ---------- */
-const nota = D.nota ? `<p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações</p>` : '';
+const estrelas = D.nota ? `<span class="stars" style="--nota:${Math.round(parseFloat(String(D.nota.valor).replace(',', '.')) / 5 * 100)}%" aria-hidden="true">★★★★★</span>` : '';
+const notaTxt = D.nota ? `<b>${esc(D.nota.valor)}</b> no ${esc(D.nota.fonte)} · ${esc(D.nota.total)} avaliações` : '';
+const nota = D.nota ? `<p class="rate">${estrelas} ${notaTxt}</p>` : '';
+const notaHero = D.nota ? `<p class="rate rate-hero">${estrelas} <a href="#avaliacoes">${notaTxt}</a></p>` : '';
 const depoimentos = D.depoimentos.map(d =>
   `<figure class="q"><blockquote><p>“${esc(d.texto)}”</p></blockquote><figcaption><b>${esc(d.autor)}</b> · ${esc(d.fonte)}</figcaption></figure>`).join('\n');
 
@@ -203,7 +210,7 @@ const faq = faqItens.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f
 
 /* ---------- navegação ---------- */
 const nav = [['servicos', 'Serviços'], ['fotos', 'Fotos'], ...(LOJA ? [['produtos', 'Produtos']] : []), ['equipe', 'Equipe'], ['avaliacoes', 'Avaliações']]
-  .concat(vagasAtivo ? [['vagas', 'Vagas']] : []).concat([['localizacao', 'Localização']])
+  .concat([['localizacao', 'Localização']])
   .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('\n      ').replace('<a href="#fotos">', '<a href="/mechas">Mechas</a>\n      <a href="#fotos">');
 /* páginas de serviço: links reais no rodapé (o menu do topo fica como está) */
 const paginasServico = (D.paginas || []);
@@ -293,6 +300,8 @@ const ctx = {
   avisoPausa: pausa ? `<p class="note">${esc(pausa.texto || '')}</p>` : '', agendarAttrs: ' target="_blank" rel="noopener"',
   urlTel: 'tel:+' + C.whatsapp, urlWhats: esc(wa('Olá! Vim pelo site da Belivê.')), urlRota: esc(urlRota), urlWaze: esc(urlWaze), urlMaps: esc(urlMaps), urlEmbed: esc(urlEmbed),
   urlGoogleReviews: esc(urlGoogleReviews), urlGoogleWrite: esc(urlGoogleWrite),
+  notaHero, footVagas: vagasAtivo ? '<a href="#vagas">Trabalhe conosco</a>' : '',
+  empresa: C.razaoSocial && C.razaoSocial !== C.nome ? `${esc(C.nome)} · ${esc(C.razaoSocial)}` : esc(C.nome),
   heroTitulo: esc(hero.titulo), heroTexto: esc(hero.texto),
   heroImg: hero.video
     ? `<video src="/img/${hero.video}.mp4" poster="/img/${hero.video}.webp" width="720" height="936" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de clientes no salão Belivê: cabelo, maquiagem e atendimento"></video><button class="vbtn" type="button" aria-label="Pausar vídeo">❚❚</button>`
@@ -354,8 +363,8 @@ if (M.googleAds && !privacidade.includes('Medição de anúncios')) throw new Er
 
 /* ---------- páginas de serviço (D.paginas → /<slug>) ---------- */
 const svLinks = [['mechas', 'Mechas'], ...paginasServico.map(pg => [pg.slug, pg.nome])];
-ctx.linksServicos = svLinks.map(([s, n]) => `<a href="/${s}">${esc(n)}</a>`).join(' · ');
-const servicoTpl = fs.readFileSync(path.join(src, 'servico.html'), 'utf8');
+ctx.linksServicos = svLinks.map(([s, n]) => `<li><a href="/${s}">${esc(n)}</a></li>`).join('');
+const servicoTpl = semBotaoRepetido(fs.readFileSync(path.join(src, 'servico.html'), 'utf8'), 'svWhats');
 const servicoPaginas = paginasServico.map(pg => {
   const lista = (D.precos[pg.categoria] || []).filter(([n]) => !pg.excluir || !new RegExp(pg.excluir, 'i').test(n));
   if (!lista.length) throw new Error(`Página /${pg.slug}: categoria "${pg.categoria}" sem serviços em conteudo.js`);
@@ -392,7 +401,7 @@ fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
 fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
-fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
+fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(semBotaoRepetido(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'), 'mechasWhats'))));
 for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), html);
 fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
 /* cabeçalhos para Cloudflare Pages / Netlify (a Vercel usa o vercel.json; este arquivo é inofensivo lá) */

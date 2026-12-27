@@ -14,7 +14,7 @@ for (const dir of dirs){ const port=9500+Math.floor(Math.random()*400);
  const f=(await p.$$('[data-filtro=fotos] button'))[2]; await f.scrollIntoViewIfNeeded(); await f.click(); await p.waitForTimeout(200);
  const vis=await p.$$eval('.ph',els=>els.filter(e=>e.offsetParent!==null).length); ok('gallery filter ('+vis+' visible)',vis>0&&vis<25);
  const ph=await p.$('.ph:not([hidden])'); await ph.scrollIntoViewIfNeeded(); await ph.click(); await p.waitForTimeout(200); ok('lightbox opens',await p.$eval('#lb',e=>e.open)); await p.keyboard.press('Escape');
- const ag=await p.$$eval('[data-agendar]',a=>a.map(x=>x.href)); ok('agendar links -> '+[...new Set(ag)].join(),ag.every(h=>h.includes('trinks.com')));
+ const ag=await p.$$eval('[data-agendar]',a=>a.map(x=>x.href)); ok('agendar links -> '+[...new Set(ag)].join(),ag.length>0&&ag.every(h=>/trinks\.com|wa\.me\/5585998184831/.test(h)));
  ok('jsonld present',(await p.$$('script[type="application/ld+json"]')).length===2);
  ok('no js errors '+errs.join(';'),errs.length===0);
  console.log('==',dir);console.log(res.join('\n')); await p.close(); srv.kill();}

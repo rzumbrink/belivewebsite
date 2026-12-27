@@ -381,6 +381,21 @@ html:not(.js) [data-mais-precos]{display:none}
 .foot .foot-ic a:hover{background:#fff;color:var(--ink)}
 .foot .foot-ic .ic{width:20px;height:20px}
 
+/* nota do Google: estrelas preenchidas conforme a nota (4,6 = 92%) */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .stars{display:inline-block;letter-spacing:0;color:transparent;background:linear-gradient(90deg,#7A5636 var(--nota,100%),#D3C3AE var(--nota,100%));-webkit-background-clip:text;background-clip:text}
+}
+@media (forced-colors:active){.stars{color:CanvasText;background:none}}
+.rate-hero{margin-top:6px;font-size:14.5px}
+.rate-hero a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink-2)}
+.hero-t .cta+.rate-hero{margin-top:10px}
+/* rodapé */
+.foot-l2{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot-links{list-style:none;margin:-10px 0 0;padding:0}
+@media(max-width:899px){.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(min-width:900px){.foot-g{grid-template-columns:1fr 1.15fr 1fr 1.15fr;gap:40px}}
+.foot-b{align-items:center}
+
 /* Evolution: search and a clearer booking path. */
 .hero-contact{font-size:14px;line-height:1.4;min-height:44px;display:inline-flex;align-items:center}
 .hero .note{margin-top:12px;max-width:60ch}

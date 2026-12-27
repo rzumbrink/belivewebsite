@@ -40,7 +40,7 @@
 
 <header class="top" id="topo">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="{{nome}} – início">
+    <a class="brand" href="#inicio" aria-label="Belivê Espaço de beleza – início">
       <span class="brand-n">Belivê</span><span class="brand-s">Espaço de beleza</span>
     </a>
     <nav id="menu" aria-label="Principal">
@@ -68,6 +68,7 @@
         {{heroContato}}
       </div>
       {{avisoPausa}}
+      {{notaHero}}
       <ul class="facts">
         <li><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg><span><b data-status>{{horarioTexto}}</b><small>{{atendimento}}</small></span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>{{endereco}}</b><small>{{bairro}}, {{cidade}} – {{uf}}</small></span></li>
@@ -211,14 +212,14 @@
     </div>
     <div>
       <p class="foot-h">Serviços</p>
-      <p class="foot-links">{{linksServicos}}</p>
+      <ul class="foot-links">{{linksServicos}}</ul>
     </div>
     <div>
       <p class="foot-h">Horário</p>
       <p>{{horarioTexto}}<br>{{atendimento}}</p>
     </div>
   </div>
-  <div class="wrap foot-b"><span>© {{ano}} {{nome}} · {{razaoSocial}} · CNPJ {{cnpj}}</span><a href="/privacidade">Política de privacidade</a></div>
+  <div class="wrap foot-b"><span>© {{ano}} {{empresa}} · CNPJ {{cnpj}}</span><span class="foot-l2">{{footVagas}}<a href="/privacidade">Política de privacidade</a></span></div>
 </footer>
 
 <div class="mbar" aria-label="Contato rápido">
