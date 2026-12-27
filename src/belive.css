@@ -389,10 +389,32 @@ html:not(.js) [data-mais-precos]{display:none}
 .rate-hero{margin-top:6px;font-size:14.5px}
 .rate-hero a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink-2)}
 .hero-t .cta+.rate-hero{margin-top:10px}
-.hero-t .note{margin-top:14px;max-width:46ch}
 /* rodapé */
 .foot-l2{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot-links{list-style:none;margin:-10px 0 0;padding:0}
 @media(max-width:899px){.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
 @media(min-width:900px){.foot-g{grid-template-columns:1fr 1.15fr 1fr 1.15fr;gap:40px}}
 .foot-b{align-items:center}
+
+/* Evolution: search and a clearer booking path. */
+.hero-contact{font-size:14px;line-height:1.4;min-height:44px;display:inline-flex;align-items:center}
+.hero .note{margin-top:12px;max-width:60ch}
+.service-search{margin:8px 0 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.service-search>label{font-weight:600;font-size:16px;display:block;margin-bottom:8px}
+.service-search-field{display:flex;align-items:center;gap:12px;border:1px solid var(--ink-2);border-radius:10px;background:var(--paper);max-width:720px;padding:0 14px;min-height:54px}
+.service-search-field:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.service-search-field input{width:100%;min-width:0;min-height:52px;border:0;color:var(--ink);background:transparent;font:inherit;outline:0}
+.service-search-field input:focus-visible{outline:none}
+.service-search-status{font-weight:500;margin-top:16px;font-size:14px}
+.service-search-status:empty{display:none}
+.service-results li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.service-results li>div{min-width:0}
+.service-results small{display:block;color:var(--ink-2);font-size:13px}
+.service-results strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.search-price{font-size:15px;font-weight:500;text-align:right}
+.service-results .btn{grid-column:2;justify-self:end}
+@media(min-width:640px){.service-results li{grid-template-columns:minmax(0,1fr) minmax(120px,auto) auto;gap:20px}.service-results .btn{grid-column:auto}}
+@media(max-width:639px){.service-results .btn{grid-column:1/-1;justify-self:stretch}.service-results li{gap:8px 12px}}
+/* On mobile, do not leave the quick bar behind the cookie notice. */
+@media(max-width:899px){body:has(#bel-aviso) .mbar{visibility:hidden}}
+@media(min-width:900px){#bel-aviso{left:auto!important;right:20px!important;bottom:20px!important;max-width:380px!important;margin:0!important}}
