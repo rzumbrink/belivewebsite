@@ -270,3 +270,40 @@ nav#menu a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .av-ph .mono{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(64px,13vw,92px);line-height:1;color:#775737;margin-top:14%;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 
 .ph video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0}
+
+/* Evolution — editorial identity, faster decision-making. */
+.hero h1{font-size:clamp(42px,10vw,72px);line-height:1.02;letter-spacing:-.025em}
+.hero .lead{font-family:var(--sans);font-style:normal;font-size:16px;line-height:1.7;max-width:48ch;margin-top:18px;color:var(--ink-2)}
+.hero .cta{margin-top:24px;gap:10px}
+.hero .facts{margin-top:24px}
+.hero .note{font-size:13px;line-height:1.45}
+.hero .stamp{margin-top:14px}
+.sec .head::before,.card h3::before{display:none;content:none}
+.head,.card,.ph,.prod,.team li,.q,.faq details{animation:none;opacity:1;transform:none}
+.service-search-field{border-radius:6px}
+.service-results .btn{min-height:44px}
+@media(min-width:900px){
+  .hero{padding:50px 0 72px}
+  .hero-g{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+  .hero-t{padding-top:0}
+  .hero h1{font-size:clamp(62px,5.7vw,86px)}
+  .hero-v{max-width:420px;justify-self:end}
+  .hero .arch-a{aspect-ratio:4/4.8}
+  .hero .note{max-width:52ch}
+}
+@media(max-width:639px){
+  .hero{padding:28px 0 48px}
+  .hero-g{gap:26px}
+  .hero .cta{display:grid;grid-template-columns:1fr}
+  .hero .cta .btn{min-height:48px}
+  .hero-v{width:100%;max-width:360px;justify-self:center}
+  .hero .arch-a{aspect-ratio:4/4}
+}
+
+/* Cabeçalho entre 900 e 1099px: menu mais compacto para o botão caber na tela. */
+@media(min-width:900px) and (max-width:1099px){
+  .bar{gap:16px}
+  nav#menu{gap:14px}
+  nav#menu a{font-size:11px;letter-spacing:.06em}
+  .bar-cta{padding:0 14px;letter-spacing:.08em;white-space:nowrap}
+}
