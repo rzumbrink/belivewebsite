@@ -62,11 +62,12 @@
       <p class="kicker">{{bairro}} · {{cidade}}, {{uf}}</p>
       <h1 id="h-hero">{{heroTitulo}}</h1>
       <p class="lead">{{heroTexto}}</p>
-      {{avisoPausa}}
       <div class="cta">
-        <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar meu horário</a>
-        <a class="btn btn-line" href="{{urlWhats}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+        <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{heroAgendarIcon}}{{agendarTexto}}</a>
+        <a class="btn btn-line" href="#precos">Ver serviços e preços</a>
+        {{heroContato}}
       </div>
+      {{avisoPausa}}
       <ul class="facts">
         <li><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg><span><b data-status>{{horarioTexto}}</b><small>{{atendimento}}</small></span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>{{endereco}}</b><small>{{bairro}}, {{cidade}} – {{uf}}</small></span></li>
@@ -89,8 +90,23 @@
     </div>
     <div class="precos" id="precos">
       <h3 class="h3">Tabela de preços</h3>
-      <div class="chips" role="tablist" aria-label="Categorias de preços">{{precoTabs}}</div>
-      {{precoPaineis}}
+      <div class="service-search" data-service-search hidden>
+        <label for="buscar-servico">Encontre seu serviço</label>
+        <div class="service-search-field">
+          <svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg>
+          <input id="buscar-servico" type="search" placeholder="Ex.: mechas, escova, manicure" autocomplete="off" enterkeyhint="search" aria-describedby="servico-ajuda">
+        </div>
+        <p id="servico-ajuda" class="note-l">Digite pelo menos duas letras para buscar em todas as categorias.</p>
+        <p class="service-search-status" role="status" aria-live="polite" data-service-count></p>
+        <div data-service-results hidden>
+          <ul class="service-results" aria-label="Serviços encontrados" data-service-list></ul>
+          <p data-service-empty hidden>Nenhum serviço encontrado. <a href="{{urlWhats}}" target="_blank" rel="noopener">Converse com a nossa equipe.</a></p>
+        </div>
+      </div>
+      <div data-service-catalog>
+        <div class="chips" role="tablist" aria-label="Categorias de preços">{{precoTabs}}</div>
+        {{precoPaineis}}
+      </div>
       <p class="note">{{precosNota}}</p>
       <p class="center"><a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{agendarTexto}}</a></p>
     </div>
@@ -207,7 +223,7 @@
 
 <div class="mbar" aria-label="Contato rápido">
   <a class="btn btn-solid" href="{{urlAgendar}}" data-agendar{{agendarAttrs}}>{{agendarTexto}}</a>
-  <a class="btn btn-line" href="{{urlWhats}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+  {{mobileContato}}
 </div>
 
 <dialog id="lb" aria-label="Foto ampliada">
