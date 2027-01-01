@@ -28,7 +28,7 @@ window.BELIVE = {
     /* Pausa temporária do agendamento online. null = normal (nada muda).
        Exemplo: pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp.' }
        Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
-    pausaAgenda: { ate: '31/12', texto: 'Agenda online pausada até 31/12. Fale com a gente pelo WhatsApp para combinar o seu horário.' },
+    pausaAgenda: null,
 
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
