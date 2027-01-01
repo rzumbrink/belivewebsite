@@ -30,6 +30,9 @@ window.BELIVE = {
        Com a pausa ligada, os botões "Agende online" viram "Fale pelo WhatsApp" e a ação de reserva sai do schema. */
     pausaAgenda: null,
 
+    /* Aviso no topo de todas as páginas. Some sozinho depois da data "ate" (AAAA-MM-DD). null = sem aviso. */
+    avisoTopo: { ate: '2027-01-06', texto: 'Estaremos fechados de 1 a 6 de janeiro. Voltamos dia 7, quinta-feira. Fale com a gente pelo WhatsApp.' },
+
     /* Medição de conversões do Google Ads. Vazio = desligada (sem aviso de cookies, nada muda no site).
        googleAds: ID 'AW-…'; whatsapp e agendamento: rótulos das ações de conversão. */
     medicao: { googleAds: 'AW-17813062377', whatsapp: '8abZCJ6VutMdEOmF961C', agendamento: '5sn1CKGVutMdEOmF961C', analytics: 'G-7J92W9STJN' },
@@ -62,7 +65,7 @@ window.BELIVE = {
 
   /* ---------- Início ---------- */
   hero: {
-    video: 'hero-video-6',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
+    video: 'hero-video-7',   // img/<naam>.mp4 + .webp (eerste beeld); leeg = foto
     titulo: 'Salão de beleza em Caucaia',
     texto: 'Um espaço para cuidar de você: mechas, cabelo, unhas, sobrancelhas, maquiagem e depilação. No Itambé, pertinho do Padre Romualdo.',
     foto: 'mechas-ondas',
@@ -155,7 +158,7 @@ window.BELIVE = {
     { foto: 'make-penteado-preso', grupo: 'maquiagem', legenda: 'Maquiagem e penteado', alt: 'Penteado preso com mechas onduladas e maquiagem em tons neutros' },
     { foto: 'make-detalhe', grupo: 'maquiagem', legenda: 'Detalhe do olhar', alt: 'Close de maquiagem com delineado, cílios e gloss' },
     { foto: 'make-vestido-vermelho', grupo: 'maquiagem', legenda: 'Produção para festa', alt: 'Maquiagem e penteado semipreso com cachos, vestido vermelho' },
-    { video: 'unhas-video', grupo: 'unhas', legenda: 'Feito na Belivê' },
+    { video: 'unhas-video-2', grupo: 'unhas', legenda: 'Feito na Belivê' },
     { foto: 'unhas-chocolate', grupo: 'unhas', legenda: 'Esmaltação chocolate', alt: 'Unhas com esmalte marrom chocolate brilhante' },
     { foto: 'unhas-francesinha-dourada', destaque: true, grupo: 'unhas', legenda: 'Francesinha dourada', alt: 'Unhas longas amendoadas rosadas com francesinha dourada' },
     { foto: 'unhas-vermelhas', grupo: 'unhas', legenda: 'Vermelho amendoado', alt: 'Unhas com esmalte vermelho brilhante' },
@@ -319,7 +322,7 @@ window.BELIVE = {
     { texto: 'Receptividade, educação, cordialidade, excelência e atenção.', autor: 'Maiara', fonte: 'Trinks' },
     { texto: 'O serviço oferecido é impecável, profissionais muito capacitados, uma experiência incrível!', autor: 'Monica S.', fonte: 'Google' }
   ],
-  nota: { valor: '4,6', total: 22, fonte: 'Google' },
+  nota: { valor: '4,7', total: 26, fonte: 'Google' },
 
   /* ---------- Páginas de serviço (uma URL por serviço; preços e textos vêm daqui, nada é inventado) ----------
      categoria = chave de "precos"; excluir = regex dos serviços que ficam de fora (já têm página própria);
@@ -347,7 +350,7 @@ window.BELIVE = {
     { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Itambé. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
     { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Itambé. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
     { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Itambé. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. Confira sempre o horário atualizado aqui no site." },
+    { p: "A Belivê abre no sábado e em feriados?", r: "Abrimos de segunda a sábado, das 9h às 19h. Em feriados, consulte o horário aqui no site." },
     { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
     { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Itambé. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
     { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Itambé. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
