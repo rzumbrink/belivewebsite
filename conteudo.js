@@ -75,7 +75,7 @@ window.BELIVE = {
   servicosTexto: 'Tudo para cabelo, unhas, sobrancelhas, maquiagem, pele e depilação em um só lugar, no Itambé, em Caucaia. Veja os valores abaixo e agende online.',
   servicos: [
     { nome: 'Cabelo', icone: 'tesoura', foto: 'liso-longo', pos: '50% 20%', desde: 'a partir de R$ 40', tab: 'Cabelo',
-      texto: 'Corte, escova, coloração, mechas e luzes, progressiva, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
+      texto: 'Corte, escova, coloração, mechas e luzes, hidratação e tratamentos como botox, nutrição, reconstrução e acidificação.' },
     { nome: 'Manicure e pedicure', icone: 'esmalte', foto: 'unhas', pos: '50% 60%', desde: 'a partir de R$ 15', tab: 'Mãos e pés',
       texto: 'Mão, pé, esmaltação em gel, alongamento, blindagem, spa dos pés e plástica podal.' },
     { nome: 'Sobrancelhas e cílios', icone: 'olho', foto: 'trab-sobrancelha', pos: '50% 35%', desde: 'a partir de R$ 15', tab: 'Sobrancelha & cílios',
@@ -94,17 +94,16 @@ window.BELIVE = {
   precos: {
     'Cabelo': [
       ['Corte + lavagem','R$ 80'],['Corte + finalização','R$ 150'],['Escova','A R$ 50'],['Escova orgânica','A R$ 250','3h'],['Chapinha / waves','A R$ 50','1h'],
-      ['Progressiva','Sob consulta'], /* PREENCHER: preço da progressiva (não estava na tabela anterior) */
       ['Lavagem especial','R$ 40'],['Lavagem terapêutica','R$ 60'],['Hidratação','A R$ 80'],['Nutrição','A R$ 70'],['Nutri infusion extreme / intense','R$ 150'],
-      ['Reconstrução','A R$ 150'],['Botox capilar','A R$ 150','3h'],['Terapia com algas','A R$ 160'],['Acidificação','A R$ 100'],['Dark oil Sebastian','A R$ 120'],
-      ['Coloração base','R$ 60','2h'],['Coloração raiz','R$ 160'],['Retoque de raiz','A R$ 120'],['Coloração global','A R$ 320','3h'],['Cobertura de base','A R$ 200','2h'],
-      ['Color shine','R$ 150'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450','5h'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
-      ['Decapagem com acidificação','A R$ 350','3h'],['Teste de mechas','R$ 20'],['Nagô','R$ 250','2h'],['Tererê','R$ 60'],['Penteado','R$ 120','2h'],['Tratamento Kids','R$ 60']
+      ['Reconstrução','A R$ 150'],['Botox capilar','A R$ 150','3h'],['Terapia com algas','A R$ 160'],['Acidificação','A R$ 100'],['Dark oil Sebastian','A R$ 120'],['Penetratt express','R$ 150'],
+      ['Coloração base','R$ 60','2h'],['Coloração raiz 1','R$ 160'],['Coloração raiz 2','R$ 212'],['Retoque de raiz','A R$ 120'],['Coloração global','A R$ 320','3h'],['Cobertura de base','A R$ 200','2h'],
+      ['Color shine','R$ 150'],['Color Brilliance Wella','A R$ 100'],['Tonalização Glow colour','A R$ 150'],['Mechas brunette glow','A R$ 450','5h'],['Mechas softglow','A R$ 600','5h'],['Mechas blond protect','A R$ 700','5h'],
+      ['Decapagem com acidificação','A R$ 350','3h'],['Desmetalização + acidificação','A R$ 100'],['Metal off London','R$ 120'],['No Metal Truss','A R$ 120'],['Teste de mechas','R$ 20'],['Nagô','R$ 250','2h'],['Tererê','R$ 60'],['Penteado','R$ 120','2h'],['Tratamento Kids','R$ 60']
     ],
     'Mãos e pés': [
       ['Mão','R$ 35'],['Pé','R$ 35'],['Pé e mão','R$ 60'],['Esmaltação simples','R$ 25'],['Esmaltação em gel','R$ 80'],['Esmaltação infantil','R$ 20'],
       ['Francesinha','R$ 15'],['Decoração','A R$ 30'],['Banho de gel','R$ 100'],['Blindagem','R$ 80'],['Alongamento acrílico / gel / polygel','A R$ 120','3h15'],
-      ['Manutenção','R$ 100'],['Postiça realista','A R$ 80'],['Remoção de alongamento','A R$ 30'],['Remoção de esmaltação em gel','R$ 20'],
+      ['Manutenção','R$ 100'],['Postiça realista','A R$ 80'],['Remoção de alongamento','A R$ 30'],['Remoção de esmaltação em gel','R$ 20'],['Apenas cortar e lixar','R$ 20'],['Motor','R$ 10'],
       ['Clareamento de unhas','R$ 55'],['Spa dos pés','R$ 100'],['Escalda pés','R$ 100'],['Plástica podal','A R$ 100']
     ],
     'Sobrancelha & cílios': [
@@ -348,7 +347,7 @@ window.BELIVE = {
     { p: "Onde fazer manicure e pedicure em Caucaia?", r: "Na Belivê, no Itambé. Fazemos mão e pé (R$ 35 cada, ou R$ 60 juntos), esmaltação em gel (R$ 80), alongamento, blindagem, spa dos pés e plástica podal." },
     { p: "Onde fazer sobrancelha em Caucaia?", r: "Na Belivê, no Itambé. Fazemos design simples (R$ 35) e personalizado (R$ 50), henna (R$ 15), brow lamination (R$ 120), lash lifting (R$ 130) e nanoblading (R$ 600)." },
     { p: "Onde fazer maquiagem em Caucaia?", r: "Na Belivê, no Itambé. A maquiagem social custa R$ 150 sem cílios e R$ 170 com cílios; a artística é a partir de R$ 150 e a de noiva civil com cílios custa R$ 400. Também atendemos a domicílio." },
-    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. No fim de ano: 31/12, das 9h às 16h; 01/01 fechado. Confira sempre o horário atualizado aqui no site." },
+    { p: "A Belivê abre no sábado e em feriados?", r: "Sim, abrimos de segunda a sábado, das 9h às 19h. Confira sempre o horário atualizado aqui no site." },
     { p: "Quanto custa alongamento de unhas em Caucaia?", r: "O alongamento em acrílico, gel ou polygel começa em R$ 120 e leva cerca de 3h15. Também fazemos banho de gel (R$ 100), blindagem (R$ 80) e esmaltação em gel (R$ 80)." },
     { p: "Onde fazer depilação em Caucaia?", r: "Na Belivê, no Itambé. Depilação de buço, axilas e nariz a R$ 20, meia perna R$ 30, braços R$ 35, virilha completa R$ 55 e perna inteira R$ 65." },
     { p: "Onde fazer limpeza de pele em Caucaia?", r: "Na Belivê, no Itambé. A limpeza de pele custa R$ 180 e a limpeza de pele profunda R$ 210. Também temos spa facial e hidragloss." },
