@@ -386,15 +386,20 @@ const servicoPaginas = paginasServico.map(pg => {
   return { pg, html: comMedicao(render(servicoTpl.replace(/\{\{sv(\w+)\}\}/g, (m, k) => { const v = vars['sv' + k]; if (v === undefined) throw new Error('Plek onbekend: ' + m); return v; }))) };
 });
 
+/* ---------- aviso no topo (config.avisoTopo) ---------- */
+const AV = C.avisoTopo;
+const avisoJs = "(function(){var e=document.querySelector('[data-aviso-ate]');if(e&&new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza'}).format(new Date())>e.getAttribute('data-aviso-ate'))e.remove();})();";
+const comAviso = html => !AV ? html : html.replace(/<body[^>]*>/, m => `${m}\n<div class="aviso-topo" role="region" aria-label="Aviso" data-aviso-ate="${esc(AV.ate)}"><a href="${esc(wa('Olá! Vim pelo site da Belivê.'))}" target="_blank" rel="noopener">${esc(AV.texto)}</a></div>\n<script src="/aviso.js?v=${hash(avisoJs)}"></script>`);
+
 /* ---------- uitvoer ---------- */
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8'))));
-fs.writeFileSync(path.join(dist, 'privacidade.html'), comMedicao(privacidade).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
+fs.writeFileSync(path.join(dist, 'index.html'), comAviso(comMedicao(render(fs.readFileSync(path.join(src, 'index.html'), 'utf8')))));
+fs.writeFileSync(path.join(dist, 'privacidade.html'), comAviso(comMedicao(privacidade)).replace(/index,follow/, PREVIEW ? ctx.robots : 'index,follow').replace(/\{\{site\}\}/g, site).replace(/\{\{cssHash\}\}/g, ctx.cssHash)
   .replace(/\{\{(telefone|endereco|bairro|cidade|uf|cep|nome|razaoSocial|cnpj|instagramUser)\}\}/g, (m, k) => ctx[k]));
-fs.writeFileSync(path.join(dist, 'mechas.html'), comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8'))));
-for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), html);
-fs.writeFileSync(path.join(dist, '404.html'), render(fs.readFileSync(path.join(src, '404.html'), 'utf8')));
+fs.writeFileSync(path.join(dist, 'mechas.html'), comAviso(comMedicao(render(fs.readFileSync(path.join(src, 'mechas.html'), 'utf8')))));
+for (const { pg, html } of servicoPaginas) fs.writeFileSync(path.join(dist, pg.slug + '.html'), comAviso(html));
+fs.writeFileSync(path.join(dist, '404.html'), comAviso(render(fs.readFileSync(path.join(src, '404.html'), 'utf8'))));
 /* O domínio é servido pela Cloudflare, que lê dist/_headers (não o vercel.json).
    Os cabeçalhos de segurança vêm do vercel.json, para haver uma única fonte. */
 const seguranca = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
@@ -413,6 +418,7 @@ ${seguranca}
 `);
 fs.writeFileSync(path.join(dist, 'belive.css'), cssRaw);
 fs.writeFileSync(path.join(dist, 'app.js'), jsRaw);
+if (AV) fs.writeFileSync(path.join(dist, 'aviso.js'), avisoJs);
 if (medJs) fs.writeFileSync(path.join(dist, 'medicao.js'), medJs);
 for (const d of ['img', 'fonts']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.rmSync(path.join(dist, 'img', 'manifest.json'));
